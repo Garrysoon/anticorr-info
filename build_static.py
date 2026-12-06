@@ -164,34 +164,55 @@ def main():
     # 5. Contact page (static)
     contact_html = templates.render_contact(db, top_themes, recent, sent=False)
     static_contact_form = f'''
-          <div id="sentAlert" class="alert-ok" style="display:none">Сообщение отправлено в редакцию!</div>
-          <form method="POST" action="https://formsubmit.co/{site_mail}">
-            <input type="hidden" name="_subject" value="Новое сообщение с сайта AntiCorr.info">
-            <input type="hidden" name="_next" value="https://anticorr.info/contact/?sent=1">
-            <input type="text" name="_honey" style="display:none">
+          <div id="sentAlert" class="alert-ok" style="display:none">Открыто окно отправки письма на <strong>{site_mail}</strong>. Если почтовый клиент не открылся, нажмите «Скопировать текст» и отправьте на <a href="mailto:{site_mail}">{site_mail}</a>.</div>
+          <form id="contactForm">
             <div class="form-group">
               <label>Ваше имя</label>
-              <input type="text" name="name" required placeholder="Как к вам обращаться">
+              <input type="text" id="cfName" required placeholder="Как к вам обращаться">
             </div>
             <div class="form-group">
               <label>Ваш E-mail или телефон</label>
-              <input type="text" name="email" required placeholder="email@example.com">
+              <input type="text" id="cfContact" required placeholder="email@example.com">
             </div>
             <div class="form-group">
               <label>Заголовок / Тема</label>
-              <input type="text" name="subject" required placeholder="Краткая суть новости">
+              <input type="text" id="cfSubject" required placeholder="Краткая суть новости">
             </div>
             <div class="form-group">
               <label>Текст сообщения</label>
-              <textarea name="message" rows="6" required placeholder="Подробности..."></textarea>
+              <textarea id="cfMessage" rows="6" required placeholder="Подробности..."></textarea>
             </div>
-            <button type="submit" class="btn-accent">Отправить в редакцию</button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button type="submit" class="btn-accent">Отправить в редакцию</button>
+              <button type="button" id="copyMsgBtn" class="btn-outline" style="color:var(--ink);border-color:var(--border)">Скопировать текст</button>
+            </div>
           </form>
-          <p style="margin-top:14px;font-size:13.5px;color:var(--ink-muted)">Также можно написать напрямую: <a href="mailto:{site_mail}"><strong>{site_mail}</strong></a></p>
+          <p style="margin-top:14px;font-size:13.5px;color:var(--ink-muted)">Прямая почта редакции: <a href="mailto:{site_mail}"><strong>{site_mail}</strong></a></p>
           <script>
-            if (new URLSearchParams(location.search).get('sent') === '1') {{
-              document.getElementById('sentAlert').style.display = 'block';
-            }}
+            (function() {{
+              function buildBody() {{
+                const name = document.getElementById('cfName').value.trim();
+                const contact = document.getElementById('cfContact').value.trim();
+                const msg = document.getElementById('cfMessage').value.trim();
+                return 'Имя: ' + name + '\\nКонтакт для связи: ' + contact + '\\n\\n' + msg;
+              }}
+              document.getElementById('contactForm').addEventListener('submit', function(e) {{
+                e.preventDefault();
+                const subj = document.getElementById('cfSubject').value.trim() || 'Сообщение с сайта AntiCorr.info';
+                const mailto = 'mailto:{site_mail}?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(buildBody());
+                document.getElementById('sentAlert').style.display = 'block';
+                window.location.href = mailto;
+              }});
+              document.getElementById('copyMsgBtn').addEventListener('click', function() {{
+                const subj = document.getElementById('cfSubject').value.trim();
+                const fullText = 'Кому: {site_mail}\\nТема: ' + subj + '\\n\\n' + buildBody();
+                navigator.clipboard.writeText(fullText).then(() => {{
+                  const btn = document.getElementById('copyMsgBtn');
+                  btn.textContent = 'Скопировано!';
+                  setTimeout(() => btn.textContent = 'Скопировать текст', 2000);
+                }});
+              }});
+            }})();
           </script>'''
     contact_html = re.sub(
         r'<form method="post" action="/contact">.*?</form>',
