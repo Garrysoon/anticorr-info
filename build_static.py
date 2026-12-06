@@ -148,12 +148,14 @@ def main():
         if items:
             build_paginated_list(db, items, top_themes, recent, f'theme/{slug}', f'Тема: {tname}', nav_map.get(tname, ''), theme_slugs)
 
+    site_mail = html.escape(db['site'].get('site_mail', 'info@anticorr.info'))
+
     # 4. Article pages (replace POST comment form with static notice)
     for a in pub_articles:
         art_html = templates.render_article(db, a, top_themes, recent, comment_posted=False)
         art_html = re.sub(
             r'<h3 style="margin-top:22px">Оставить комментарий</h3>.*?</form>',
-            '<p style="margin-top:18px;color:var(--ink-muted)">Чтобы прислать отклик или дополнение к материалу, напишите в редакцию: <a href="mailto:info@stophap.tv">info@stophap.tv</a>.</p>',
+            f'<p style="margin-top:18px;color:var(--ink-muted)">Чтобы прислать отклик или дополнение к материалу, напишите в редакцию: <a href="mailto:{site_mail}">{site_mail}</a>.</p>',
             art_html,
             flags=re.DOTALL
         )
@@ -163,7 +165,7 @@ def main():
     contact_html = templates.render_contact(db, top_themes, recent, sent=False)
     contact_html = re.sub(
         r'<form method="post" action="/contact">.*?</form>',
-        '<p>Отправить новость, документы или обращение можно напрямую на почту редакции: <a href="mailto:info@stophap.tv"><strong>info@stophap.tv</strong></a>.</p>',
+        f'<p>Отправить новость, документы или обращение можно напрямую на почту редакции: <a href="mailto:{site_mail}"><strong>{site_mail}</strong></a>.</p>',
         contact_html,
         flags=re.DOTALL
     )

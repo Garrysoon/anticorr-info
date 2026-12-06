@@ -2,7 +2,7 @@
   "site": {
     "site_name": "AntiCorr.info",
     "site_slogan": "События. Новости",
-    "site_mail": "info@stophap.tv",
+    "site_mail": "info@anticorr.info",
     "blocks": [
       {
         "bid": 1,
@@ -42,7 +42,7 @@
       {
         "bid": 8,
         "info": "send message",
-        "body": "<p>Для того, чтобы связаться с нами, вам достаточно позвонить нам, либо отправить нам письмо через <a href=\"\\tell news\">форму обратной связи</a><br />\r\n&nbsp;</p>\r\n"
+        "body": "<p>Чтобы сообщить новость, прислать документы или связаться с редакцией, напишите нам на электронную почту <a href=mailto:info@anticorr.info>info@anticorr.info</a>.</p>"
       },
       {
         "bid": 9,
