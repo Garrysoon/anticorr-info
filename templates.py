@@ -175,7 +175,7 @@ def render_home(db, articles, top_themes, recent_articles, page=1, per_page=12, 
 
     hero_html = ''
     grid_items = page_items
-    if page == 1 and page_items and not query:
+    if page == 1 and page_items and not query and active_nav == 'home':
         hero = page_items[0]
         grid_items = page_items[1:]
         img = f'<img class="hero-img" src="/{html.escape(hero["cover_image"])}" alt="">' if hero.get('cover_image') else ''
@@ -233,11 +233,11 @@ def render_home(db, articles, top_themes, recent_articles, page=1, per_page=12, 
     main_html = f'''
     <div class="main-grid">
       <div>
-        {hero_html}
         <div class="section-head">
           <h2>{html.escape(heading)}</h2>
           <span style="font-size:13px;color:var(--ink-muted)">Всего: {total}</span>
         </div>
+        {hero_html}
         {cards_html}
         {pag_html}
       </div>
