@@ -164,7 +164,15 @@ def main():
     # 5. Contact page (static)
     contact_html = templates.render_contact(db, top_themes, recent, sent=False)
     static_contact_form = f'''
-          <div id="sentAlert" class="alert-ok" style="display:none">Открыто окно отправки письма на <strong>{site_mail}</strong>. Если почтовый клиент не открылся, нажмите «Скопировать текст» и отправьте на <a href="mailto:{site_mail}">{site_mail}</a>.</div>
+          <div id="sentAlert" class="alert-ok" style="display:none">
+            Выберите удобный способ отправки (письмо уже заполнено), либо скопируйте текст и отправьте на <a href="mailto:{site_mail}"><strong>{site_mail}</strong></a>:
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <a id="wmYandex" href="#" target="_blank" rel="noopener" class="btn-accent">Яндекс Почта</a>
+              <a id="wmGmail" href="#" target="_blank" rel="noopener" class="btn-accent">Gmail</a>
+              <a id="wmMailru" href="#" target="_blank" rel="noopener" class="btn-accent">Mail.ru</a>
+              <a id="wmMailto" href="#" class="btn-outline" style="color:var(--ink);border-color:var(--border)">Почтовая программа</a>
+            </div>
+          </div>
           <form id="contactForm">
             <div class="form-group">
               <label>Ваше имя</label>
@@ -183,7 +191,7 @@ def main():
               <textarea id="cfMessage" rows="6" required placeholder="Подробности..."></textarea>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-              <button type="submit" class="btn-accent">Отправить в редакцию</button>
+              <button type="submit" class="btn-accent">Подготовить письмо к отправке</button>
               <button type="button" id="copyMsgBtn" class="btn-outline" style="color:var(--ink);border-color:var(--border)">Скопировать текст</button>
             </div>
           </form>
@@ -198,10 +206,15 @@ def main():
               }}
               document.getElementById('contactForm').addEventListener('submit', function(e) {{
                 e.preventDefault();
-                const subj = document.getElementById('cfSubject').value.trim() || 'Сообщение с сайта AntiCorr.info';
-                const mailto = 'mailto:{site_mail}?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(buildBody());
+                const subj = encodeURIComponent(document.getElementById('cfSubject').value.trim() || 'Сообщение с сайта AntiCorr.info');
+                const body = encodeURIComponent(buildBody());
+                const to = encodeURIComponent('{site_mail}');
+                document.getElementById('wmYandex').href = 'https://mail.yandex.ru/compose?to=' + to + '&subject=' + subj + '&body=' + body;
+                document.getElementById('wmGmail').href = 'https://mail.google.com/mail/?view=cm&to=' + to + '&su=' + subj + '&body=' + body;
+                document.getElementById('wmMailru').href = 'https://e.mail.ru/compose/?to=' + to + '&subject=' + subj + '&body=' + body;
+                document.getElementById('wmMailto').href = 'mailto:{site_mail}?subject=' + subj + '&body=' + body;
                 document.getElementById('sentAlert').style.display = 'block';
-                window.location.href = mailto;
+                document.getElementById('sentAlert').scrollIntoView({{behavior: 'smooth', block: 'nearest'}});
               }});
               document.getElementById('copyMsgBtn').addEventListener('click', function() {{
                 const subj = document.getElementById('cfSubject').value.trim();
