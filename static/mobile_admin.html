@@ -153,6 +153,63 @@
       border: 1px solid #93c5fd;
       font-size: 13.5px;
     }
+    .theme-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .theme-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .theme-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .preview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 200;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 16px 10px;
+    }
+    .preview-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      max-width: 760px;
+      width: 100%;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .preview-card img { max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0; }
+    .preview-card .video-embed {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      margin: 12px 0;
+      background: #000;
+    }
+    .preview-card .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
 
     .cover-preview {
       margin-top: 8px;
@@ -337,6 +394,7 @@
           <div class="field">
             <label>Темы (через запятую)</label>
             <input type="text" id="edThemes" placeholder="коррупция, чиновники, нарушения">
+            <div id="themeChips" class="theme-chips"></div>
           </div>
         </div>
         <div class="field">
@@ -365,14 +423,28 @@
             <button type="button" id="linkBtn">Ссылка</button>
             <input type="file" id="inlineFile" accept="image/*" class="hidden">
             <button type="button" id="inlineBtn" onclick="document.getElementById('inlineFile').click()">+ Фото</button>
+            <button type="button" id="videoBtn">+ Видео</button>
             <button type="button" id="cleanHtmlBtn">Очистить</button>
             <button type="button" id="htmlBtn" style="margin-left:auto">HTML</button>
           </div>
           <div id="edVisual" class="wysiwyg-area" contenteditable="true"></div>
           <textarea id="edHtml" rows="12" class="hidden" style="border-radius:0 0 8px 8px"></textarea>
         </div>
-        <button class="btn btn-primary" id="saveArtBtnBottom" style="width:100%">Сохранить и опубликовать</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary" id="previewBtn">Предпросмотр</button>
+          <button class="btn btn-primary" id="saveArtBtnBottom" style="flex:1">Сохранить и опубликовать</button>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <div id="previewModal" class="preview-modal hidden">
+    <div class="preview-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+        <strong>Предпросмотр статьи</strong>
+        <button type="button" class="btn btn-secondary" id="previewCloseBtn" style="min-height:36px;padding:6px 12px">Закрыть</button>
+      </div>
+      <div id="previewBody"></div>
     </div>
   </div>
 
@@ -677,6 +749,7 @@
       document.getElementById('edHtml').classList.add('hidden');
       document.getElementById('edVisual').innerHTML = a.body || '<p></p>';
       document.getElementById('edHtml').value = a.body || '';
+      renderThemeChips();
       checkAutosaveBanner(a);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -715,19 +788,52 @@
       if (url) fmt('createLink', url);
     };
 
+    function toVideoEmbedUrl(rawUrl) {
+      const u = (rawUrl || '').trim();
+      let m = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (m) return `https://www.youtube.com/embed/${m[1]}`;
+      m = u.match(/rutube\.ru\/video\/([A-Za-z0-9]+)/);
+      if (m) return `https://rutube.ru/play/embed/${m[1]}`;
+      m = u.match(/(?:vk\.com|vkvideo\.ru)\/video(-?\d+)_(\d+)/);
+      if (m) return `https://vk.com/video_ext.php?oid=${m[1]}&id=${m[2]}`;
+      if (/^https:\/\/(www\.)?(youtube\.com\/embed\/|youtube-nocookie\.com\/embed\/|rutube\.ru\/play\/embed\/|vk\.com\/video_ext\.php|vkvideo\.ru\/video_ext\.php)/i.test(u)) {
+        return u;
+      }
+      return '';
+    }
+
+    document.getElementById('videoBtn').onclick = () => {
+      const url = prompt('Ссылка на видео (YouTube, RuTube или VK Видео):');
+      if (!url) return;
+      const embed = toVideoEmbedUrl(url);
+      if (!embed) {
+        alert('Не удалось распознать ссылку. Поддерживаются YouTube, RuTube и VK Видео.');
+        return;
+      }
+      fmt('insertHTML', `<div class="video-embed"><iframe src="${embed}" allowfullscreen></iframe></div><p></p>`);
+      scheduleAutosave();
+    };
+
     function sanitizeArticleHtml(rawHtml) {
       const doc = new DOMParser().parseFromString(rawHtml || '', 'text/html');
-      const allowed = new Set(['P', 'H2', 'H3', 'STRONG', 'B', 'EM', 'I', 'U', 'UL', 'OL', 'LI', 'A', 'IMG', 'BLOCKQUOTE', 'BR']);
+      const allowed = new Set(['P', 'H2', 'H3', 'STRONG', 'B', 'EM', 'I', 'U', 'UL', 'OL', 'LI', 'A', 'IMG', 'BLOCKQUOTE', 'BR', 'IFRAME']);
+      const safeIframeRe = /^https:\/\/(www\.)?(youtube\.com\/embed\/|youtube-nocookie\.com\/embed\/|rutube\.ru\/play\/embed\/|vk\.com\/video_ext\.php|vkvideo\.ru\/video_ext\.php)/i;
       function cleanNode(node) {
         if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent);
         if (node.nodeType !== Node.ELEMENT_NODE) return null;
         const tag = node.tagName.toUpperCase();
-        if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'FORM'].includes(tag)) return null;
+        if (['SCRIPT', 'STYLE', 'OBJECT', 'EMBED', 'FORM'].includes(tag)) return null;
         const frag = document.createDocumentFragment();
         if (!allowed.has(tag)) {
           for (const ch of Array.from(node.childNodes)) {
             const c = cleanNode(ch);
             if (c) frag.appendChild(c);
+          }
+          if (tag === 'DIV' && node.classList && node.classList.contains('video-embed') && frag.querySelector && frag.querySelector('iframe')) {
+            const wrap = document.createElement('div');
+            wrap.className = 'video-embed';
+            wrap.appendChild(frag);
+            return wrap;
           }
           if (tag === 'DIV' && frag.childNodes.length) {
             const p = document.createElement('p');
@@ -754,12 +860,18 @@
           } else {
             return null;
           }
+        } else if (tag === 'IFRAME') {
+          const src = (node.getAttribute('src') || '').trim();
+          if (!safeIframeRe.test(src)) return null;
+          el.setAttribute('src', src);
+          el.setAttribute('allowfullscreen', '');
+          return el;
         }
         for (const ch of Array.from(node.childNodes)) {
           const c = cleanNode(ch);
           if (c) el.appendChild(c);
         }
-        if ((tag === 'P' || tag === 'H2' || tag === 'H3' || tag === 'LI') && !el.textContent.replace(/\u00a0/g, '').trim() && !el.querySelector('img')) {
+        if ((tag === 'P' || tag === 'H2' || tag === 'H3' || tag === 'LI') && !el.textContent.replace(/\u00a0/g, '').trim() && !el.querySelector('img, iframe')) {
           return null;
         }
         return el;
@@ -779,6 +891,33 @@
         if (!k || seen.has(k)) return false;
         seen.add(k);
         return true;
+      });
+    }
+
+    function renderThemeChips() {
+      const box = document.getElementById('themeChips');
+      if (!box || !DB) return;
+      const counts = new Map();
+      for (const a of (DB.articles || [])) {
+        for (const t of (a.theme || [])) {
+          const k = String(t).trim();
+          if (k) counts.set(k, (counts.get(k) || 0) + 1);
+        }
+      }
+      const top = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => x[0]);
+      const current = new Set(normalizeThemes(document.getElementById('edThemes').value).map(t => t.toLowerCase()));
+      box.innerHTML = top.map(t => `<button type="button" class="theme-chip ${current.has(t.toLowerCase()) ? 'active' : ''}" data-theme="${esc(t)}">${esc(t)}</button>`).join('');
+      box.querySelectorAll('.theme-chip').forEach(btn => {
+        btn.onclick = () => {
+          const val = btn.dataset.theme;
+          const list = normalizeThemes(document.getElementById('edThemes').value);
+          const idx = list.findIndex(x => x.toLowerCase() === val.toLowerCase());
+          if (idx >= 0) list.splice(idx, 1);
+          else list.push(val);
+          document.getElementById('edThemes').value = list.join(', ');
+          renderThemeChips();
+          scheduleAutosave();
+        };
       });
     }
 
@@ -940,6 +1079,33 @@
     document.getElementById('discardDraftBtn').onclick = () => {
       clearAutosave();
       toast('Автосохранение сброшено');
+    };
+
+    document.getElementById('edThemes').addEventListener('input', renderThemeChips);
+    document.getElementById('previewBtn').onclick = () => {
+      const title = document.getElementById('edTitle').value.trim() || 'Без заголовка';
+      const cover = document.getElementById('edCover').value.trim();
+      const intro = document.getElementById('edIntro').value.trim();
+      const rawBody = htmlMode
+        ? document.getElementById('edHtml').value
+        : document.getElementById('edVisual').innerHTML;
+      const body = sanitizeArticleHtml(rawBody);
+      const dt = document.getElementById('edDate').value;
+      const dateStr = dt ? new Date(dt).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+      const coverHtml = cover ? `<img src="${cover.startsWith('http') || cover.startsWith('/') ? esc(cover) : '/' + esc(cover)}" alt="">` : '';
+      const introHtml = intro ? `<p style="font-weight:600;font-size:15.5px">${esc(intro)}</p>` : '';
+      document.getElementById('previewBody').innerHTML = `
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">${esc(dateStr)}</div>
+        <h2 style="margin:0 0 10px">${esc(title)}</h2>
+        ${coverHtml}
+        ${introHtml}
+        <div style="line-height:1.65">${body}</div>
+      `;
+      document.getElementById('previewModal').classList.remove('hidden');
+    };
+    document.getElementById('previewCloseBtn').onclick = () => document.getElementById('previewModal').classList.add('hidden');
+    document.getElementById('previewModal').onclick = (e) => {
+      if (e.target.id === 'previewModal') document.getElementById('previewModal').classList.add('hidden');
     };
 
     document.getElementById('saveArtBtn').onclick = handleSaveArticle;
