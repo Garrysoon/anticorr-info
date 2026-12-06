@@ -205,6 +205,32 @@ img {
   border-top: 1px solid #334155;
 }
 
+.nav-wrap {
+  position: relative;
+}
+
+.nav-more {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  border: none;
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0) 0%, #1e293b 45%);
+  color: #f8fafc;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+
+.nav-more.show {
+  display: flex;
+}
+
 .nav-links {
   display: flex;
   flex-wrap: wrap;
@@ -755,6 +781,7 @@ img {
     scrollbar-width: none;
     white-space: nowrap;
     gap: 6px;
+    padding-right: 36px;
   }
 
   .nav-links::-webkit-scrollbar {

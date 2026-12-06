@@ -86,15 +86,18 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
       </div>
     </div>
     <nav class="site-nav">
-      <div class="container nav-links">
-        <a href="/"{nav_cls('home')}>Все новости</a>
-        <a href="/?type=reporter"{nav_cls('reporter')}>Наш Репортёр</a>
-        <a href="/?type=video_band"{nav_cls('video_band')}>Видеолента</a>
-        <a href="/?theme={quote('коррупция')}"{nav_cls('korrupciya')}>Коррупция</a>
-        <a href="/?theme={quote('нарушения')}"{nav_cls('narusheniya')}>Нарушения</a>
-        <a href="/?theme={quote('чиновники')}"{nav_cls('chinovniki')}>Чиновники</a>
-        <a href="/?theme={quote('СИЗО')}"{nav_cls('sizo')}>СИЗО</a>
-        <a href="/contact"{nav_cls('contact')}>Контакты и реквизиты</a>
+      <div class="container nav-wrap">
+        <div class="nav-links" id="navLinks">
+          <a href="/"{nav_cls('home')}>Все новости</a>
+          <a href="/?type=reporter"{nav_cls('reporter')}>Наш Репортёр</a>
+          <a href="/?type=video_band"{nav_cls('video_band')}>Видеолента</a>
+          <a href="/?theme={quote('коррупция')}"{nav_cls('korrupciya')}>Коррупция</a>
+          <a href="/?theme={quote('нарушения')}"{nav_cls('narusheniya')}>Нарушения</a>
+          <a href="/?theme={quote('чиновники')}"{nav_cls('chinovniki')}>Чиновники</a>
+          <a href="/?theme={quote('СИЗО')}"{nav_cls('sizo')}>СИЗО</a>
+          <a href="/contact"{nav_cls('contact')}>Контакты и реквизиты</a>
+        </div>
+        <button type="button" id="navMoreBtn" class="nav-more" aria-label="Прокрутить меню вправо">›</button>
       </div>
     </nav>
   </header>
@@ -128,6 +131,20 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
       btn.addEventListener('click', function(){{
         window.scrollTo({{top: 0, behavior: 'smooth'}});
       }});
+      var nav = document.getElementById('navLinks');
+      var more = document.getElementById('navMoreBtn');
+      if (nav && more) {{
+        function updateNavHint() {{
+          var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
+          more.classList.toggle('show', canScroll);
+        }}
+        nav.addEventListener('scroll', updateNavHint, {{passive: true}});
+        window.addEventListener('resize', updateNavHint);
+        more.addEventListener('click', function(){{
+          nav.scrollBy({{left: 160, behavior: 'smooth'}});
+        }});
+        updateNavHint();
+      }}
     }})();
   </script>
 </body>
