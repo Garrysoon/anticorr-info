@@ -245,11 +245,6 @@
   <div id="appView" class="wrap hidden">
     <div id="deployBanner" class="status-box hidden"></div>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="articles">Статьи</button>
-      <button class="tab-btn" data-tab="comments">Комментарии</button>
-    </div>
-
     <!-- Articles -->
     <div id="tab-articles" class="card">
       <div id="listMode">
@@ -347,15 +342,6 @@
         <button class="btn btn-primary" id="saveArtBtnBottom" style="width:100%">Сохранить и опубликовать</button>
       </div>
     </div>
-
-    <!-- Comments -->
-    <div id="tab-comments" class="card hidden">
-      <h3 style="margin-top:0">Комментарии на сайте</h3>
-      <div class="field">
-        <input type="text" id="commSearch" placeholder="Поиск по автору или тексту...">
-      </div>
-      <div id="commentsList">Загрузка...</div>
-    </div>
   </div>
 
   <div id="toast" class="toast hidden"></div>
@@ -432,7 +418,6 @@
       const rawText = await ghFetch(`/git/blobs/${DB_SHA}`, { raw: true });
       DB = JSON.parse(rawText);
       renderArticles();
-      renderComments();
     }
 
     async function pollDeployStatus() {
@@ -576,44 +561,6 @@
       `).join('');
       document.getElementById('loadMoreBtn').classList.toggle('hidden', items.length <= shownLimit);
     }
-
-    function renderComments() {
-      const q = document.getElementById('commSearch').value.trim().toLowerCase();
-      const box = document.getElementById('commentsList');
-      const all = [];
-      for (const a of (DB.articles || [])) {
-        for (const c of (a.comments || [])) {
-          const text = `${c.author || ''} ${c.body || ''} ${a.title || ''}`.toLowerCase();
-          if (!q || text.includes(q)) {
-            all.push({ nid: a.nid, articleTitle: a.title, ...c });
-          }
-        }
-      }
-      all.sort((x, y) => (y.created || 0) - (x.created || 0));
-      if (!all.length) {
-        box.innerHTML = '<p style="color:var(--muted)">Комментариев не найдено.</p>';
-        return;
-      }
-      box.innerHTML = all.slice(0, 60).map(c => `
-        <div class="art-item">
-          <div class="art-meta"><strong>${esc(c.author || 'Гость')}</strong> · к статье «${esc(c.articleTitle)}»</div>
-          <div>${c.body || ''}</div>
-          <div class="art-actions">
-            <button class="btn btn-danger" onclick="deleteComment(${c.nid}, ${c.cid})">Удалить комментарий</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    window.deleteComment = async (nid, cid) => {
-      if (!confirm('Удалить комментарий?')) return;
-      const a = DB.articles.find(x => x.nid === nid);
-      if (a) {
-        a.comments = (a.comments || []).filter(c => c.cid !== cid);
-        await saveDatabase(`Delete comment #${cid} via mobile admin`);
-        renderComments();
-      }
-    };
 
     function openEditor(a) {
       document.getElementById('listMode').classList.add('hidden');
@@ -867,17 +814,6 @@
     document.getElementById('searchBox').oninput = () => { shownLimit = 40; renderArticles(); };
     document.getElementById('filterBox').onchange = () => { shownLimit = 40; renderArticles(); };
     document.getElementById('loadMoreBtn').onclick = () => { shownLimit += 50; renderArticles(); };
-    document.getElementById('commSearch').oninput = renderComments;
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const tab = btn.dataset.tab;
-        document.getElementById('tab-articles').classList.toggle('hidden', tab !== 'articles');
-        document.getElementById('tab-comments').classList.toggle('hidden', tab !== 'comments');
-      };
-    });
 
     async function startApp(tok) {
       TOKEN = tok;
