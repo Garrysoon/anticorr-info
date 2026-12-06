@@ -371,7 +371,7 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
             <span><a href="/">← На главную</a></span>
             <span>{fmt_date(article.get("created"))}</span>
             {f'<span>Автор: {html.escape(article["author"])}</span>' if article.get("author") else ''}
-            <span id="adminEditLinkWrap" style="display:none"><a href="/admin/?edit={article["nid"]}" style="color:var(--accent);font-weight:600">Редактировать</a></span>
+            <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit={article["nid"]}" style="color:var(--accent);font-weight:600">Редактировать</a></span>
           </div>
           <h1>{html.escape(article["title"])}</h1>
           {cover_html}

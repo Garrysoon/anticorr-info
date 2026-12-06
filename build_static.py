@@ -123,7 +123,7 @@ def main():
         fpath = os.path.join(DOCS_DIR, 'static', fname)
         if os.path.exists(fpath):
             os.remove(fpath)
-    admin_dir = os.path.join(DOCS_DIR, 'admin')
+    admin_dir = os.path.join(DOCS_DIR, 'desk-8x4m')
     os.makedirs(admin_dir, exist_ok=True)
     shutil.copy2(os.path.join(BASE_DIR, 'static', 'mobile_admin.html'), os.path.join(admin_dir, 'index.html'))
     shutil.copy2(os.path.join(BASE_DIR, 'static', 'admin_manifest.json'), os.path.join(admin_dir, 'manifest.json'))

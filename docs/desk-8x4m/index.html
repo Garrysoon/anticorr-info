@@ -249,13 +249,13 @@
 
   <div id="loginView" class="wrap hidden">
     <div class="card" style="max-width:440px;margin:24px auto">
-      <h2 style="margin-top:0">Вход в мобильную админку</h2>
+      <h2 style="margin-top:0">Вход в панель редакции</h2>
       <p style="font-size:13.5px;color:var(--muted)">
-        Введите GitHub-токен (с правом <code>Contents: Read and write</code> для <code>Garrysoon/anticorr-info</code>). Токен хранится только в браузере вашего устройства.
+        Введите ключ доступа. Он хранится только в браузере вашего устройства.
       </p>
       <div class="field">
-        <label>GitHub-токен</label>
-        <input type="password" id="tokenInput" placeholder="github_pat_... или ghp_...">
+        <label>Ключ доступа</label>
+        <input type="password" id="tokenInput" placeholder="Введите ключ доступа">
       </div>
       <div class="field" style="display:flex;align-items:center;gap:8px">
         <input type="checkbox" id="rememberChk" checked style="width:auto">
@@ -967,7 +967,7 @@
         localStorage.removeItem('anticorr_gh_token');
         document.getElementById('loginView').classList.remove('hidden');
         document.getElementById('appView').classList.add('hidden');
-        document.getElementById('loginErr').textContent = 'Неверный токен или нет прав доступа к репозиторию.';
+        document.getElementById('loginErr').textContent = 'Неверный ключ доступа.';
       }
     }
 

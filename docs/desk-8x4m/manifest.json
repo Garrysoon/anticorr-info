@@ -1,8 +1,8 @@
 {
   "name": "AntiCorr.info — Админка",
   "short_name": "AntiCorr Админ",
-  "start_url": "/admin/",
-  "scope": "/admin/",
+  "start_url": "/desk-8x4m/",
+  "scope": "/desk-8x4m/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
