@@ -453,6 +453,9 @@ img {
   margin-bottom: 18px;
 }
 
+.article-intro p:first-child { margin-top: 0; }
+.article-intro p:last-child { margin-bottom: 0; }
+
 .article-content {
   font-size: 16.5px;
   line-height: 1.72;
@@ -460,21 +463,35 @@ img {
   overflow-wrap: break-word;
 }
 
+.article-content p {
+  margin: 0 0 14px;
+}
+
 .article-content img {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
   border-radius: 6px;
-  margin: 10px 0;
+  margin: 16px auto;
 }
 
-.article-content .imgl {
-  float: left;
-  margin: 0 18px 12px 0;
-  max-width: 45%;
-}
-
+.article-content .imgl,
 .article-content .imgr {
-  float: right;
-  margin: 0 0 12px 18px;
-  max-width: 45%;
+  float: none;
+  margin: 0;
+  max-width: 100%;
+  width: 100%;
+}
+
+.article-content table {
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
+}
+
+.article-content iframe,
+.article-content video {
+  max-width: 100%;
 }
 
 .article-content::after {
