@@ -305,10 +305,54 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
     ]
     gallery_html = ''
     if extra_imgs:
-        gallery_html = '<div class="article-gallery">' + ''.join(
-            f'<a href="/{html.escape(p)}" target="_blank"><img src="/{html.escape(p)}" alt=""></a>'
-            for p in extra_imgs
-        ) + '</div>'
+        gallery_html = '<div class="article-gallery" id="articleGallery">' + ''.join(
+            f'<a href="{html.escape(media_url(p))}" data-idx="{i}"><img src="{html.escape(media_url(p))}" alt=""></a>'
+            for i, p in enumerate(extra_imgs)
+        ) + '''</div>
+        <div id="lbModal" class="lb-modal" aria-hidden="true">
+          <button type="button" class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
+          <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Предыдущее">‹</button>
+          <img class="lb-img" id="lbImg" src="" alt="">
+          <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Следующее">›</button>
+          <div class="lb-counter" id="lbCounter"></div>
+        </div>
+        <script>
+        (function() {
+          var gal = document.getElementById('articleGallery');
+          var modal = document.getElementById('lbModal');
+          if (!gal || !modal) return;
+          var links = Array.prototype.slice.call(gal.querySelectorAll('a'));
+          var img = document.getElementById('lbImg');
+          var cnt = document.getElementById('lbCounter');
+          var prevBtn = document.getElementById('lbPrev');
+          var nextBtn = document.getElementById('lbNext');
+          var cur = 0;
+          function show(idx) {
+            cur = (idx + links.length) % links.length;
+            img.src = links[cur].getAttribute('href');
+            cnt.textContent = (cur + 1) + ' / ' + links.length;
+            var multi = links.length > 1;
+            prevBtn.style.display = multi ? 'flex' : 'none';
+            nextBtn.style.display = multi ? 'flex' : 'none';
+            cnt.style.display = multi ? 'block' : 'none';
+            modal.classList.add('open');
+          }
+          function close() { modal.classList.remove('open'); img.src = ''; }
+          links.forEach(function(a, i) {
+            a.addEventListener('click', function(e) { e.preventDefault(); show(i); });
+          });
+          document.getElementById('lbClose').onclick = close;
+          prevBtn.onclick = function(e) { e.stopPropagation(); show(cur - 1); };
+          nextBtn.onclick = function(e) { e.stopPropagation(); show(cur + 1); };
+          modal.onclick = function(e) { if (e.target === modal) close(); };
+          document.addEventListener('keydown', function(e) {
+            if (!modal.classList.contains('open')) return;
+            if (e.key === 'Escape') close();
+            else if (e.key === 'ArrowLeft') show(cur - 1);
+            else if (e.key === 'ArrowRight') show(cur + 1);
+          });
+        })();
+        </script>'''
 
     video_html = ''
     if article.get('video') and article['video'].get('url'):
