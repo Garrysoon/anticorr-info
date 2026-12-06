@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="robots" content="noindex, nofollow">
   <title>Мобильная админка — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
   <style>
     :root {
       --bg: #f1f5f9;
@@ -63,19 +67,19 @@
     }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 14px;
     }
     .tab-btn {
-      padding: 11px 12px;
+      padding: 10px 8px;
       min-height: 44px;
       background: var(--surface-alt);
       color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 8px;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
     }
     .tab-btn.active {
@@ -101,7 +105,7 @@
     .btn-secondary { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--border); }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 13.5px; }
-    input[type="text"], input[type="password"], input[type="email"], select, textarea {
+    input[type="text"], input[type="password"], input[type="email"], input[type="datetime-local"], select, textarea {
       width: 100%;
       padding: 10px 12px;
       background: var(--input-bg);
@@ -125,6 +129,21 @@
     .art-title { font-weight: 600; font-size: 15px; color: var(--ink); }
     .art-meta { font-size: 12.5px; color: var(--muted); }
     .art-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .cover-preview {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cover-preview img {
+      max-height: 110px;
+      max-width: 180px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
 
     .wysiwyg-bar {
       display: flex;
@@ -169,8 +188,14 @@
       color: #065f46;
       border: 1px solid #10b981;
     }
+    .status-box.building {
+      background: #eff6ff;
+      color: #1e40af;
+      border-color: #60a5fa;
+    }
     @media (prefers-color-scheme: dark) {
       .status-box { background: #064e3b; color: #a7f3d0; }
+      .status-box.building { background: #1e3a8a; color: #bfdbfe; }
     }
     .toast {
       position: fixed;
@@ -222,6 +247,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="articles">Статьи</button>
+      <button class="tab-btn" data-tab="comments">Комментарии</button>
       <button class="tab-btn" data-tab="settings">Реквизиты</button>
     </div>
 
@@ -232,10 +258,19 @@
           <button class="btn btn-accent" id="newBtn" style="flex:1">+ Новая статья</button>
           <button class="btn btn-secondary" id="refreshBtn">Обновить</button>
         </div>
-        <div class="field">
+        <div class="row2" style="margin-bottom:10px">
           <input type="text" id="searchBox" placeholder="Поиск по заголовку...">
+          <select id="filterBox">
+            <option value="all">Все разделы</option>
+            <option value="pub">Только опубликованные</option>
+            <option value="draft">Только черновики</option>
+            <option value="reporter">Наш Репортёр</option>
+            <option value="video_band">Видеолента</option>
+          </select>
         </div>
+        <div id="articlesCount" style="font-size:12.5px;color:var(--muted);margin-bottom:8px"></div>
         <div id="articlesList">Загрузка базы...</div>
+        <button id="loadMoreBtn" class="btn btn-secondary hidden" style="width:100%;margin-top:12px">Показать ещё</button>
       </div>
 
       <div id="editMode" class="hidden">
@@ -268,9 +303,15 @@
             </select>
           </div>
         </div>
-        <div class="field">
-          <label>Темы (через запятую)</label>
-          <input type="text" id="edThemes" placeholder="коррупция, чиновники, нарушения">
+        <div class="row2">
+          <div class="field">
+            <label>Дата публикации</label>
+            <input type="datetime-local" id="edDate">
+          </div>
+          <div class="field">
+            <label>Темы (через запятую)</label>
+            <input type="text" id="edThemes" placeholder="коррупция, чиновники, нарушения">
+          </div>
         </div>
         <div class="field">
           <label>Обложка статьи</label>
@@ -278,6 +319,10 @@
             <input type="text" id="edCover" placeholder="media/uploads/...">
             <input type="file" id="coverFile" accept="image/*" class="hidden">
             <button type="button" class="btn btn-secondary" onclick="document.getElementById('coverFile').click()">Фото</button>
+          </div>
+          <div id="coverPreviewWrap" class="cover-preview hidden">
+            <img id="coverPreviewImg" src="" alt="">
+            <button type="button" class="btn btn-secondary" id="clearCoverBtn">Убрать обложку</button>
           </div>
         </div>
         <div class="field">
@@ -301,6 +346,15 @@
         </div>
         <button class="btn btn-primary" id="saveArtBtnBottom" style="width:100%">Сохранить и опубликовать</button>
       </div>
+    </div>
+
+    <!-- Comments -->
+    <div id="tab-comments" class="card hidden">
+      <h3 style="margin-top:0">Комментарии на сайте</h3>
+      <div class="field">
+        <input type="text" id="commSearch" placeholder="Поиск по автору или тексту...">
+      </div>
+      <div id="commentsList">Загрузка...</div>
     </div>
 
     <!-- Settings -->
@@ -340,6 +394,8 @@
     let DB = null;
     let DB_SHA = '';
     let htmlMode = false;
+    let shownLimit = 40;
+    let pollTimer = null;
 
     function toast(msg) {
       const el = document.getElementById('toast');
@@ -367,6 +423,18 @@
       return btoa(bin);
     }
 
+    function tsToLocalInput(ts) {
+      const d = new Date((ts || Math.floor(Date.now() / 1000)) * 1000);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function localInputToTs(val) {
+      if (!val) return Math.floor(Date.now() / 1000);
+      const ms = Date.parse(val);
+      return isNaN(ms) ? Math.floor(Date.now() / 1000) : Math.floor(ms / 1000);
+    }
+
     async function ghFetch(path, opts = {}) {
       const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path}`, {
         ...opts,
@@ -390,12 +458,48 @@
       const rawText = await ghFetch(`/git/blobs/${DB_SHA}`, { raw: true });
       DB = JSON.parse(rawText);
       renderArticles();
+      renderComments();
       fillSettings();
+    }
+
+    async function pollDeployStatus() {
+      if (pollTimer) clearInterval(pollTimer);
+      const b = document.getElementById('deployBanner');
+      b.className = 'status-box building';
+      b.textContent = 'Сохранено! Запускается сборка сайта...';
+      b.classList.remove('hidden');
+
+      let attempts = 0;
+      pollTimer = setInterval(async () => {
+        attempts++;
+        try {
+          const data = await ghFetch(`/actions/runs?per_page=1&_=${Date.now()}`);
+          const run = (data.workflow_runs || [])[0];
+          if (run) {
+            if (run.status === 'completed') {
+              clearInterval(pollTimer);
+              b.className = 'status-box';
+              b.innerHTML = 'Опубликовано на <a href="/" target="_blank"><strong>anticorr.info ✓</strong></a> (если не видно сразу — обновите страницу)';
+              return;
+            }
+            b.className = 'status-box building';
+            b.textContent = `Идёт публикация на сайт (${run.status === 'in_progress' ? 'сборка...' : 'в очереди...'})`;
+          }
+        } catch {
+          clearInterval(pollTimer);
+          b.className = 'status-box';
+          b.innerHTML = 'Сохранено! Сайт обновится на <a href="/" target="_blank">anticorr.info</a> через ~30 секунд.';
+        }
+        if (attempts >= 20) {
+          clearInterval(pollTimer);
+          b.className = 'status-box';
+          b.innerHTML = 'Сборка завершается. Проверьте <a href="/" target="_blank">anticorr.info</a>.';
+        }
+      }, 4000);
     }
 
     async function saveDatabase(commitMsg) {
       toast('Сохранение на GitHub...');
-      // Refresh latest sha right before save
       const meta = await ghFetch(`/contents/database.json?ref=${BRANCH}&_=${Date.now()}`);
       const contentB64 = utf8ToB64(JSON.stringify(DB, null, 2));
       const res = await ghFetch('/contents/database.json', {
@@ -409,10 +513,8 @@
         })
       });
       DB_SHA = res.content.sha;
-      const b = document.getElementById('deployBanner');
-      b.innerHTML = 'Сохранено! Сайт автоматически пересобирается (~30 сек) и обновится на <a href="/" target="_blank">anticorr.info</a>.';
-      b.classList.remove('hidden');
-      toast('Опубликовано!');
+      toast('Сохранено!');
+      pollDeployStatus();
     }
 
     async function resizeImageToJpegBytes(file, maxW = 1400) {
@@ -458,25 +560,87 @@
       return path;
     }
 
+    function updateCoverPreview() {
+      const val = document.getElementById('edCover').value.trim();
+      const wrap = document.getElementById('coverPreviewWrap');
+      const img = document.getElementById('coverPreviewImg');
+      if (val) {
+        img.src = val.startsWith('http') ? val : '/' + val.replace(/^\/+/, '');
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
     function renderArticles() {
       const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const flt = document.getElementById('filterBox').value;
       const box = document.getElementById('articlesList');
-      const items = (DB.articles || []).filter(a => !q || (a.title || '').toLowerCase().includes(q));
+      const items = (DB.articles || []).filter(a => {
+        if (q && !(a.title || '').toLowerCase().includes(q)) return false;
+        if (flt === 'pub' && a.status != 1) return false;
+        if (flt === 'draft' && a.status != 0) return false;
+        if (flt === 'reporter' && a.type !== 'reporter') return false;
+        if (flt === 'video_band' && a.type !== 'video_band') return false;
+        return true;
+      });
+      document.getElementById('articlesCount').textContent = `Найдено материалов: ${items.length}`;
       if (!items.length) {
         box.innerHTML = '<p style="color:var(--muted)">Ничего не найдено.</p>';
+        document.getElementById('loadMoreBtn').classList.add('hidden');
         return;
       }
-      box.innerHTML = items.slice(0, 60).map(a => `
+      const visible = items.slice(0, shownLimit);
+      box.innerHTML = visible.map(a => `
         <div class="art-item">
           <div class="art-title">${esc(a.title)}</div>
-          <div class="art-meta">ID #${a.nid} · ${esc(a.type)} · ${a.status == 1 ? 'Опубликовано' : 'Черновик'}</div>
+          <div class="art-meta">ID #${a.nid} · ${esc(a.type)} · ${a.status == 1 ? 'Опубликовано' : 'Черновик'} · ${new Date((a.created||0)*1000).toLocaleDateString('ru-RU')}</div>
           <div class="art-actions">
             <button class="btn btn-secondary" onclick="editArticle(${a.nid})">Редактировать</button>
             <button class="btn btn-danger" onclick="deleteArticle(${a.nid})">Удалить</button>
           </div>
         </div>
       `).join('');
+      document.getElementById('loadMoreBtn').classList.toggle('hidden', items.length <= shownLimit);
     }
+
+    function renderComments() {
+      const q = document.getElementById('commSearch').value.trim().toLowerCase();
+      const box = document.getElementById('commentsList');
+      const all = [];
+      for (const a of (DB.articles || [])) {
+        for (const c of (a.comments || [])) {
+          const text = `${c.author || ''} ${c.body || ''} ${a.title || ''}`.toLowerCase();
+          if (!q || text.includes(q)) {
+            all.push({ nid: a.nid, articleTitle: a.title, ...c });
+          }
+        }
+      }
+      all.sort((x, y) => (y.created || 0) - (x.created || 0));
+      if (!all.length) {
+        box.innerHTML = '<p style="color:var(--muted)">Комментариев не найдено.</p>';
+        return;
+      }
+      box.innerHTML = all.slice(0, 60).map(c => `
+        <div class="art-item">
+          <div class="art-meta"><strong>${esc(c.author || 'Гость')}</strong> · к статье «${esc(c.articleTitle)}»</div>
+          <div>${c.body || ''}</div>
+          <div class="art-actions">
+            <button class="btn btn-danger" onclick="deleteComment(${c.nid}, ${c.cid})">Удалить комментарий</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.deleteComment = async (nid, cid) => {
+      if (!confirm('Удалить комментарий?')) return;
+      const a = DB.articles.find(x => x.nid === nid);
+      if (a) {
+        a.comments = (a.comments || []).filter(c => c.cid !== cid);
+        await saveDatabase(`Delete comment #${cid} via mobile admin`);
+        renderComments();
+      }
+    };
 
     function openEditor(a) {
       document.getElementById('listMode').classList.add('hidden');
@@ -486,8 +650,10 @@
       document.getElementById('edTitle').value = a.title || '';
       document.getElementById('edType').value = a.type || 'news_full';
       document.getElementById('edStatus').value = String(a.status ?? 1);
+      document.getElementById('edDate').value = tsToLocalInput(a.created);
       document.getElementById('edThemes').value = (a.theme || []).join(', ');
       document.getElementById('edCover').value = a.cover_image || '';
+      updateCoverPreview();
       document.getElementById('edIntro').value = a.intro || '';
       htmlMode = false;
       document.getElementById('edVisual').classList.remove('hidden');
@@ -535,12 +701,19 @@
       }
     };
 
+    document.getElementById('edCover').oninput = updateCoverPreview;
+    document.getElementById('clearCoverBtn').onclick = () => {
+      document.getElementById('edCover').value = '';
+      updateCoverPreview();
+    };
+
     document.getElementById('coverFile').onchange = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
       try {
         const path = await uploadImageToGitHub(file);
         document.getElementById('edCover').value = path;
+        updateCoverPreview();
       } catch (err) {
         alert(err.message);
       }
@@ -566,6 +739,7 @@
         : document.getElementById('edVisual').innerHTML;
       const cover = document.getElementById('edCover').value.trim() || null;
       const themes = document.getElementById('edThemes').value.split(',').map(s => s.trim()).filter(Boolean);
+      const createdTs = localInputToTs(document.getElementById('edDate').value);
       const now = Math.floor(Date.now() / 1000);
 
       if (nidStr) {
@@ -575,6 +749,7 @@
           a.title = title;
           a.type = document.getElementById('edType').value;
           a.status = parseInt(document.getElementById('edStatus').value, 10);
+          a.created = createdTs;
           a.theme = themes;
           a.cover_image = cover;
           a.intro = document.getElementById('edIntro').value;
@@ -584,6 +759,7 @@
             a.images = [cover, ...(a.images || [])];
           }
         }
+        DB.articles.sort((x, y) => (y.created || 0) - (x.created || 0));
         await saveDatabase(`Update article #${nid} via mobile admin`);
       } else {
         const maxNid = DB.articles.reduce((m, x) => Math.max(m, parseInt(x.nid || 0, 10)), 0);
@@ -595,7 +771,7 @@
           status: parseInt(document.getElementById('edStatus').value, 10),
           promote: 1,
           sticky: 0,
-          created: now,
+          created: createdTs,
           changed: now,
           alias: `article/${nid}`,
           author: 'Редакция AntiCorr.info',
@@ -611,6 +787,7 @@
           video: null,
           comments: []
         });
+        DB.articles.sort((x, y) => (y.created || 0) - (x.created || 0));
         await saveDatabase(`Add article #${nid} via mobile admin`);
       }
 
@@ -621,13 +798,16 @@
 
     document.getElementById('saveArtBtn').onclick = handleSaveArticle;
     document.getElementById('saveArtBtnBottom').onclick = handleSaveArticle;
-    document.getElementById('newBtn').onclick = () => openEditor({ nid: '', title: '', type: 'news_full', status: 1, theme: ['коррупция'], cover_image: '', intro: '', body: '<p></p>' });
+    document.getElementById('newBtn').onclick = () => openEditor({ nid: '', title: '', type: 'news_full', status: 1, created: Math.floor(Date.now()/1000), theme: ['коррупция'], cover_image: '', intro: '', body: '<p></p>' });
     document.getElementById('backBtn').onclick = () => {
       document.getElementById('editMode').classList.add('hidden');
       document.getElementById('listMode').classList.remove('hidden');
     };
     document.getElementById('refreshBtn').onclick = () => loadDatabase().catch(e => alert(e.message));
-    document.getElementById('searchBox').oninput = renderArticles;
+    document.getElementById('searchBox').oninput = () => { shownLimit = 40; renderArticles(); };
+    document.getElementById('filterBox').onchange = () => { shownLimit = 40; renderArticles(); };
+    document.getElementById('loadMoreBtn').onclick = () => { shownLimit += 50; renderArticles(); };
+    document.getElementById('commSearch').oninput = renderComments;
 
     function fillSettings() {
       const s = DB.site || {};
@@ -657,6 +837,7 @@
         btn.classList.add('active');
         const tab = btn.dataset.tab;
         document.getElementById('tab-articles').classList.toggle('hidden', tab !== 'articles');
+        document.getElementById('tab-comments').classList.toggle('hidden', tab !== 'comments');
         document.getElementById('tab-settings').classList.toggle('hidden', tab !== 'settings');
       };
     });
