@@ -450,6 +450,14 @@
       const rawText = await ghFetch(`/git/blobs/${DB_SHA}`, { raw: true });
       DB = JSON.parse(rawText);
       renderArticles();
+      const editNid = parseInt(new URLSearchParams(location.search).get('edit') || '', 10);
+      if (editNid) {
+        const target = (DB.articles || []).find(x => x.nid === editNid);
+        if (target) {
+          openEditor(target);
+          history.replaceState(null, '', location.pathname);
+        }
+      }
     }
 
     async function pollDeployStatus() {
