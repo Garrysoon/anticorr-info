@@ -153,6 +153,84 @@ document.getElementById('addLinkBtn').onclick = () => {
   if (url) fmt('createLink', url);
 };
 
+function sanitizeArticleHtml(rawHtml) {
+  const doc = new DOMParser().parseFromString(rawHtml || '', 'text/html');
+  const allowed = new Set(['P', 'H2', 'H3', 'STRONG', 'B', 'EM', 'I', 'U', 'UL', 'OL', 'LI', 'A', 'IMG', 'BLOCKQUOTE', 'BR']);
+  function cleanNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent);
+    if (node.nodeType !== Node.ELEMENT_NODE) return null;
+    const tag = node.tagName.toUpperCase();
+    if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'FORM'].includes(tag)) return null;
+    const frag = document.createDocumentFragment();
+    if (!allowed.has(tag)) {
+      for (const ch of Array.from(node.childNodes)) {
+        const c = cleanNode(ch);
+        if (c) frag.appendChild(c);
+      }
+      if (tag === 'DIV' && frag.childNodes.length) {
+        const p = document.createElement('p');
+        p.appendChild(frag);
+        return p;
+      }
+      return frag;
+    }
+    const el = document.createElement(tag === 'B' ? 'strong' : (tag === 'I' ? 'em' : tag.toLowerCase()));
+    if (tag === 'A') {
+      const href = (node.getAttribute('href') || '').trim();
+      if (/^(https?:|mailto:|\/|#)/i.test(href)) {
+        el.setAttribute('href', href);
+        if (href.startsWith('http')) { el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener'); }
+      }
+    } else if (tag === 'IMG') {
+      const src = (node.getAttribute('src') || '').trim();
+      if (/^(https?:|\/|media\/)/i.test(src)) {
+        el.setAttribute('src', src);
+        el.setAttribute('alt', (node.getAttribute('alt') || '').trim());
+      } else return null;
+    }
+    for (const ch of Array.from(node.childNodes)) {
+      const c = cleanNode(ch);
+      if (c) el.appendChild(c);
+    }
+    if ((tag === 'P' || tag === 'H2' || tag === 'H3' || tag === 'LI') && !el.textContent.replace(/\u00a0/g, '').trim() && !el.querySelector('img')) return null;
+    return el;
+  }
+  const out = document.createElement('div');
+  for (const ch of Array.from(doc.body.childNodes)) {
+    const c = cleanNode(ch);
+    if (c) out.appendChild(c);
+  }
+  return out.innerHTML || '<p></p>';
+}
+
+function normalizeThemes(raw) {
+  const seen = new Set();
+  return String(raw || '').split(',').map(s => s.replace(/^#+/, '').replace(/\s+/g, ' ').trim()).filter(s => {
+    const k = s.toLowerCase();
+    if (!k || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+document.getElementById('edVisual').addEventListener('paste', (e) => {
+  const htmlData = e.clipboardData && e.clipboardData.getData('text/html');
+  if (htmlData) {
+    e.preventDefault();
+    document.execCommand('insertHTML', false, sanitizeArticleHtml(htmlData));
+    toast('Форматирование очищено при вставке');
+  }
+});
+
+document.getElementById('cleanHtmlBtn').onclick = () => {
+  const vis = document.getElementById('edVisual');
+  const raw = document.getElementById('edHtml');
+  const cleaned = sanitizeArticleHtml(htmlMode ? raw.value : vis.innerHTML);
+  vis.innerHTML = cleaned;
+  raw.value = cleaned;
+  toast('Разметка очищена');
+};
+
 document.getElementById('toggleHtmlBtn').onclick = () => {
   const vis = document.getElementById('edVisual');
   const raw = document.getElementById('edHtml');
@@ -198,15 +276,16 @@ document.getElementById('inlineImgInput').onchange = async (e) => {
 
 document.getElementById('saveArticleBtn').onclick = async () => {
   const nid = document.getElementById('edNid').value;
-  const body = htmlMode
+  const rawBody = htmlMode
     ? document.getElementById('edHtml').value
     : document.getElementById('edVisual').innerHTML;
+  const body = sanitizeArticleHtml(rawBody);
 
   const payload = {
     title: document.getElementById('edTitle').value,
     type: document.getElementById('edType').value,
     status: parseInt(document.getElementById('edStatus').value, 10),
-    theme: document.getElementById('edThemes').value.split(',').map(s => s.trim()).filter(Boolean),
+    theme: normalizeThemes(document.getElementById('edThemes').value),
     cover_image: document.getElementById('edCover').value.trim() || null,
     intro: document.getElementById('edIntro').value,
     body

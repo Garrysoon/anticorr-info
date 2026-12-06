@@ -338,7 +338,8 @@
             <button type="button" onclick="fmt('insertUnorderedList')">• Список</button>
             <button type="button" id="linkBtn">Ссылка</button>
             <input type="file" id="inlineFile" accept="image/*" class="hidden">
-            <button type="button" onclick="document.getElementById('inlineFile').click()">+ Фото</button>
+            <button type="button" id="inlineBtn" onclick="document.getElementById('inlineFile').click()">+ Фото</button>
+            <button type="button" id="cleanHtmlBtn">Очистить</button>
             <button type="button" id="htmlBtn" style="margin-left:auto">HTML</button>
           </div>
           <div id="edVisual" class="wysiwyg-area" contenteditable="true"></div>
@@ -685,6 +686,92 @@
       if (url) fmt('createLink', url);
     };
 
+    function sanitizeArticleHtml(rawHtml) {
+      const doc = new DOMParser().parseFromString(rawHtml || '', 'text/html');
+      const allowed = new Set(['P', 'H2', 'H3', 'STRONG', 'B', 'EM', 'I', 'U', 'UL', 'OL', 'LI', 'A', 'IMG', 'BLOCKQUOTE', 'BR']);
+      function cleanNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent);
+        if (node.nodeType !== Node.ELEMENT_NODE) return null;
+        const tag = node.tagName.toUpperCase();
+        if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'FORM'].includes(tag)) return null;
+        const frag = document.createDocumentFragment();
+        if (!allowed.has(tag)) {
+          for (const ch of Array.from(node.childNodes)) {
+            const c = cleanNode(ch);
+            if (c) frag.appendChild(c);
+          }
+          if (tag === 'DIV' && frag.childNodes.length) {
+            const p = document.createElement('p');
+            p.appendChild(frag);
+            return p;
+          }
+          return frag;
+        }
+        const el = document.createElement(tag === 'B' ? 'strong' : (tag === 'I' ? 'em' : tag.toLowerCase()));
+        if (tag === 'A') {
+          const href = (node.getAttribute('href') || '').trim();
+          if (/^(https?:|mailto:|\/|#)/i.test(href)) {
+            el.setAttribute('href', href);
+            if (href.startsWith('http')) {
+              el.setAttribute('target', '_blank');
+              el.setAttribute('rel', 'noopener');
+            }
+          }
+        } else if (tag === 'IMG') {
+          const src = (node.getAttribute('src') || '').trim();
+          if (/^(https?:|\/|media\/)/i.test(src)) {
+            el.setAttribute('src', src);
+            el.setAttribute('alt', (node.getAttribute('alt') || '').trim());
+          } else {
+            return null;
+          }
+        }
+        for (const ch of Array.from(node.childNodes)) {
+          const c = cleanNode(ch);
+          if (c) el.appendChild(c);
+        }
+        if ((tag === 'P' || tag === 'H2' || tag === 'H3' || tag === 'LI') && !el.textContent.replace(/\u00a0/g, '').trim() && !el.querySelector('img')) {
+          return null;
+        }
+        return el;
+      }
+      const out = document.createElement('div');
+      for (const ch of Array.from(doc.body.childNodes)) {
+        const c = cleanNode(ch);
+        if (c) out.appendChild(c);
+      }
+      return out.innerHTML || '<p></p>';
+    }
+
+    function normalizeThemes(raw) {
+      const seen = new Set();
+      return String(raw || '').split(',').map(s => s.replace(/^#+/, '').replace(/\s+/g, ' ').trim()).filter(s => {
+        const k = s.toLowerCase();
+        if (!k || seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+    }
+
+    document.getElementById('edVisual').addEventListener('paste', (e) => {
+      const htmlData = e.clipboardData && e.clipboardData.getData('text/html');
+      if (htmlData) {
+        e.preventDefault();
+        const cleaned = sanitizeArticleHtml(htmlData);
+        document.execCommand('insertHTML', false, cleaned);
+        toast('Форматирование очищено при вставке');
+      }
+    });
+
+    document.getElementById('cleanHtmlBtn').onclick = () => {
+      const vis = document.getElementById('edVisual');
+      const raw = document.getElementById('edHtml');
+      const cleaned = sanitizeArticleHtml(htmlMode ? raw.value : vis.innerHTML);
+      vis.innerHTML = cleaned;
+      raw.value = cleaned;
+      toast('Разметка очищена');
+    };
+
     document.getElementById('htmlBtn').onclick = () => {
       const vis = document.getElementById('edVisual');
       const raw = document.getElementById('edHtml');
@@ -734,11 +821,12 @@
       const nidStr = document.getElementById('edNid').value;
       const title = document.getElementById('edTitle').value.trim();
       if (!title) { alert('Введите заголовок'); return; }
-      const body = htmlMode
+      const rawBody = htmlMode
         ? document.getElementById('edHtml').value
         : document.getElementById('edVisual').innerHTML;
+      const body = sanitizeArticleHtml(rawBody);
       const cover = document.getElementById('edCover').value.trim() || null;
-      const themes = document.getElementById('edThemes').value.split(',').map(s => s.trim()).filter(Boolean);
+      const themes = normalizeThemes(document.getElementById('edThemes').value);
       const createdTs = localInputToTs(document.getElementById('edDate').value);
       const now = Math.floor(Date.now() / 1000);
 
