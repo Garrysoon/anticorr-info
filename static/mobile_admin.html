@@ -225,6 +225,41 @@
       border: 1px solid var(--border);
       object-fit: cover;
     }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .gallery-thumb {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+    }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
 
     .wysiwyg-bar {
       display: flex;
@@ -422,14 +457,18 @@
             <button type="button" onclick="fmt('formatBlock','h2')">H2</button>
             <button type="button" onclick="fmt('insertUnorderedList')">• Список</button>
             <button type="button" id="linkBtn">Ссылка</button>
-            <input type="file" id="inlineFile" accept="image/*" multiple class="hidden">
-            <button type="button" id="inlineBtn" onclick="document.getElementById('inlineFile').click()">+ Фото</button>
             <button type="button" id="videoBtn">+ Видео</button>
             <button type="button" id="cleanHtmlBtn">Очистить</button>
             <button type="button" id="htmlBtn" style="margin-left:auto">HTML</button>
           </div>
           <div id="edVisual" class="wysiwyg-area" contenteditable="true"></div>
           <textarea id="edHtml" rows="12" class="hidden" style="border-radius:0 0 8px 8px"></textarea>
+        </div>
+        <div class="field">
+          <label>Галерея (дополнительные фото под статьёй)</label>
+          <input type="file" id="galleryFile" accept="image/*" multiple class="hidden">
+          <button type="button" class="btn btn-secondary" id="galleryBtn" onclick="document.getElementById('galleryFile').click()">+ Добавить фото в галерею</button>
+          <div id="galleryPreview" class="gallery-grid hidden"></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="btn btn-secondary" id="previewBtn">Предпросмотр</button>
@@ -460,6 +499,7 @@
     let DB_SHA = '';
     let htmlMode = false;
     let currentSourceImage = '';
+    let currentGallery = [];
     let shownLimit = 40;
     let pollTimer = null;
 
@@ -654,6 +694,28 @@
       }
     }
 
+    function renderGalleryPreview() {
+      const box = document.getElementById('galleryPreview');
+      if (!currentGallery.length) {
+        box.innerHTML = '';
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = currentGallery.map((p, idx) => `
+        <div class="gallery-thumb">
+          <img src="${esc(resolvePreviewUrl(p))}" alt="">
+          <button type="button" class="gallery-del" onclick="removeGalleryPhoto(${idx})" title="Убрать">×</button>
+        </div>
+      `).join('');
+    }
+
+    window.removeGalleryPhoto = (idx) => {
+      currentGallery.splice(idx, 1);
+      renderGalleryPreview();
+      scheduleAutosave();
+    };
+
     function renderArticles() {
       const q = document.getElementById('searchBox').value.trim().toLowerCase();
       const flt = document.getElementById('filterBox').value;
@@ -703,6 +765,7 @@
         date: document.getElementById('edDate').value,
         themes: document.getElementById('edThemes').value,
         cover: document.getElementById('edCover').value,
+        gallery: currentGallery.slice(),
         intro: document.getElementById('edIntro').value,
         body,
         savedAt: Date.now()
@@ -757,6 +820,8 @@
       currentSourceImage = a.source_image || '';
       document.getElementById('srcImgBtn').classList.toggle('hidden', !currentSourceImage);
       updateCoverPreview();
+      currentGallery = (a.images || []).filter(p => p && p !== (a.cover_image || '') && !(a.body || '').includes(p));
+      renderGalleryPreview();
       document.getElementById('edIntro').value = a.intro || '';
       htmlMode = false;
       document.getElementById('edVisual').classList.remove('hidden');
@@ -1011,51 +1076,22 @@
       }
     };
 
-    let savedRange = null;
-    const visEl = document.getElementById('edVisual');
-    ['keyup', 'mouseup', 'touchend', 'blur'].forEach(ev => {
-      visEl.addEventListener(ev, () => {
-        const sel = window.getSelection();
-        if (sel && sel.rangeCount > 0 && visEl.contains(sel.anchorNode)) {
-          savedRange = sel.getRangeAt(0).cloneRange();
-        }
-      });
-    });
-
-    document.getElementById('inlineFile').onchange = async (e) => {
+    document.getElementById('galleryFile').onchange = async (e) => {
       const files = Array.from(e.target.files || []);
       e.target.value = '';
       if (!files.length) return;
-      const btn = document.getElementById('inlineBtn');
+      const btn = document.getElementById('galleryBtn');
       const prevBtnText = btn.textContent;
       btn.disabled = true;
       try {
-        const visualParts = [];
-        const htmlParts = [];
         for (let i = 0; i < files.length; i++) {
           btn.textContent = files.length > 1 ? `Загрузка ${i + 1}/${files.length}...` : 'Загрузка...';
           const path = await uploadImageToGitHub(files[i]);
-          const localUrl = localImagePreviews.get(path) || `/${path}`;
-          visualParts.push(`<p><img src="${localUrl}" data-repo-src="/${path}" alt=""></p>`);
-          htmlParts.push(`<p><img src="/${path}" alt=""></p>`);
+          if (!currentGallery.includes(path)) currentGallery.push(path);
         }
-        if (htmlMode) {
-          document.getElementById('edHtml').value += '\n' + htmlParts.join('');
-        } else {
-          const imgHtml = visualParts.join('');
-          visEl.focus();
-          const sel = window.getSelection();
-          if (savedRange && visEl.contains(savedRange.startContainer)) {
-            sel.removeAllRanges();
-            sel.addRange(savedRange);
-            document.execCommand('insertHTML', false, imgHtml);
-          } else {
-            visEl.insertAdjacentHTML('beforeend', imgHtml);
-          }
-          savedRange = null;
-        }
+        renderGalleryPreview();
         scheduleAutosave();
-        toast(files.length > 1 ? `Загружено и вставлено фото: ${files.length}` : 'Фото добавлено в статью');
+        toast(files.length > 1 ? `Добавлено в галерею: ${files.length}` : 'Фото добавлено в галерею');
       } catch (err) {
         alert(err.message);
       } finally {
@@ -1076,6 +1112,7 @@
       const themes = normalizeThemes(document.getElementById('edThemes').value);
       const createdTs = localInputToTs(document.getElementById('edDate').value);
       const now = Math.floor(Date.now() / 1000);
+      const finalImages = Array.from(new Set([...(cover ? [cover] : []), ...currentGallery]));
 
       if (nidStr) {
         const nid = parseInt(nidStr, 10);
@@ -1090,9 +1127,7 @@
           a.intro = document.getElementById('edIntro').value;
           a.body = body;
           a.changed = now;
-          if (cover && !(a.images || []).includes(cover)) {
-            a.images = [cover, ...(a.images || [])];
-          }
+          a.images = finalImages;
         }
         DB.articles.sort((x, y) => (y.created || 0) - (x.created || 0));
         await saveDatabase(`Update article #${nid} via mobile admin`);
@@ -1118,7 +1153,7 @@
           summary: '',
           body,
           cover_image: cover,
-          images: cover ? [cover] : [],
+          images: finalImages,
           video: null,
           comments: []
         });
@@ -1148,6 +1183,8 @@
         document.getElementById('edThemes').value = d.themes || '';
         document.getElementById('edCover').value = d.cover || '';
         updateCoverPreview();
+        currentGallery = Array.isArray(d.gallery) ? d.gallery : [];
+        renderGalleryPreview();
         document.getElementById('edIntro').value = d.intro || '';
         document.getElementById('edVisual').innerHTML = d.body || '<p></p>';
         document.getElementById('edHtml').value = d.body || '';
@@ -1171,14 +1208,18 @@
       const body = sanitizeArticleHtml(rawBody);
       const dt = document.getElementById('edDate').value;
       const dateStr = dt ? new Date(dt).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-      const coverHtml = cover ? `<img src="${cover.startsWith('http') || cover.startsWith('/') ? esc(cover) : '/' + esc(cover)}" alt="">` : '';
+      const coverHtml = cover ? `<img src="${esc(resolvePreviewUrl(cover))}" alt="">` : '';
       const introHtml = intro ? `<p style="font-weight:600;font-size:15.5px">${esc(intro)}</p>` : '';
+      const galHtml = currentGallery.length
+        ? `<div class="gallery-grid" style="margin-top:14px">${currentGallery.map(p => `<div class="gallery-thumb"><img src="${esc(resolvePreviewUrl(p))}" alt=""></div>`).join('')}</div>`
+        : '';
       document.getElementById('previewBody').innerHTML = `
         <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">${esc(dateStr)}</div>
         <h2 style="margin:0 0 10px">${esc(title)}</h2>
         ${coverHtml}
         ${introHtml}
         <div style="line-height:1.65">${body}</div>
+        ${galHtml}
       `;
       document.getElementById('previewModal').classList.remove('hidden');
     };
