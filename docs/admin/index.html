@@ -126,9 +126,33 @@
       gap: 8px;
     }
     .art-item:last-child { border-bottom: none; }
+    .art-item.is-hidden { opacity: 0.75; }
     .art-title { font-weight: 600; font-size: 15px; color: var(--ink); }
     .art-meta { font-size: 12.5px; color: var(--muted); }
     .art-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge-hidden {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+    .autosave-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+      font-size: 13.5px;
+    }
 
     .cover-preview {
       margin-top: 8px;
@@ -257,7 +281,7 @@
           <select id="filterBox">
             <option value="all">Все разделы</option>
             <option value="pub">Только опубликованные</option>
-            <option value="draft">Только черновики</option>
+            <option value="draft">Только скрытые (черновики)</option>
             <option value="reporter">Наш Репортёр</option>
             <option value="video_band">Видеолента</option>
           </select>
@@ -272,6 +296,14 @@
           <button class="btn btn-secondary" id="backBtn">← Назад</button>
           <strong id="edHeader">Новая статья</strong>
           <button class="btn btn-primary" id="saveArtBtn">Опубликовать</button>
+        </div>
+
+        <div id="autosaveBar" class="autosave-bar hidden">
+          <span id="autosaveText">Найден несохранённый черновик</span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-primary" id="restoreDraftBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Восстановить</button>
+            <button type="button" class="btn btn-secondary" id="discardDraftBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Сбросить</button>
+          </div>
         </div>
 
         <input type="hidden" id="edNid">
@@ -293,7 +325,7 @@
             <label>Статус</label>
             <select id="edStatus">
               <option value="1">Опубликовано</option>
-              <option value="0">Черновик</option>
+              <option value="0">Скрыто (черновик)</option>
             </select>
           </div>
         </div>
@@ -550,16 +582,73 @@
       }
       const visible = items.slice(0, shownLimit);
       box.innerHTML = visible.map(a => `
-        <div class="art-item">
+        <div class="art-item ${a.status == 1 ? '' : 'is-hidden'}">
           <div class="art-title">${esc(a.title)}</div>
-          <div class="art-meta">ID #${a.nid} · ${esc(a.type)} · ${a.status == 1 ? 'Опубликовано' : 'Черновик'} · ${new Date((a.created||0)*1000).toLocaleDateString('ru-RU')}</div>
+          <div class="art-meta">ID #${a.nid} · ${esc(a.type)} · ${a.status == 1 ? 'Опубликовано' : '<span class="badge-hidden">Скрыто</span>'} · ${new Date((a.created||0)*1000).toLocaleDateString('ru-RU')}</div>
           <div class="art-actions">
             <button class="btn btn-secondary" onclick="editArticle(${a.nid})">Редактировать</button>
+            <button class="btn btn-secondary" onclick="toggleArticleStatus(${a.nid})">${a.status == 1 ? 'Скрыть' : 'Опубликовать'}</button>
+            ${a.status == 1 ? `<a class="btn btn-secondary" href="/article/${a.nid}/" target="_blank" rel="noopener" style="text-decoration:none">На сайте</a>` : ''}
             <button class="btn btn-danger" onclick="deleteArticle(${a.nid})">Удалить</button>
           </div>
         </div>
       `).join('');
       document.getElementById('loadMoreBtn').classList.toggle('hidden', items.length <= shownLimit);
+    }
+
+    const AUTOSAVE_KEY = 'anticorr_editor_autosave';
+    let autosaveTimer = null;
+
+    function getDraftSnapshot() {
+      const body = htmlMode
+        ? document.getElementById('edHtml').value
+        : document.getElementById('edVisual').innerHTML;
+      return {
+        nid: document.getElementById('edNid').value || '',
+        title: document.getElementById('edTitle').value,
+        type: document.getElementById('edType').value,
+        status: document.getElementById('edStatus').value,
+        date: document.getElementById('edDate').value,
+        themes: document.getElementById('edThemes').value,
+        cover: document.getElementById('edCover').value,
+        intro: document.getElementById('edIntro').value,
+        body,
+        savedAt: Date.now()
+      };
+    }
+
+    function scheduleAutosave() {
+      if (document.getElementById('editMode').classList.contains('hidden')) return;
+      clearTimeout(autosaveTimer);
+      autosaveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(getDraftSnapshot()));
+        } catch (e) {}
+      }, 400);
+    }
+
+    function clearAutosave() {
+      clearTimeout(autosaveTimer);
+      localStorage.removeItem(AUTOSAVE_KEY);
+      document.getElementById('autosaveBar').classList.add('hidden');
+    }
+
+    function checkAutosaveBanner(a) {
+      const bar = document.getElementById('autosaveBar');
+      bar.classList.add('hidden');
+      try {
+        const raw = localStorage.getItem(AUTOSAVE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (String(d.nid || '') !== String(a.nid || '')) return;
+        const hasDiff = (d.title || '') !== (a.title || '') ||
+          (d.intro || '') !== (a.intro || '') ||
+          (d.body || '') !== (a.body || '<p></p>');
+        if (!hasDiff) return;
+        const when = d.savedAt ? new Date(d.savedAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '';
+        document.getElementById('autosaveText').textContent = `Найден несохранённый черновик${when ? ` (${when})` : ''}`;
+        bar.classList.remove('hidden');
+      } catch (e) {}
     }
 
     function openEditor(a) {
@@ -580,12 +669,25 @@
       document.getElementById('edHtml').classList.add('hidden');
       document.getElementById('edVisual').innerHTML = a.body || '<p></p>';
       document.getElementById('edHtml').value = a.body || '';
+      checkAutosaveBanner(a);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     window.editArticle = (nid) => {
       const a = DB.articles.find(x => x.nid === nid);
       if (a) openEditor(a);
+    };
+
+    window.toggleArticleStatus = async (nid) => {
+      const a = DB.articles.find(x => x.nid === nid);
+      if (!a) return;
+      const nextStatus = a.status == 1 ? 0 : 1;
+      const actionLabel = nextStatus === 0 ? 'Скрыть статью с сайта' : 'Вернуть статью на сайт';
+      if (!confirm(`${actionLabel} #${nid}?`)) return;
+      a.status = nextStatus;
+      a.changed = Math.floor(Date.now() / 1000);
+      await saveDatabase(`${nextStatus === 0 ? 'Hide' : 'Publish'} article #${nid} via mobile admin`);
+      renderArticles();
     };
 
     window.deleteArticle = async (nid) => {
@@ -798,10 +900,39 @@
         await saveDatabase(`Add article #${nid} via mobile admin`);
       }
 
+      clearAutosave();
       document.getElementById('editMode').classList.add('hidden');
       document.getElementById('listMode').classList.remove('hidden');
       renderArticles();
     }
+
+    ['edTitle', 'edType', 'edStatus', 'edDate', 'edThemes', 'edCover', 'edIntro', 'edVisual', 'edHtml'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', scheduleAutosave);
+      el.addEventListener('change', scheduleAutosave);
+    });
+
+    document.getElementById('restoreDraftBtn').onclick = () => {
+      try {
+        const d = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || '{}');
+        document.getElementById('edTitle').value = d.title || '';
+        document.getElementById('edType').value = d.type || 'news_full';
+        document.getElementById('edStatus').value = d.status ?? '1';
+        if (d.date) document.getElementById('edDate').value = d.date;
+        document.getElementById('edThemes').value = d.themes || '';
+        document.getElementById('edCover').value = d.cover || '';
+        updateCoverPreview();
+        document.getElementById('edIntro').value = d.intro || '';
+        document.getElementById('edVisual').innerHTML = d.body || '<p></p>';
+        document.getElementById('edHtml').value = d.body || '';
+        document.getElementById('autosaveBar').classList.add('hidden');
+        toast('Черновик восстановлен');
+      } catch (e) {}
+    };
+    document.getElementById('discardDraftBtn').onclick = () => {
+      clearAutosave();
+      toast('Автосохранение сброшено');
+    };
 
     document.getElementById('saveArtBtn').onclick = handleSaveArticle;
     document.getElementById('saveArtBtnBottom').onclick = handleSaveArticle;
