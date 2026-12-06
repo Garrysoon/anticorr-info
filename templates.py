@@ -68,10 +68,13 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
 <body>
   <header class="site-header">
     <div class="container header-top">
-      <a href="/" class="brand">
-        <span class="brand-name">{brand_html}</span>
-        <span class="brand-slogan">{slogan}</span>
-      </a>
+      <div class="brand-wrap">
+        <a href="/" class="brand">
+          <span class="brand-name">{brand_html}</span>
+          <span class="brand-slogan">{slogan}</span>
+        </a>
+        <div class="brand-sub">ИА «Агентство Антикоррупционной Информации»</div>
+      </div>
       <div class="header-actions">
         <form class="search-form" action="/" method="get">
           <input type="text" name="q" value="{html.escape(query)}" placeholder="Поиск по статьям...">
