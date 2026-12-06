@@ -614,11 +614,14 @@
       });
     }
 
+    const localImagePreviews = new Map();
+
     async function uploadImageToGitHub(file) {
       toast('Загрузка фото...');
       const bytes = await resizeImageToJpegBytes(file);
       const name = `${Math.floor(Date.now() / 1000)}_${Math.random().toString(36).slice(2, 7)}.jpg`;
       const path = `media/uploads/${name}`;
+      localImagePreviews.set(path, URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' })));
       await ghFetch(`/contents/${path}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -632,12 +635,19 @@
       return path;
     }
 
+    function resolvePreviewUrl(path) {
+      const clean = String(path || '').trim();
+      const key = clean.replace(/^\/+/, '');
+      if (localImagePreviews.has(key)) return localImagePreviews.get(key);
+      return clean.startsWith('http') ? clean : '/' + key;
+    }
+
     function updateCoverPreview() {
       const val = document.getElementById('edCover').value.trim();
       const wrap = document.getElementById('coverPreviewWrap');
       const img = document.getElementById('coverPreviewImg');
       if (val) {
-        img.src = val.startsWith('http') ? val : '/' + val.replace(/^\/+/, '');
+        img.src = resolvePreviewUrl(val);
         wrap.classList.remove('hidden');
       } else {
         wrap.classList.add('hidden');
@@ -857,7 +867,8 @@
             }
           }
         } else if (tag === 'IMG') {
-          const src = (node.getAttribute('src') || '').trim();
+          const repoSrc = (node.getAttribute('data-repo-src') || '').trim();
+          const src = repoSrc || (node.getAttribute('src') || '').trim();
           if (/^(https?:|\/|media\/)/i.test(src)) {
             el.setAttribute('src', src);
             el.setAttribute('alt', (node.getAttribute('alt') || '').trim());
@@ -948,7 +959,7 @@
       const vis = document.getElementById('edVisual');
       const raw = document.getElementById('edHtml');
       if (!htmlMode) {
-        raw.value = vis.innerHTML;
+        raw.value = vis.innerHTML.replace(/<img\b[^>]*data-repo-src="([^"]+)"[^>]*>/gi, '<img src="$1" alt="">');
         vis.classList.add('hidden');
         raw.classList.remove('hidden');
         htmlMode = true;
@@ -1015,17 +1026,23 @@
       const files = Array.from(e.target.files || []);
       e.target.value = '';
       if (!files.length) return;
+      const btn = document.getElementById('inlineBtn');
+      const prevBtnText = btn.textContent;
+      btn.disabled = true;
       try {
+        const visualParts = [];
         const htmlParts = [];
         for (let i = 0; i < files.length; i++) {
-          if (files.length > 1) toast(`Загрузка фото ${i + 1} из ${files.length}...`);
+          btn.textContent = files.length > 1 ? `Загрузка ${i + 1}/${files.length}...` : 'Загрузка...';
           const path = await uploadImageToGitHub(files[i]);
+          const localUrl = localImagePreviews.get(path) || `/${path}`;
+          visualParts.push(`<p><img src="${localUrl}" data-repo-src="/${path}" alt=""></p>`);
           htmlParts.push(`<p><img src="/${path}" alt=""></p>`);
         }
-        const imgHtml = htmlParts.join('');
         if (htmlMode) {
-          document.getElementById('edHtml').value += '\n' + imgHtml;
+          document.getElementById('edHtml').value += '\n' + htmlParts.join('');
         } else {
+          const imgHtml = visualParts.join('');
           visEl.focus();
           const sel = window.getSelection();
           if (savedRange && visEl.contains(savedRange.startContainer)) {
@@ -1038,9 +1055,12 @@
           savedRange = null;
         }
         scheduleAutosave();
-        toast(files.length > 1 ? `Загружено и вставлено фото: ${files.length}` : 'Фото вставлено в текст (появится на сайте после сохранения)');
+        toast(files.length > 1 ? `Загружено и вставлено фото: ${files.length}` : 'Фото добавлено в статью');
       } catch (err) {
         alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevBtnText;
       }
     };
 
