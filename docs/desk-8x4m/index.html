@@ -399,10 +399,11 @@
         </div>
         <div class="field">
           <label>Обложка статьи</label>
-          <div style="display:flex;gap:8px;align-items:center">
-            <input type="text" id="edCover" placeholder="media/uploads/...">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input type="text" id="edCover" placeholder="media/uploads/..." style="flex:1;min-width:140px">
             <input type="file" id="coverFile" accept="image/*" class="hidden">
             <button type="button" class="btn btn-secondary" onclick="document.getElementById('coverFile').click()">Фото</button>
+            <button type="button" class="btn btn-secondary hidden" id="srcImgBtn" style="white-space:nowrap">Из источника</button>
           </div>
           <div id="coverPreviewWrap" class="cover-preview hidden">
             <img id="coverPreviewImg" src="" alt="">
@@ -458,6 +459,7 @@
     let DB = null;
     let DB_SHA = '';
     let htmlMode = false;
+    let currentSourceImage = '';
     let shownLimit = 40;
     let pollTimer = null;
 
@@ -742,6 +744,8 @@
       document.getElementById('edDate').value = tsToLocalInput(a.created);
       document.getElementById('edThemes').value = (a.theme || []).join(', ');
       document.getElementById('edCover').value = a.cover_image || '';
+      currentSourceImage = a.source_image || '';
+      document.getElementById('srcImgBtn').classList.toggle('hidden', !currentSourceImage);
       updateCoverPreview();
       document.getElementById('edIntro').value = a.intro || '';
       htmlMode = false;
@@ -960,6 +964,26 @@
     document.getElementById('clearCoverBtn').onclick = () => {
       document.getElementById('edCover').value = '';
       updateCoverPreview();
+    };
+
+    document.getElementById('srcImgBtn').onclick = async () => {
+      if (!currentSourceImage) return;
+      try {
+        toast('Загрузка фото из источника...');
+        const res = await fetch(currentSourceImage);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const blob = await res.blob();
+        const file = new File([blob], 'source.jpg', { type: blob.type || 'image/jpeg' });
+        const path = await uploadImageToGitHub(file);
+        document.getElementById('edCover').value = path;
+        updateCoverPreview();
+        scheduleAutosave();
+      } catch (err) {
+        document.getElementById('edCover').value = currentSourceImage;
+        updateCoverPreview();
+        scheduleAutosave();
+        toast('Подставлена ссылка на фото источника');
+      }
     };
 
     document.getElementById('coverFile').onchange = async (e) => {

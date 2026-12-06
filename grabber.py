@@ -64,6 +64,23 @@ def parse_timestamp(raw_date):
         return int(time.time())
 
 
+def extract_rss_image(node, desc_html):
+    enc = node.find('enclosure')
+    if enc is not None:
+        url = (enc.get('url') or '').strip()
+        typ = (enc.get('type') or '').lower()
+        if url and (not typ or typ.startswith('image/')):
+            return url
+    for sub in node.iter():
+        tag = sub.tag.split('}')[-1].lower()
+        if tag in ('content', 'thumbnail') and sub.get('url'):
+            url = sub.get('url', '').strip()
+            if url:
+                return url
+    m_img = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc_html or '', flags=re.IGNORECASE)
+    return m_img.group(1).strip() if m_img else None
+
+
 def parse_rss(xml_text, source_name):
     items = []
     root = ET.fromstring(xml_text)
@@ -81,6 +98,7 @@ def parse_rss(xml_text, source_name):
             'text': clean_desc,
             'created': parse_timestamp(pub),
             'source': source_name,
+            'image': extract_rss_image(node, desc),
         })
     if not items:
         ns = {'a': 'http://www.w3.org/2005/Atom'}
@@ -123,12 +141,14 @@ def parse_telegram(html_text, source_name):
         title = first_line[:140] + ('...' if len(first_line) > 140 else '')
         m_dt = re.search(r'<time[^>]+datetime="([^"]+)"', blk)
         ts = parse_timestamp(m_dt.group(1)) if m_dt else int(time.time())
+        m_pic = re.search(r'tgme_widget_message_photo_wrap[^>]+background-image:url\([\'"]?([^\'")]+)[\'"]?\)', blk)
         items.append({
             'title': title,
             'link': link,
             'text': clean,
             'created': ts,
             'source': source_name,
+            'image': html.unescape(m_pic.group(1).strip()) if m_pic else None,
         })
     return items
 
@@ -235,6 +255,7 @@ def main():
                 'video': None,
                 'comments': [],
                 'source_url': item['link'],
+                'source_image': item.get('image'),
             }
             existing_links.add(item['link'])
             existing_titles.add(nt)

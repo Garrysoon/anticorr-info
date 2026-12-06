@@ -4,6 +4,14 @@ from datetime import datetime
 from urllib.parse import quote
 
 
+def media_url(path):
+    if not path:
+        return ''
+    if path.startswith(('http://', 'https://', '/')):
+        return path
+    return '/' + path
+
+
 def fmt_date(ts):
     if not ts:
         return ''
@@ -200,7 +208,7 @@ def render_home(db, articles, top_themes, recent_articles, page=1, per_page=12, 
     if page == 1 and page_items and not query and active_nav == 'home':
         hero = page_items[0]
         grid_items = page_items[1:]
-        img = f'<img class="hero-img" src="/{html.escape(hero["cover_image"])}" alt="">' if hero.get('cover_image') else ''
+        img = f'<img class="hero-img" src="{html.escape(media_url(hero["cover_image"]))}" alt="">' if hero.get('cover_image') else ''
         badge_txt = hero['theme'][0] if hero.get('theme') else (hero['rubrika'][0] if hero.get('rubrika') else 'Главное')
         excerpt = strip_tags(hero.get('intro') or hero.get('body'), 240)
         hero_html = f'''
@@ -219,7 +227,7 @@ def render_home(db, articles, top_themes, recent_articles, page=1, per_page=12, 
 
     cards = []
     for a in grid_items:
-        img = f'<a href="/article/{a["nid"]}"><img class="card-img" src="/{html.escape(a["cover_image"])}" alt=""></a>' if a.get('cover_image') else ''
+        img = f'<a href="/article/{a["nid"]}"><img class="card-img" src="{html.escape(media_url(a["cover_image"]))}" alt=""></a>' if a.get('cover_image') else ''
         badge_txt = a['theme'][0] if a.get('theme') else (a['rubrika'][0] if a.get('rubrika') else a.get('type', 'Новость'))
         excerpt = strip_tags(a.get('intro') or a.get('body'), 140)
         cards.append(f'''
@@ -285,7 +293,7 @@ def get_related_articles(db, article, limit=3):
 def render_article(db, article, top_themes, recent_articles, comment_posted=False):
     cover_html = ''
     if article.get('cover_image') and article['cover_image'] not in (article.get('body') or ''):
-        cover_html = f'<img class="article-cover" src="/{html.escape(article["cover_image"])}" alt="">'
+        cover_html = f'<img class="article-cover" src="{html.escape(media_url(article["cover_image"]))}" alt="">'
 
     intro_html = f'<div class="article-intro">{article["intro"]}</div>' if article.get('intro') else ''
 
@@ -345,7 +353,7 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
     if related:
         rel_cards = []
         for r in related:
-            rimg = f'<a href="/article/{r["nid"]}"><img class="card-img" style="height:130px" src="/{html.escape(r["cover_image"])}" alt=""></a>' if r.get('cover_image') else ''
+            rimg = f'<a href="/article/{r["nid"]}"><img class="card-img" style="height:130px" src="{html.escape(media_url(r["cover_image"]))}" alt=""></a>' if r.get('cover_image') else ''
             rel_cards.append(f'''
             <article class="news-card">
               {rimg}
@@ -361,7 +369,8 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
         </section>'''
 
     og_desc = strip_tags(article.get('intro') or article.get('body'), 200)
-    og_image = f'https://anticorr.info/{article["cover_image"]}' if article.get('cover_image') else ''
+    cov = article.get('cover_image') or ''
+    og_image = cov if cov.startswith(('http://', 'https://')) else (f'https://anticorr.info/{cov.lstrip("/")}' if cov else '')
 
     main_html = f'''
     <div class="main-grid">
