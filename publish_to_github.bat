@@ -1,11 +1,14 @@
 @echo off
 cd /d "%~dp0"
 echo [1/2] Building static site into docs\ ...
-"C:\Users\Garrysan\AppData\Local\Programs\Python\Python313\python.exe" build_static.py
+python build_static.py
 if errorlevel 1 (
-    echo Build failed!
-    pause
-    exit /b 1
+    py build_static.py
+    if errorlevel 1 (
+        echo Build failed! Make sure Python 3 is installed.
+        pause
+        exit /b 1
+    )
 )
 echo [2/2] Publishing to GitHub (anticorr.info) ...
 git add -A
