@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Мобильная админка — AntiCorr.info</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --brand: #0f172a;
+      --accent: #b91c1c;
+      --blue: #2563eb;
+      --input-bg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-alt: #1e293b;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --input-bg: #0f172a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--brand);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar a { color: #cbd5e1; text-decoration: none; font-size: 14px; margin-left: 12px; }
+    .wrap { max-width: 900px; margin: 14px auto; padding: 0 12px 48px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 11px 12px;
+      min-height: 44px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-secondary { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--border); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 13.5px; }
+    input[type="text"], input[type="password"], input[type="email"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--input-bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+
+    .art-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .art-item:last-child { border-bottom: none; }
+    .art-title { font-weight: 600; font-size: 15px; color: var(--ink); }
+    .art-meta { font-size: 12.5px; color: var(--muted); }
+    .art-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .wysiwyg-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 8px;
+      border-radius: 8px 8px 0 0;
+    }
+    .wysiwyg-bar button {
+      min-height: 36px;
+      padding: 6px 10px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .wysiwyg-area {
+      min-height: 260px;
+      max-height: 460px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+      padding: 12px;
+      background: var(--input-bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wysiwyg-area img { max-width: 100%; height: auto; border-radius: 6px; }
+    .hidden { display: none !important; }
+    .status-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #10b981;
+    }
+    @media (prefers-color-scheme: dark) {
+      .status-box { background: #064e3b; color: #a7f3d0; }
+    }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+      z-index: 999;
+      font-size: 14px;
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div><strong>AntiCorr.info</strong> · Админка</div>
+    <div>
+      <a href="/" target="_blank">Сайт ↗</a>
+      <a href="#" id="logoutBtn" class="hidden">Выйти</a>
+    </div>
+  </header>
+
+  <div id="loginView" class="wrap hidden">
+    <div class="card" style="max-width:440px;margin:24px auto">
+      <h2 style="margin-top:0">Вход в мобильную админку</h2>
+      <p style="font-size:13.5px;color:var(--muted)">
+        Введите GitHub-токен (с правом <code>Contents: Read and write</code> для <code>Garrysoon/anticorr-info</code>). Токен хранится только в браузере вашего устройства.
+      </p>
+      <div class="field">
+        <label>GitHub-токен</label>
+        <input type="password" id="tokenInput" placeholder="github_pat_... или ghp_...">
+      </div>
+      <div class="field" style="display:flex;align-items:center;gap:8px">
+        <input type="checkbox" id="rememberChk" checked style="width:auto">
+        <label for="rememberChk" style="margin:0;font-weight:400">Запомнить на этом устройстве</label>
+      </div>
+      <button class="btn btn-accent" id="loginBtn" style="width:100%">Войти</button>
+      <p id="loginErr" style="color:#ef4444;margin-top:10px;font-size:13.5px"></p>
+    </div>
+  </div>
+
+  <div id="appView" class="wrap hidden">
+    <div id="deployBanner" class="status-box hidden"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="articles">Статьи</button>
+      <button class="tab-btn" data-tab="settings">Реквизиты</button>
+    </div>
+
+    <!-- Articles -->
+    <div id="tab-articles" class="card">
+      <div id="listMode">
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <button class="btn btn-accent" id="newBtn" style="flex:1">+ Новая статья</button>
+          <button class="btn btn-secondary" id="refreshBtn">Обновить</button>
+        </div>
+        <div class="field">
+          <input type="text" id="searchBox" placeholder="Поиск по заголовку...">
+        </div>
+        <div id="articlesList">Загрузка базы...</div>
+      </div>
+
+      <div id="editMode" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <button class="btn btn-secondary" id="backBtn">← Назад</button>
+          <strong id="edHeader">Новая статья</strong>
+          <button class="btn btn-primary" id="saveArtBtn">Опубликовать</button>
+        </div>
+
+        <input type="hidden" id="edNid">
+        <div class="field">
+          <label>Заголовок</label>
+          <input type="text" id="edTitle" placeholder="Заголовок новости">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Раздел</label>
+            <select id="edType">
+              <option value="news_full">Новость (общая лента)</option>
+              <option value="reporter">Наш Репортёр</option>
+              <option value="video_band">Видеолента</option>
+              <option value="page">Страница</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Статус</label>
+            <select id="edStatus">
+              <option value="1">Опубликовано</option>
+              <option value="0">Черновик</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Темы (через запятую)</label>
+          <input type="text" id="edThemes" placeholder="коррупция, чиновники, нарушения">
+        </div>
+        <div class="field">
+          <label>Обложка статьи</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="text" id="edCover" placeholder="media/uploads/...">
+            <input type="file" id="coverFile" accept="image/*" class="hidden">
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('coverFile').click()">Фото</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Краткий анонс (лид)</label>
+          <textarea id="edIntro" rows="2" placeholder="1-2 предложения для карточки на главной"></textarea>
+        </div>
+        <div class="field">
+          <label>Текст статьи</label>
+          <div class="wysiwyg-bar">
+            <button type="button" onclick="fmt('bold')">Ж</button>
+            <button type="button" onclick="fmt('italic')"><i>К</i></button>
+            <button type="button" onclick="fmt('formatBlock','h2')">H2</button>
+            <button type="button" onclick="fmt('insertUnorderedList')">• Список</button>
+            <button type="button" id="linkBtn">Ссылка</button>
+            <input type="file" id="inlineFile" accept="image/*" class="hidden">
+            <button type="button" onclick="document.getElementById('inlineFile').click()">+ Фото</button>
+            <button type="button" id="htmlBtn" style="margin-left:auto">HTML</button>
+          </div>
+          <div id="edVisual" class="wysiwyg-area" contenteditable="true"></div>
+          <textarea id="edHtml" rows="12" class="hidden" style="border-radius:0 0 8px 8px"></textarea>
+        </div>
+        <button class="btn btn-primary" id="saveArtBtnBottom" style="width:100%">Сохранить и опубликовать</button>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="tab-settings" class="card hidden">
+      <h3 style="margin-top:0">Реквизиты сайта</h3>
+      <div class="field">
+        <label>Название сайта</label>
+        <input type="text" id="setSiteName">
+      </div>
+      <div class="field">
+        <label>Слоган</label>
+        <input type="text" id="setSlogan">
+      </div>
+      <div class="field">
+        <label>E-mail редакции</label>
+        <input type="email" id="setMail">
+      </div>
+      <div class="field">
+        <label>Выходные данные СМИ и копирайт (подвал)</label>
+        <textarea id="setCopy" rows="4"></textarea>
+      </div>
+      <div class="field">
+        <label>Блок контактов (страница /contact/)</label>
+        <textarea id="setContact" rows="4"></textarea>
+      </div>
+      <button class="btn btn-primary" id="saveSetBtn" style="width:100%">Сохранить реквизиты</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const OWNER = 'Garrysoon';
+    const REPO = 'anticorr-info';
+    const BRANCH = 'main';
+    let TOKEN = '';
+    let DB = null;
+    let DB_SHA = '';
+    let htmlMode = false;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function utf8ToB64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    function bytesToB64(bytes) {
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    async function ghFetch(path, opts = {}) {
+      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path}`, {
+        ...opts,
+        headers: {
+          'Authorization': 'Bearer ' + TOKEN,
+          'Accept': opts.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
+          ...(opts.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(`GitHub API ${res.status}: ${txt.slice(0, 160)}`);
+      }
+      return opts.raw ? res.text() : res.json();
+    }
+
+    async function loadDatabase() {
+      document.getElementById('articlesList').textContent = 'Загрузка базы статей...';
+      const meta = await ghFetch(`/contents/database.json?ref=${BRANCH}&_=${Date.now()}`);
+      DB_SHA = meta.sha;
+      const rawText = await ghFetch(`/git/blobs/${DB_SHA}`, { raw: true });
+      DB = JSON.parse(rawText);
+      renderArticles();
+      fillSettings();
+    }
+
+    async function saveDatabase(commitMsg) {
+      toast('Сохранение на GitHub...');
+      // Refresh latest sha right before save
+      const meta = await ghFetch(`/contents/database.json?ref=${BRANCH}&_=${Date.now()}`);
+      const contentB64 = utf8ToB64(JSON.stringify(DB, null, 2));
+      const res = await ghFetch('/contents/database.json', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: commitMsg,
+          content: contentB64,
+          sha: meta.sha,
+          branch: BRANCH
+        })
+      });
+      DB_SHA = res.content.sha;
+      const b = document.getElementById('deployBanner');
+      b.innerHTML = 'Сохранено! Сайт автоматически пересобирается (~30 сек) и обновится на <a href="/" target="_blank">anticorr.info</a>.';
+      b.classList.remove('hidden');
+      toast('Опубликовано!');
+    }
+
+    async function resizeImageToJpegBytes(file, maxW = 1400) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let w = img.width, h = img.height;
+          if (w > maxW) {
+            h = Math.round(h * maxW / w);
+            w = maxW;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          canvas.toBlob(async (blob) => {
+            const buf = await blob.arrayBuffer();
+            resolve(new Uint8Array(buf));
+          }, 'image/jpeg', 0.85);
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    async function uploadImageToGitHub(file) {
+      toast('Загрузка фото...');
+      const bytes = await resizeImageToJpegBytes(file);
+      const name = `${Math.floor(Date.now() / 1000)}_${Math.random().toString(36).slice(2, 7)}.jpg`;
+      const path = `media/uploads/${name}`;
+      await ghFetch(`/contents/${path}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: `Upload ${name} via mobile admin`,
+          content: bytesToB64(bytes),
+          branch: BRANCH
+        })
+      });
+      toast('Фото загружено');
+      return path;
+    }
+
+    function renderArticles() {
+      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const box = document.getElementById('articlesList');
+      const items = (DB.articles || []).filter(a => !q || (a.title || '').toLowerCase().includes(q));
+      if (!items.length) {
+        box.innerHTML = '<p style="color:var(--muted)">Ничего не найдено.</p>';
+        return;
+      }
+      box.innerHTML = items.slice(0, 60).map(a => `
+        <div class="art-item">
+          <div class="art-title">${esc(a.title)}</div>
+          <div class="art-meta">ID #${a.nid} · ${esc(a.type)} · ${a.status == 1 ? 'Опубликовано' : 'Черновик'}</div>
+          <div class="art-actions">
+            <button class="btn btn-secondary" onclick="editArticle(${a.nid})">Редактировать</button>
+            <button class="btn btn-danger" onclick="deleteArticle(${a.nid})">Удалить</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openEditor(a) {
+      document.getElementById('listMode').classList.add('hidden');
+      document.getElementById('editMode').classList.remove('hidden');
+      document.getElementById('edHeader').textContent = a.nid ? `Статья #${a.nid}` : 'Новая статья';
+      document.getElementById('edNid').value = a.nid || '';
+      document.getElementById('edTitle').value = a.title || '';
+      document.getElementById('edType').value = a.type || 'news_full';
+      document.getElementById('edStatus').value = String(a.status ?? 1);
+      document.getElementById('edThemes').value = (a.theme || []).join(', ');
+      document.getElementById('edCover').value = a.cover_image || '';
+      document.getElementById('edIntro').value = a.intro || '';
+      htmlMode = false;
+      document.getElementById('edVisual').classList.remove('hidden');
+      document.getElementById('edHtml').classList.add('hidden');
+      document.getElementById('edVisual').innerHTML = a.body || '<p></p>';
+      document.getElementById('edHtml').value = a.body || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.editArticle = (nid) => {
+      const a = DB.articles.find(x => x.nid === nid);
+      if (a) openEditor(a);
+    };
+
+    window.deleteArticle = async (nid) => {
+      if (!confirm(`Удалить статью #${nid}?`)) return;
+      DB.articles = DB.articles.filter(x => x.nid !== nid);
+      await saveDatabase(`Delete article #${nid} via mobile admin`);
+      renderArticles();
+    };
+
+    window.fmt = (cmd, val = null) => {
+      document.execCommand(cmd, false, val);
+      document.getElementById('edVisual').focus();
+    };
+
+    document.getElementById('linkBtn').onclick = () => {
+      const url = prompt('Ссылка (URL):');
+      if (url) fmt('createLink', url);
+    };
+
+    document.getElementById('htmlBtn').onclick = () => {
+      const vis = document.getElementById('edVisual');
+      const raw = document.getElementById('edHtml');
+      if (!htmlMode) {
+        raw.value = vis.innerHTML;
+        vis.classList.add('hidden');
+        raw.classList.remove('hidden');
+        htmlMode = true;
+      } else {
+        vis.innerHTML = raw.value;
+        raw.classList.add('hidden');
+        vis.classList.remove('hidden');
+        htmlMode = false;
+      }
+    };
+
+    document.getElementById('coverFile').onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const path = await uploadImageToGitHub(file);
+        document.getElementById('edCover').value = path;
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    document.getElementById('inlineFile').onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const path = await uploadImageToGitHub(file);
+        fmt('insertHTML', `<p><img src="/${path}" alt=""></p>`);
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    async function handleSaveArticle() {
+      const nidStr = document.getElementById('edNid').value;
+      const title = document.getElementById('edTitle').value.trim();
+      if (!title) { alert('Введите заголовок'); return; }
+      const body = htmlMode
+        ? document.getElementById('edHtml').value
+        : document.getElementById('edVisual').innerHTML;
+      const cover = document.getElementById('edCover').value.trim() || null;
+      const themes = document.getElementById('edThemes').value.split(',').map(s => s.trim()).filter(Boolean);
+      const now = Math.floor(Date.now() / 1000);
+
+      if (nidStr) {
+        const nid = parseInt(nidStr, 10);
+        const a = DB.articles.find(x => x.nid === nid);
+        if (a) {
+          a.title = title;
+          a.type = document.getElementById('edType').value;
+          a.status = parseInt(document.getElementById('edStatus').value, 10);
+          a.theme = themes;
+          a.cover_image = cover;
+          a.intro = document.getElementById('edIntro').value;
+          a.body = body;
+          a.changed = now;
+          if (cover && !(a.images || []).includes(cover)) {
+            a.images = [cover, ...(a.images || [])];
+          }
+        }
+        await saveDatabase(`Update article #${nid} via mobile admin`);
+      } else {
+        const maxNid = DB.articles.reduce((m, x) => Math.max(m, parseInt(x.nid || 0, 10)), 0);
+        const nid = maxNid + 1;
+        DB.articles.unshift({
+          nid,
+          type: document.getElementById('edType').value,
+          title,
+          status: parseInt(document.getElementById('edStatus').value, 10),
+          promote: 1,
+          sticky: 0,
+          created: now,
+          changed: now,
+          alias: `article/${nid}`,
+          author: 'Редакция AntiCorr.info',
+          rubrika: [],
+          theme: themes,
+          regions: ['Россия'],
+          tags: [],
+          intro: document.getElementById('edIntro').value,
+          summary: '',
+          body,
+          cover_image: cover,
+          images: cover ? [cover] : [],
+          video: null,
+          comments: []
+        });
+        await saveDatabase(`Add article #${nid} via mobile admin`);
+      }
+
+      document.getElementById('editMode').classList.add('hidden');
+      document.getElementById('listMode').classList.remove('hidden');
+      renderArticles();
+    }
+
+    document.getElementById('saveArtBtn').onclick = handleSaveArticle;
+    document.getElementById('saveArtBtnBottom').onclick = handleSaveArticle;
+    document.getElementById('newBtn').onclick = () => openEditor({ nid: '', title: '', type: 'news_full', status: 1, theme: ['коррупция'], cover_image: '', intro: '', body: '<p></p>' });
+    document.getElementById('backBtn').onclick = () => {
+      document.getElementById('editMode').classList.add('hidden');
+      document.getElementById('listMode').classList.remove('hidden');
+    };
+    document.getElementById('refreshBtn').onclick = () => loadDatabase().catch(e => alert(e.message));
+    document.getElementById('searchBox').oninput = renderArticles;
+
+    function fillSettings() {
+      const s = DB.site || {};
+      document.getElementById('setSiteName').value = s.site_name || '';
+      document.getElementById('setSlogan').value = s.site_slogan || '';
+      document.getElementById('setMail').value = s.site_mail || '';
+      const b2 = (s.blocks || []).find(b => b.bid === 2);
+      const b8 = (s.blocks || []).find(b => b.bid === 8);
+      document.getElementById('setCopy').value = b2 ? b2.body : '';
+      document.getElementById('setContact').value = b8 ? b8.body : '';
+    }
+
+    document.getElementById('saveSetBtn').onclick = async () => {
+      DB.site.site_name = document.getElementById('setSiteName').value.trim();
+      DB.site.site_slogan = document.getElementById('setSlogan').value.trim();
+      DB.site.site_mail = document.getElementById('setMail').value.trim();
+      const b2 = (DB.site.blocks || []).find(b => b.bid === 2);
+      const b8 = (DB.site.blocks || []).find(b => b.bid === 8);
+      if (b2) b2.body = document.getElementById('setCopy').value;
+      if (b8) b8.body = document.getElementById('setContact').value;
+      await saveDatabase('Update site requisites via mobile admin');
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('tab-articles').classList.toggle('hidden', tab !== 'articles');
+        document.getElementById('tab-settings').classList.toggle('hidden', tab !== 'settings');
+      };
+    });
+
+    async function startApp(tok) {
+      TOKEN = tok;
+      try {
+        await ghFetch('');
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('appView').classList.remove('hidden');
+        document.getElementById('logoutBtn').classList.remove('hidden');
+        await loadDatabase();
+      } catch (err) {
+        TOKEN = '';
+        localStorage.removeItem('anticorr_gh_token');
+        document.getElementById('loginView').classList.remove('hidden');
+        document.getElementById('appView').classList.add('hidden');
+        document.getElementById('loginErr').textContent = 'Неверный токен или нет прав доступа к репозиторию.';
+      }
+    }
+
+    document.getElementById('loginBtn').onclick = () => {
+      const tok = document.getElementById('tokenInput').value.trim();
+      if (!tok) return;
+      if (document.getElementById('rememberChk').checked) {
+        localStorage.setItem('anticorr_gh_token', tok);
+      }
+      startApp(tok);
+    };
+
+    document.getElementById('logoutBtn').onclick = (e) => {
+      e.preventDefault();
+      TOKEN = '';
+      localStorage.removeItem('anticorr_gh_token');
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    };
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[s]);
+    }
+
+    const saved = localStorage.getItem('anticorr_gh_token');
+    if (saved) startApp(saved);
+    else document.getElementById('loginView').classList.remove('hidden');
+  </script>
+</body>
+</html>

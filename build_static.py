@@ -119,10 +119,13 @@ def main():
 
     # Copy static & media
     shutil.copytree(os.path.join(BASE_DIR, 'static'), os.path.join(DOCS_DIR, 'static'))
-    for fname in ('admin.html', 'admin.js', 'admin.css'):
+    for fname in ('admin.html', 'admin.js', 'admin.css', 'mobile_admin.html'):
         fpath = os.path.join(DOCS_DIR, 'static', fname)
         if os.path.exists(fpath):
             os.remove(fpath)
+    admin_dir = os.path.join(DOCS_DIR, 'admin')
+    os.makedirs(admin_dir, exist_ok=True)
+    shutil.copy2(os.path.join(BASE_DIR, 'static', 'mobile_admin.html'), os.path.join(admin_dir, 'index.html'))
     shutil.copytree(storage.MEDIA_DIR, os.path.join(DOCS_DIR, 'media'))
 
     top_themes = storage.get_top_themes(db)
