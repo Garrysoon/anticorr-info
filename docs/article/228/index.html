@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>calc — AntiCorr.info</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-top">
+      <a href="/" class="brand">
+        <span class="brand-name">AntiCorr<span>.info</span></span>
+        <span class="brand-slogan">События. Новости</span>
+      </a>
+      <div class="header-actions">
+        <form class="search-form" action="/search/" method="get">
+          <input type="text" name="q" value="" placeholder="Поиск по статьям...">
+          <button type="submit">Найти</button>
+        </form>
+        <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        
+      </div>
+    </div>
+    <nav class="site-nav">
+      <div class="container nav-links">
+        <a href="/">Все новости</a>
+        <a href="/type/reporter/">Наш Репортёр</a>
+        <a href="/type/video_band/">Видеолента</a>
+        <a href="/theme/korruptsiya/">Коррупция</a>
+        <a href="/theme/narusheniya/">Нарушения</a>
+        <a href="/theme/chinovniki/">Чиновники</a>
+        <a href="/theme/sizo/">СИЗО</a>
+        <a href="/contact/">Контакты и реквизиты</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+    <div class="main-grid">
+      <div>
+        <article class="article-box">
+          <div class="meta">
+            <span><a href="/">← На главную</a></span>
+            <span>09.09.2018 17:11</span>
+            
+          </div>
+          <h1>calc</h1>
+          
+          
+          <div class="article-content"><table class="main-tbl" width="50%">
+	<tbody>
+		<tr>
+			<td class="cent-col">
+			<div id="contenttable">
+			<table class="calk" id="smeta" width="75%">
+				<tbody>
+					<tr>
+						<th>Черновой ремонт</th>
+						<th>Ед. изм</th>
+						<th>Цена</th>
+						<th>Кол-во</th>
+						<th>Всего, руб</th>
+					</tr>
+					<tr>
+						<td>Монтаж межкомнатных перегородок</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">450</td>
+						<td style="text-align: right;"><input id="i1" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Штукатурка стен по маякам</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">400</td>
+						<td style="text-align: right;"><input id="i2" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Визуальное выравнивание</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">250</td>
+						<td style="text-align: right;"><input id="i3" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Шпатлёвка стен</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">220</td>
+						<td style="text-align: right;"><input id="i4" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Разводка труб водопровода</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">3000</td>
+						<td style="text-align: right;"><input id="i5" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Разводка электрики</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">1000</td>
+						<td style="text-align: right;"><input id="i6" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Стяжка потолка</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">350</td>
+						<td style="text-align: right;"><input id="i7" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<th>Итого:</th>
+						<th>&nbsp;</th>
+						<th>&nbsp;</th>
+						<th>&nbsp;</th>
+						<th style="text-align: right">0 руб</th>
+					</tr>
+				</tbody>
+			</table>
+			<script language="javascript">
+var arr = [];
+var table = document.getElementById("smeta");
+	for (var i=1; i < (table.rows.length - 1); i++){
+		table.rows[i].nRow = i
+
+		var oTD  =  table.rows[i].cells[3]
+		var inp = oTD.appendChild( document.createElement( "INPUT" ) )
+			inp.type = "text"
+			inp.id = "i"+i
+			inp.value = 0
+			inp.style.width = 50 + "px"
+			inp.style.textAlign = "right"
+			inp.style.borderWidth = "0"
+			inp.style.backgroundColor = "#e4e4e4"
+			inp.onchange = smetaOnChange;
+
+
+		table.rows[i].cells[4].style.textAlign = "right"
+		table.rows[i].cells[3].style.textAlign = "right"
+		table.rows[i].cells[2].style.textAlign = "right"
+		table.rows[i].cells[1].style.textAlign = "center"
+		table.rows[i].cells[4].innerHTML = parseFloat(inp.value) * parseFloat(table.rows[i].cells[2].innerHTML)
+	}
+
+	function itog(){
+	var table = document.getElementById("smeta");
+	var itog = 0
+	arr=[]
+		for (var i=1; i < (table.rows.length - 1); i++){
+			itog +=parseFloat(table.rows[i].cells[4].innerHTML)
+			var obj = document.getElementById("i"+i).value
+			//arr.push(parseFloat(obj))
+		}
+		table.rows[(table.rows.length-1)].cells[4].innerHTML = itog
+		table.rows[(table.rows.length-1)].cells[4].style.textAlign = "right"
+		//document.getElementById("smarray").innerHTML = array2String(arr);
+	}
+
+	function standart(n) {
+		eval("var nn = "+n+"");
+		var table = document.getElementById("smeta");
+		for (var i=0; i < nn.length; i++){
+			var el = document.getElementById("i"+(i+1));
+				el.value = nn[i]
+				table.rows[i+1].cells[4].innerHTML = parseFloat(el.value) * parseFloat(table.rows[i+1].cells[2].innerHTML)
+				el.parentNode.parentNode.className = (parseFloat(el.value) > 0) ? "sValue" : "nValue"
+		}
+		itog();
+	}
+	function smetaOnChange() {
+				var table = document.getElementById("smeta");
+				n = this.parentNode.parentNode.nRow
+				table.rows[n].cells[4].innerHTML = parseFloat(this.value) * parseFloat(table.rows[n].cells[2].innerHTML)
+				itog();
+				this.parentNode.parentNode.className = (parseFloat(this.value) > 0) ? "sValue" : "nValue"
+			}
+
+function array2String(array){
+var output = "";
+if (array){
+output += "[";
+for (var i in array){
+val = array[ i];
+switch (typeof val){
+case ("object"):
+if (val[0]){
+output += array2String(val) + ",";
+}else{
+output += object2String(val) + ",";
+}
+break;
+case ("string"):
+output += "\'" + escape(val) + "\',";
+break;
+default:
+output += val + ",";
+}
+}
+output = output.substring(0, output.length-1) + "]";
+}
+return output;
+}
+</script></div>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+          
+          
+          
+        </article>
+
+        <section class="comments-box" id="comments">
+          <h2 style="margin-top:0">Комментарии (0)</h2>
+          
+          <p style="color:var(--ink-muted)">Комментариев пока нет. Будьте первым!</p>
+          <p style="margin-top:18px;color:var(--ink-muted)">Чтобы прислать отклик или дополнение к материалу, напишите в редакцию: <a href="mailto:info@stophap.tv">info@stophap.tv</a>.</p>
+        </section>
+      </div>
+      <aside class="sidebar">
+      <div class="widget">
+        <h3>Сообщить новость</h3>
+        <p style="font-size:14px;margin:0 0 12px">Есть факты нарушений, документы или видео? Напишите в редакцию.</p>
+        <p style="font-size:13.5px;margin:0 0 12px">Почта редакции: <a href="mailto:info@stophap.tv">info@stophap.tv</a></p>
+        <a href="/contact/" class="btn-accent" style="width:100%;text-align:center">Отправить сообщение</a>
+      </div>
+
+      <div class="widget">
+        <h3>Главные темы</h3>
+        <div class="tag-cloud"><a class="tag-pill" href="/theme/narusheniya/">нарушения (162)</a><a class="tag-pill" href="/theme/chinovniki/">чиновники (108)</a><a class="tag-pill" href="/theme/korruptsiya/">коррупция (96)</a><a class="tag-pill" href="/theme/sizo/">СИЗО (69)</a><a class="tag-pill" href="/theme/vzyatka/">взятка (45)</a><a class="tag-pill" href="/theme/nedvizhimost/">недвижимость (35)</a><a class="tag-pill" href="/theme/miting/">митинг (27)</a><a class="tag-pill" href="/theme/narkotiki/">наркотики (12)</a><a class="tag-pill" href="/theme/reforma/">реформа (12)</a><a class="tag-pill" href="/theme/samoupravlenie/">самоуправление (12)</a><a class="tag-pill" href="/theme/semeynyy-kodeks/">семейный кодекс (8)</a><a class="tag-pill" href="/theme/trudovoe-pravo/">трудовое право (6)</a><a class="tag-pill" href="/theme/trudovoy-kodeks/">трудовой кодекс (5)</a><a class="tag-pill" href="/theme/nalogovyy-kodeks/">налоговый кодекс (5)</a><a class="tag-pill" href="/theme/kriminal/">криминал (4)</a></div>
+      </div>
+
+      <div class="widget">
+        <h3>Последние материалы</h3>
+        <ul class="sidebar-list"><li><a href="/article/235/">Папа может…. Детей у мам  забирают не только «звездные» отцы </a><div class="meta" style="margin:4px 0 0">26.10.2018 13:57</div></li><li><a href="/article/234/">Доводят до «ручки». Больного предпринимателя Джавоева незаконно помести в карцер </a><div class="meta" style="margin:4px 0 0">12.10.2018 12:15</div></li><li><a href="/article/233/">Ехал в рай для инвалидов, а попал в концлагерь </a><div class="meta" style="margin:4px 0 0">09.10.2018 14:57</div></li><li><a href="/article/232/">Из директорского кресла в камеру пыток. Как ломали в СИЗО Московского предпринимателя </a><div class="meta" style="margin:4px 0 0">05.10.2018 12:01</div></li><li><a href="/article/231/">Самозащита бизнеса </a><div class="meta" style="margin:4px 0 0">26.09.2018 12:16</div></li><li><a href="/article/230/">Обратная сторона «Хирурга»</a><div class="meta" style="margin:4px 0 0">14.09.2018 11:56</div></li></ul>
+      </div>
+    </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>AntiCorr.info</strong> — События. Новости
+        <div><p>&nbsp;</p>
+
+<p>Полное или частичное копирование материалов сайта возможны только при обязательном указании автора и прямой гиперссылки на сайт</p>
+</div>
+      </div>
+      <div>
+        <strong>Редакция и реквизиты</strong>
+        <p>E-mail: <a href="mailto:info@stophap.tv">info@stophap.tv</a></p>
+        <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

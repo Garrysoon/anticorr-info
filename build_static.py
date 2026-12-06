@@ -1,0 +1,227 @@
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+from collections import Counter
+
+import storage
+import templates
+
+BASE_DIR = storage.BASE_DIR
+DOCS_DIR = os.path.join(BASE_DIR, 'docs')
+
+TRANSLIT = {
+    'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'yo',
+    'ж': 'zh', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm',
+    'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u',
+    'ф': 'f', 'х': 'h', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'sch',
+    'ъ': '', 'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya',
+}
+
+
+def slugify(text):
+    out = []
+    for ch in text.lower():
+        if ch in TRANSLIT:
+            out.append(TRANSLIT[ch])
+        elif ch.isalnum():
+            out.append(ch)
+        elif ch in (' ', '-', '_'):
+            out.append('-')
+    s = re.sub(r'-+', '-', ''.join(out)).strip('-')
+    if not s:
+        s = hashlib.md5(text.encode('utf-8')).hexdigest()[:8]
+    return s
+
+
+def make_theme_slugs(db):
+    slug_map = {}
+    used = set()
+    all_themes = set()
+    for a in db['articles']:
+        for t in a.get('theme', []) + a.get('tags', []) + a.get('regions', []):
+            all_themes.add(t)
+    for t in sorted(all_themes):
+        s = slugify(t)
+        if s in used:
+            s = s + '-' + hashlib.md5(t.encode('utf-8')).hexdigest()[:4]
+        used.add(s)
+        slug_map[t] = s
+    return slug_map
+
+
+def adapt_links_for_static(page_html, theme_slugs):
+    # Replace dynamic links with static directory URLs
+    page_html = page_html.replace('<a href="/admin" class="btn-outline">Админка</a>', '')
+    page_html = page_html.replace('<p><a href="/admin">Панель администратора</a></p>', '')
+    page_html = page_html.replace('action="/" method="get"', 'action="/search/" method="get"')
+    page_html = page_html.replace('href="/contact"', 'href="/contact/"')
+    page_html = page_html.replace('href="/?type=reporter"', 'href="/type/reporter/"')
+    page_html = page_html.replace('href="/?type=video_band"', 'href="/type/video_band/"')
+    page_html = re.sub(r'href="/article/(\d+)"', r'href="/article/\1/"', page_html)
+
+    def repl_theme(m):
+        from urllib.parse import unquote
+        tname = unquote(m.group(1))
+        slug = theme_slugs.get(tname)
+        if slug:
+            return f'href="/theme/{slug}/"'
+        return 'href="/"'
+
+    page_html = re.sub(r'href="/\?theme=([^"&]+)"', repl_theme, page_html)
+    return page_html
+
+
+def write_page(rel_path, content_html, theme_slugs):
+    full = os.path.join(DOCS_DIR, *rel_path.split('/'))
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    final_html = adapt_links_for_static(content_html, theme_slugs)
+    with open(full, 'w', encoding='utf-8') as f:
+        f.write(final_html)
+
+
+def build_paginated_list(db, articles, top_themes, recent, base_rel, heading, active_nav, theme_slugs, per_page=12):
+    total = len(articles)
+    total_pages = max(1, (total + per_page - 1) // per_page)
+    for p in range(1, total_pages + 1):
+        rendered = templates.render_home(
+            db, articles, top_themes, recent,
+            page=p, per_page=per_page, heading=heading,
+            filter_qs='', active_nav=active_nav, query=''
+        )
+        # Fix pagination links in rendered HTML
+        def fix_pag(m):
+            pnum = int(m.group(2))
+            prefix = f'/{base_rel}/' if base_rel else '/'
+            href = prefix if pnum == 1 else f'{prefix}page/{pnum}/'
+            return f'<a class="{m.group(1)}" href="{href}">{pnum}</a>'
+
+        rendered = re.sub(r'<a class="(page-link[^"]*)" href="/\?[^"]*page=(\d+)">\d+</a>', fix_pag, rendered)
+        rel = f'{base_rel}/index.html' if (p == 1 and base_rel) else (
+            'index.html' if p == 1 else (f'{base_rel}/page/{p}/index.html' if base_rel else f'page/{p}/index.html')
+        )
+        write_page(rel, rendered, theme_slugs)
+
+
+def main():
+    db = storage.load_db()
+    if os.path.exists(DOCS_DIR):
+        shutil.rmtree(DOCS_DIR)
+    os.makedirs(DOCS_DIR, exist_ok=True)
+
+    # CNAME & .nojekyll
+    with open(os.path.join(DOCS_DIR, 'CNAME'), 'w', encoding='utf-8') as f:
+        f.write('anticorr.info\n')
+    with open(os.path.join(DOCS_DIR, '.nojekyll'), 'w', encoding='utf-8') as f:
+        f.write('')
+
+    # Copy static & media
+    shutil.copytree(os.path.join(BASE_DIR, 'static'), os.path.join(DOCS_DIR, 'static'))
+    for fname in ('admin.html', 'admin.js', 'admin.css'):
+        fpath = os.path.join(DOCS_DIR, 'static', fname)
+        if os.path.exists(fpath):
+            os.remove(fpath)
+    shutil.copytree(storage.MEDIA_DIR, os.path.join(DOCS_DIR, 'media'))
+
+    top_themes = storage.get_top_themes(db)
+    pub_articles = [a for a in db['articles'] if a.get('status', 1) == 1 and a.get('type') not in ('panel', 'webform')]
+    recent = pub_articles[:6]
+    theme_slugs = make_theme_slugs(db)
+
+    # 1. Home pages
+    build_paginated_list(db, pub_articles, top_themes, recent, '', 'Лента новостей', 'home', theme_slugs)
+
+    # 2. Type pages
+    for tkey, ttitle in (('reporter', 'Наш Репортёр'), ('video_band', 'Видеолента')):
+        items = [a for a in pub_articles if a.get('type') == tkey]
+        build_paginated_list(db, items, top_themes, recent, f'type/{tkey}', ttitle, tkey, theme_slugs)
+
+    # 3. Theme pages
+    nav_map = {'коррупция': 'korrupciya', 'нарушения': 'narusheniya', 'чиновники': 'chinovniki', 'СИЗО': 'sizo'}
+    for tname, slug in theme_slugs.items():
+        items = [
+            a for a in pub_articles
+            if tname in a.get('theme', []) or tname in a.get('tags', []) or tname in a.get('regions', [])
+        ]
+        if items:
+            build_paginated_list(db, items, top_themes, recent, f'theme/{slug}', f'Тема: {tname}', nav_map.get(tname, ''), theme_slugs)
+
+    # 4. Article pages (replace POST comment form with static notice)
+    for a in pub_articles:
+        art_html = templates.render_article(db, a, top_themes, recent, comment_posted=False)
+        art_html = re.sub(
+            r'<h3 style="margin-top:22px">Оставить комментарий</h3>.*?</form>',
+            '<p style="margin-top:18px;color:var(--ink-muted)">Чтобы прислать отклик или дополнение к материалу, напишите в редакцию: <a href="mailto:info@stophap.tv">info@stophap.tv</a>.</p>',
+            art_html,
+            flags=re.DOTALL
+        )
+        write_page(f'article/{a["nid"]}/index.html', art_html, theme_slugs)
+
+    # 5. Contact page (static)
+    contact_html = templates.render_contact(db, top_themes, recent, sent=False)
+    contact_html = re.sub(
+        r'<form method="post" action="/contact">.*?</form>',
+        '<p>Отправить новость, документы или обращение можно напрямую на почту редакции: <a href="mailto:info@stophap.tv"><strong>info@stophap.tv</strong></a>.</p>',
+        contact_html,
+        flags=re.DOTALL
+    )
+    write_page('contact/index.html', contact_html, theme_slugs)
+
+    # 6. Search page + search_index.json
+    search_index = [
+        {
+            'nid': a['nid'],
+            'title': a['title'],
+            'date': templates.fmt_date(a.get('created')),
+            'excerpt': templates.strip_tags(a.get('intro') or a.get('body'), 160),
+            'cover': a.get('cover_image'),
+            'text': (a.get('title', '') + ' ' + templates.strip_tags(a.get('body'), 1000)).lower(),
+        }
+        for a in pub_articles
+    ]
+    with open(os.path.join(DOCS_DIR, 'search_index.json'), 'w', encoding='utf-8') as f:
+        json.dump(search_index, f, ensure_ascii=False)
+
+    sidebar_html = templates.render_sidebar(db, top_themes, recent)
+    search_body = f'''
+    <div class="main-grid">
+      <div>
+        <div class="section-head">
+          <h2 id="searchTitle">Поиск по материалам</h2>
+        </div>
+        <div id="searchResults" class="cards-grid"></div>
+      </div>
+      {sidebar_html}
+    </div>
+    <script>
+    (async () => {{
+      const q = new URLSearchParams(location.search).get('q') || '';
+      document.querySelector('.search-form input').value = q;
+      document.getElementById('searchTitle').textContent = q ? 'Поиск: «' + q + '»' : 'Поиск по материалам';
+      const res = await fetch('/search_index.json');
+      const items = await res.json();
+      const ql = q.trim().toLowerCase();
+      const found = ql ? items.filter(i => i.text.includes(ql)) : items.slice(0, 20);
+      const box = document.getElementById('searchResults');
+      if (!found.length) {{ box.innerHTML = '<p>Ничего не найдено.</p>'; return; }}
+      box.innerHTML = found.slice(0, 40).map(a => `
+        <article class="news-card">
+          ${{a.cover ? `<a href="/article/${{a.nid}}/"><img class="card-img" src="/${{a.cover}}" alt=""></a>` : ''}}
+          <div class="card-body">
+            <h3 class="card-title"><a href="/article/${{a.nid}}/">${{a.title}}</a></h3>
+            <p class="excerpt">${{a.excerpt}}</p>
+            <div class="card-footer"><span>${{a.date}}</span></div>
+          </div>
+        </article>
+      `).join('');
+    }})();
+    </script>'''
+    write_page('search/index.html', templates.render_layout(db['site'], 'Поиск', search_body, active_nav=''), theme_slugs)
+
+    print(f"Static site built in {DOCS_DIR}: {len(pub_articles)} articles")
+
+
+if __name__ == '__main__':
+    main()
