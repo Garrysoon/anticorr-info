@@ -86,7 +86,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 0;
+  padding: 16px 18px;
 }
 
 .brand {
@@ -743,11 +743,11 @@ img {
   }
 
   .container {
-    padding: 0 12px;
+    padding: 0 14px;
   }
 
   .header-top {
-    padding: 10px 0;
+    padding: 12px 14px;
     gap: 10px;
   }
 

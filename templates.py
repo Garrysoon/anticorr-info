@@ -58,7 +58,7 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
   <title>{html.escape(title)} — {site_name}</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="{site_name} RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=2">
+  <link rel="stylesheet" href="/static/style.css?v=3">
   <meta name="description" content="{html.escape(og_desc or f'{site_name} — {slogan}')}">
   <meta property="og:type" content="{html.escape(og_type)}">
   <meta property="og:title" content="{html.escape(title)} — {site_name}">
