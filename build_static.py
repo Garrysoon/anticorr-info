@@ -286,6 +286,62 @@ def main():
     </script>'''
     write_page('search/index.html', templates.render_layout(db['site'], 'Поиск', search_body, active_nav=''), theme_slugs)
 
+    # 7. 404.html
+    not_found_body = f'''
+    <div class="main-grid">
+      <div>
+        <div class="article-box">
+          <h1>Страница не найдена (404)</h1>
+          <p>Запрошенный материал не найден или был перемещен. Воспользуйтесь поиском или перейдите на главную ленту новостей.</p>
+          <p style="margin-top:16px"><a href="/" class="btn-accent">На главную</a></p>
+        </div>
+      </div>
+      {sidebar_html}
+    </div>'''
+    write_page('404.html', templates.render_layout(db['site'], 'Страница не найдена', not_found_body, active_nav=''), theme_slugs)
+
+    # 8. robots.txt
+    with open(os.path.join(DOCS_DIR, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write("User-agent: *\nAllow: /\nSitemap: https://anticorr.info/sitemap.xml\n")
+
+    # 9. sitemap.xml
+    from datetime import datetime, timezone
+    sm_urls = [
+        '<url><loc>https://anticorr.info/</loc><priority>1.0</priority></url>',
+        '<url><loc>https://anticorr.info/contact/</loc><priority>0.5</priority></url>',
+    ]
+    for a in pub_articles:
+        ts = a.get('changed') or a.get('created') or 0
+        lastmod = datetime.fromtimestamp(int(ts), tz=timezone.utc).strftime('%Y-%m-%d') if ts else ''
+        lm_tag = f'<lastmod>{lastmod}</lastmod>' if lastmod else ''
+        sm_urls.append(f'<url><loc>https://anticorr.info/article/{a["nid"]}/</loc>{lm_tag}<priority>0.8</priority></url>')
+    with open(os.path.join(DOCS_DIR, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(sm_urls) + '\n</urlset>\n')
+
+    # 10. rss.xml (latest 30)
+    from email.utils import formatdate
+    rss_items = []
+    for a in pub_articles[:30]:
+        link = f'https://anticorr.info/article/{a["nid"]}/'
+        desc = html.escape(templates.strip_tags(a.get('intro') or a.get('body'), 300))
+        pub_dt = formatdate(int(a.get('created') or 0), usegmt=True)
+        rss_items.append(
+            f'<item><title>{html.escape(a["title"])}</title><link>{link}</link><guid>{link}</guid>'
+            f'<pubDate>{pub_dt}</pubDate><description>{desc}</description></item>'
+        )
+    rss_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0"><channel>'
+        '<title>AntiCorr.info — События. Новости</title>'
+        '<link>https://anticorr.info/</link>'
+        '<description>Независимый информационно-правовой портал</description>'
+        '<language>ru</language>'
+        + ''.join(rss_items) +
+        '</channel></rss>\n'
+    )
+    with open(os.path.join(DOCS_DIR, 'rss.xml'), 'w', encoding='utf-8') as f:
+        f.write(rss_xml)
+
     print(f"Static site built in {DOCS_DIR}: {len(pub_articles)} articles")
 
 

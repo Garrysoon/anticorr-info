@@ -31,7 +31,7 @@ def get_block_body(site, bid, default=''):
     return default
 
 
-def render_layout(site, title, content_html, active_nav='home', query=''):
+def render_layout(site, title, content_html, active_nav='home', query='', og_desc='', og_image='', og_url='', og_type='website'):
     site_name_raw = site.get('site_name', 'AntiCorr.info')
     site_name = html.escape(site_name_raw)
     if '.' in site_name_raw:
@@ -55,7 +55,15 @@ def render_layout(site, title, content_html, active_nav='home', query=''):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} — {site_name}</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{site_name} RSS" href="/rss.xml">
   <link rel="stylesheet" href="/static/style.css">
+  <meta name="description" content="{html.escape(og_desc or f'{site_name} — {slogan}')}">
+  <meta property="og:type" content="{html.escape(og_type)}">
+  <meta property="og:title" content="{html.escape(title)} — {site_name}">
+  <meta property="og:description" content="{html.escape(og_desc or f'{site_name} — {slogan}')}">
+  {f'<meta property="og:image" content="{html.escape(og_image)}">' if og_image else ''}
+  {f'<meta property="og:url" content="{html.escape(og_url)}">' if og_url else ''}
 </head>
 <body>
   <header class="site-header">
@@ -222,6 +230,20 @@ def render_home(db, articles, top_themes, recent_articles, page=1, per_page=12, 
     return render_layout(db['site'], heading, main_html, active_nav=active_nav, query=query)
 
 
+def get_related_articles(db, article, limit=3):
+    themes = set(article.get('theme', []))
+    nid = article.get('nid')
+    candidates = []
+    for a in db.get('articles', []):
+        if a.get('nid') == nid or a.get('status', 1) != 1 or a.get('type') in ('panel', 'webform'):
+            continue
+        overlap = len(themes & set(a.get('theme', [])))
+        if overlap > 0:
+            candidates.append((overlap, a.get('created', 0), a))
+    candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return [c[2] for c in candidates[:limit]]
+
+
 def render_article(db, article, top_themes, recent_articles, comment_posted=False):
     cover_html = ''
     if article.get('cover_image') and article['cover_image'] not in (article.get('body') or ''):
@@ -269,6 +291,40 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
 
     sidebar_html = render_sidebar(db, top_themes, recent_articles)
 
+    art_url = f'https://anticorr.info/article/{article["nid"]}/'
+    share_title = quote(article['title'])
+    share_url = quote(art_url)
+    share_html = f'''
+          <div class="share-bar">
+            <span style="font-size:13px;color:var(--ink-muted);font-weight:600">Поделиться:</span>
+            <a class="share-btn" href="https://t.me/share/url?url={share_url}&text={share_title}" target="_blank" rel="noopener">Telegram</a>
+            <a class="share-btn" href="https://vk.com/share.php?url={share_url}&title={share_title}" target="_blank" rel="noopener">ВКонтакте</a>
+            <button type="button" class="share-btn" onclick="navigator.clipboard.writeText(location.href).then(()=>{{this.textContent='Ссылка скопирована';setTimeout(()=>this.textContent='Скопировать ссылку',2000)}})">Скопировать ссылку</button>
+          </div>'''
+
+    related = get_related_articles(db, article, limit=3)
+    related_html = ''
+    if related:
+        rel_cards = []
+        for r in related:
+            rimg = f'<a href="/article/{r["nid"]}"><img class="card-img" style="height:130px" src="/{html.escape(r["cover_image"])}" alt=""></a>' if r.get('cover_image') else ''
+            rel_cards.append(f'''
+            <article class="news-card">
+              {rimg}
+              <div class="card-body" style="padding:12px">
+                <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/{r["nid"]}">{html.escape(r["title"])}</a></h4>
+                <div class="card-footer" style="padding-top:6px"><span>{fmt_date(r.get("created"))}</span></div>
+              </div>
+            </article>''')
+        related_html = f'''
+        <section class="related-section">
+          <div class="section-head"><h2>Похожие материалы</h2></div>
+          <div class="related-grid">{"".join(rel_cards)}</div>
+        </section>'''
+
+    og_desc = strip_tags(article.get('intro') or article.get('body'), 200)
+    og_image = f'https://anticorr.info/{article["cover_image"]}' if article.get('cover_image') else ''
+
     main_html = f'''
     <div class="main-grid">
       <div>
@@ -285,7 +341,10 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
           {video_html}
           {gallery_html}
           {tags_html}
+          {share_html}
         </article>
+
+        {related_html}
 
         <section class="comments-box" id="comments">
           <h2 style="margin-top:0">Комментарии ({len(comments)})</h2>
@@ -311,7 +370,10 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
       </div>
       {sidebar_html}
     </div>'''
-    return render_layout(db['site'], article['title'], main_html, active_nav='')
+    return render_layout(
+        db['site'], article['title'], main_html, active_nav='',
+        og_desc=og_desc, og_image=og_image, og_url=art_url, og_type='article'
+    )
 
 
 def render_contact(db, top_themes, recent_articles, sent=False):
