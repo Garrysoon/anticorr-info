@@ -988,22 +988,52 @@
 
     document.getElementById('coverFile').onchange = async (e) => {
       const file = e.target.files[0];
+      e.target.value = '';
       if (!file) return;
       try {
         const path = await uploadImageToGitHub(file);
         document.getElementById('edCover').value = path;
         updateCoverPreview();
+        scheduleAutosave();
       } catch (err) {
         alert(err.message);
       }
     };
 
+    let savedRange = null;
+    const visEl = document.getElementById('edVisual');
+    ['keyup', 'mouseup', 'touchend', 'blur'].forEach(ev => {
+      visEl.addEventListener(ev, () => {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && visEl.contains(sel.anchorNode)) {
+          savedRange = sel.getRangeAt(0).cloneRange();
+        }
+      });
+    });
+
     document.getElementById('inlineFile').onchange = async (e) => {
       const file = e.target.files[0];
+      e.target.value = '';
       if (!file) return;
       try {
         const path = await uploadImageToGitHub(file);
-        fmt('insertHTML', `<p><img src="/${path}" alt=""></p>`);
+        const imgHtml = `<p><img src="/${path}" alt=""></p>`;
+        if (htmlMode) {
+          document.getElementById('edHtml').value += '\n' + imgHtml;
+        } else {
+          visEl.focus();
+          const sel = window.getSelection();
+          if (savedRange && visEl.contains(savedRange.startContainer)) {
+            sel.removeAllRanges();
+            sel.addRange(savedRange);
+            document.execCommand('insertHTML', false, imgHtml);
+          } else {
+            visEl.insertAdjacentHTML('beforeend', imgHtml);
+          }
+          savedRange = null;
+        }
+        scheduleAutosave();
+        toast('Фото вставлено в текст (появится на сайте после сохранения)');
       } catch (err) {
         alert(err.message);
       }
