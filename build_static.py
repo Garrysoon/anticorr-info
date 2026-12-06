@@ -148,7 +148,7 @@ def main():
         if items:
             build_paginated_list(db, items, top_themes, recent, f'theme/{slug}', f'Тема: {tname}', nav_map.get(tname, ''), theme_slugs)
 
-    site_mail = html.escape(db['site'].get('site_mail', 'info@anticorr.info'))
+    site_mail = html.escape(db['site'].get('site_mail', 'mail@anticorr.info'))
 
     # 4. Article pages (replace POST comment form with static notice)
     for a in pub_articles:

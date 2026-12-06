@@ -2,7 +2,7 @@
   "site": {
     "site_name": "AntiCorr.info",
     "site_slogan": "События. Новости",
-    "site_mail": "info@anticorr.info",
+    "site_mail": "mail@anticorr.info",
     "blocks": [
       {
         "bid": 1,
@@ -42,7 +42,7 @@
       {
         "bid": 8,
         "info": "send message",
-        "body": "<p>Чтобы сообщить новость, прислать документы или связаться с редакцией, напишите нам на электронную почту <a href=mailto:info@anticorr.info>info@anticorr.info</a>.</p>"
+        "body": "<p>Чтобы сообщить новость, прислать документы или связаться с редакцией, напишите нам на электронную почту <a href=mailto:mail@anticorr.info>mail@anticorr.info</a>.</p>"
       },
       {
         "bid": 9,
