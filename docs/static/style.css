@@ -1,16 +1,43 @@
 :root {
   --bg: #f4f5f7;
   --surface: #ffffff;
+  --surface-alt: #f8fafc;
   --ink: #111827;
   --ink-muted: #4b5563;
+  --text-body: #1f2937;
+  --text-soft: #374151;
   --border: #e5e7eb;
   --brand: #0f172a;
   --accent: #b91c1c;
   --accent-hover: #991b1b;
+  --accent-link: #b91c1c;
   --tag-bg: #eef2ff;
   --tag-ink: #1e3a8a;
+  --pill-bg: #f3f4f6;
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
   --radius: 8px;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --ink: #f1f5f9;
+    --ink-muted: #94a3b8;
+    --text-body: #e2e8f0;
+    --text-soft: #cbd5e1;
+    --border: #1e293b;
+    --accent-link: #f87171;
+    --tag-bg: #1e293b;
+    --tag-ink: #93c5fd;
+    --pill-bg: #1e293b;
+    --input-bg: #0f172a;
+    --input-border: #334155;
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
 }
 
 * {
@@ -27,7 +54,7 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-link);
   text-decoration: none;
 }
 
@@ -289,7 +316,7 @@ img {
 
 .excerpt {
   font-size: 14.5px;
-  color: #374151;
+  color: var(--text-soft);
   margin: 0;
 }
 
@@ -398,7 +425,7 @@ img {
 }
 
 .tag-pill {
-  background: #f3f4f6;
+  background: var(--pill-bg);
   color: var(--ink);
   font-size: 13px;
   padding: 4px 10px;
@@ -463,8 +490,8 @@ img {
 .article-intro {
   font-size: 17px;
   font-weight: 500;
-  color: #374151;
-  background: #f8fafc;
+  color: var(--text-soft);
+  background: var(--surface-alt);
   border-left: 4px solid var(--accent);
   padding: 12px 16px;
   margin-bottom: 18px;
@@ -476,7 +503,7 @@ img {
 .article-content {
   font-size: 16.5px;
   line-height: 1.72;
-  color: #1f2937;
+  color: var(--text-body);
   overflow-wrap: break-word;
 }
 
@@ -578,7 +605,9 @@ img {
 .form-group select {
   width: 100%;
   padding: 9px 12px;
-  border: 1px solid #d1d5db;
+  background: var(--input-bg);
+  color: var(--ink);
+  border: 1px solid var(--input-border);
   border-radius: 6px;
   font-family: inherit;
   font-size: 14.5px;
@@ -659,7 +688,7 @@ img {
   border-radius: 6px;
   font-size: 13px;
   font-weight: 600;
-  background: #f1f5f9;
+  background: var(--pill-bg);
   color: var(--ink);
   border: 1px solid var(--border);
   cursor: pointer;

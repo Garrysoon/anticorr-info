@@ -54,6 +54,7 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>{html.escape(title)} — {site_name}</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="{site_name} RSS" href="/rss.xml">
