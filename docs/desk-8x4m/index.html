@@ -422,7 +422,7 @@
             <button type="button" onclick="fmt('formatBlock','h2')">H2</button>
             <button type="button" onclick="fmt('insertUnorderedList')">• Список</button>
             <button type="button" id="linkBtn">Ссылка</button>
-            <input type="file" id="inlineFile" accept="image/*" class="hidden">
+            <input type="file" id="inlineFile" accept="image/*" multiple class="hidden">
             <button type="button" id="inlineBtn" onclick="document.getElementById('inlineFile').click()">+ Фото</button>
             <button type="button" id="videoBtn">+ Видео</button>
             <button type="button" id="cleanHtmlBtn">Очистить</button>
@@ -1012,12 +1012,17 @@
     });
 
     document.getElementById('inlineFile').onchange = async (e) => {
-      const file = e.target.files[0];
+      const files = Array.from(e.target.files || []);
       e.target.value = '';
-      if (!file) return;
+      if (!files.length) return;
       try {
-        const path = await uploadImageToGitHub(file);
-        const imgHtml = `<p><img src="/${path}" alt=""></p>`;
+        const htmlParts = [];
+        for (let i = 0; i < files.length; i++) {
+          if (files.length > 1) toast(`Загрузка фото ${i + 1} из ${files.length}...`);
+          const path = await uploadImageToGitHub(files[i]);
+          htmlParts.push(`<p><img src="/${path}" alt=""></p>`);
+        }
+        const imgHtml = htmlParts.join('');
         if (htmlMode) {
           document.getElementById('edHtml').value += '\n' + imgHtml;
         } else {
@@ -1033,7 +1038,7 @@
           savedRange = null;
         }
         scheduleAutosave();
-        toast('Фото вставлено в текст (появится на сайте после сохранения)');
+        toast(files.length > 1 ? `Загружено и вставлено фото: ${files.length}` : 'Фото вставлено в текст (появится на сайте после сохранения)');
       } catch (err) {
         alert(err.message);
       }
