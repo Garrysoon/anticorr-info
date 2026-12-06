@@ -1,0 +1,36 @@
+name: Grab Anti-Corruption News Drafts
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run news grabber
+        run: python grabber.py
+
+      - name: Commit new drafts if database.json changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add database.json
+          if git diff --cached --quiet; then
+            echo "No new drafts"
+          else
+            git commit -m "Grab news drafts [skip ci]"
+            git push
+          fi

@@ -1,0 +1,79 @@
+{
+  "max_per_run": 10,
+  "max_per_source": 3,
+  "default_type": "news_full",
+  "keywords": [
+    "коррупц",
+    "взятк",
+    "хищен",
+    "растрат",
+    "мошеннич",
+    "откат",
+    "картел",
+    "злоупотреблен",
+    "превышен",
+    "должностн",
+    "следственн",
+    "прокуратур",
+    "фас ",
+    "сизо",
+    "арест",
+    "приговор",
+    "обыск",
+    "чиновник",
+    "госзакуп",
+    "конфискац",
+    "вымоган"
+  ],
+  "sources": [
+    {
+      "name": "РИА Новости",
+      "type": "rss",
+      "url": "https://ria.ru/export/rss2/archive/index.xml",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "Интерфакс",
+      "type": "rss",
+      "url": "https://www.interfax.ru/rss.asp",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "ТАСС",
+      "type": "rss",
+      "url": "https://tass.ru/rss/v2.xml",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "Коммерсантъ",
+      "type": "rss",
+      "url": "https://www.kommersant.ru/RSS/news.xml",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "РАПСИ",
+      "type": "rss",
+      "url": "https://rapsinews.ru/export/rss2/index.xml",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "СК России (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/s/sledcom_press",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "Генпрокуратура РФ (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/s/genprocrf",
+      "filter_keywords": true,
+      "enabled": true
+    }
+  ]
+}
