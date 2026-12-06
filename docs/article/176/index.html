@@ -7,7 +7,7 @@
   <title>Кемерово  после трагедии: Виноваты что остались живы  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="После пожара в торговом центре &quot;Зимняя вишня&quot; в Кемерово, унесшего жизни 64 человек, прошло уже более двух недель, но вокруг трагедии разгораются все новые страсти. Так, жители Кемерова пожаловались...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Кемерово  после трагедии: Виноваты что остались живы  — AntiCorr.info">
@@ -178,6 +178,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

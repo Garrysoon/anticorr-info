@@ -7,7 +7,7 @@
   <title>Октябрь 2025: расследование многомиллионных хищений в парке «Патриот» и структурах Минобороны — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="Следствие закрепило доказательную базу по делу о завышении стоимости контрактов при строительстве и благоустройстве объектов парка.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Октябрь 2025: расследование многомиллионных хищений в парке «Патриот» и структурах Минобороны — AntiCorr.info">
@@ -160,6 +160,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

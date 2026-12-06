@@ -7,7 +7,7 @@
   <title>Жители деревни в орловской области вынуждены добираться до магазина на четвереньках  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="Жители деревни Лукьянчиково в Орловской области в буквальном смысле поставлены на колени. В населенном пункте, где официально прописано два человека, нет продуктовой лавки. Купить все необходимое...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Жители деревни в орловской области вынуждены добираться до магазина на четвереньках  — AntiCorr.info">
@@ -170,6 +170,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

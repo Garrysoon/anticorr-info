@@ -7,7 +7,7 @@
   <title>Суд лишил ставропольского мецената Андрея Кухаря возможности управлять бизнесом  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="В четверг 30 ноября Промышленный суд Ставрополя изменил меру пресечения бизнесмену Андрею Кухарю с подписки о невыезде на полгода домашнего ареста. Адвокаты предпринимателя уверены, оснований для...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Суд лишил ставропольского мецената Андрея Кухаря возможности управлять бизнесом  — AntiCorr.info">
@@ -180,6 +180,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

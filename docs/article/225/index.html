@@ -7,7 +7,7 @@
   <title>Избивают за всякую фигню…пацанов убивают электрошокером  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="Родственники заключенных Белгородской колонии ИК -7 заявили о пытках, местные ОНК и региональный ФСИН все опровергают В минувшее воскресенье 26 августа на «Горячую линию» Фонда «В защиту прав...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Избивают за всякую фигню…пацанов убивают электрошокером  — AntiCorr.info">
@@ -192,6 +192,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

@@ -58,7 +58,7 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
   <title>{html.escape(title)} — {site_name}</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="{site_name} RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="{html.escape(og_desc or f'{site_name} — {slogan}')}">
   <meta property="og:type" content="{html.escape(og_type)}">
   <meta property="og:title" content="{html.escape(title)} — {site_name}">
@@ -134,6 +134,10 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {{
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {{
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }}
         function updateNavHint() {{
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

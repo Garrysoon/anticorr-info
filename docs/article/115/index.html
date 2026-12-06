@@ -7,7 +7,7 @@
   <title>Ставропольский краевой суд отказался принимать невиновность Марата Ажбиева  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="В пятницу 22 сентября в ставропольском краевом суде состоялось заседание апелляционной инстанции по громкому делу об изнасиловании. Осужденные по этому делу ждали этого заседания долгие 9 месяцев....">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Ставропольский краевой суд отказался принимать невиновность Марата Ажбиева  — AntiCorr.info">
@@ -199,6 +199,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

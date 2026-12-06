@@ -7,7 +7,7 @@
   <title>Одинокая мать с ребенком могут остаться на улице  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="Ирина Сухова из подмосковных Луховиц и ее 3-хлетняя дочь рискуют стать бездомными. При том, что женщина имеет долю в двухкомнатной квартире, оставшейся после смерти мамы, она вынуждена ютиться в...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Одинокая мать с ребенком могут остаться на улице  — AntiCorr.info">
@@ -223,6 +223,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

@@ -7,7 +7,7 @@
   <title>calc — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="Черновой ремонт Ед. изм Цена Кол-во Всего, руб Монтаж межкомнатных перегородок 1м2 450 0 Штукатурка стен по маякам 1м2 400 0 Визуальное выравнивание 1м2 250 0 Шпатлёвка стен 1м2 220 0 Разводка труб...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="calc — AntiCorr.info">
@@ -294,6 +294,10 @@ return output;
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

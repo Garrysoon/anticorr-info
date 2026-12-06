@@ -7,7 +7,7 @@
   <title>Белгородский треугольник. Часть III  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="Свердловский районный суд г. Белгорода продлил арест основному подозреваемому в деле о безвестном исчезновении двух жительниц Старого Оскола Натальи Малаховой и Екатерины Кузьминой. Михаил Саплинов...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Белгородский треугольник. Часть III  — AntiCorr.info">
@@ -200,6 +200,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

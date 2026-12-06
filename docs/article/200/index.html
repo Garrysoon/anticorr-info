@@ -7,7 +7,7 @@
   <title>«Хозяин» ушел, а проблемы остались  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="В отношении бывшего начальника Карельской колонии ИК-7, расположенной в городе Сегеже Сергея Косиева возбуждено уголовное дело. Бывший «хозяин» ЗОНЫ сознался в фактах вымогательства у заключенных....">
   <meta property="og:type" content="article">
   <meta property="og:title" content="«Хозяин» ушел, а проблемы остались  — AntiCorr.info">
@@ -208,6 +208,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

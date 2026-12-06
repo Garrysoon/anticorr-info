@@ -7,7 +7,7 @@
   <title>Шпаргалка для бизнесмена: Выпущено первое в России пособие для предпринимателя о том, как вести себя с контрольно-надзорными органами — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="Практически любой гражданин России, задумавший вести здесь бизнес , знает, как нелегко дается путь к успеху и стабильности. Не «закажут» конкуренты, так задавят проверками контрольно-надзорные...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Шпаргалка для бизнесмена: Выпущено первое в России пособие для предпринимателя о том, как вести себя с контрольно-надзорными органами — AntiCorr.info">
@@ -198,6 +198,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

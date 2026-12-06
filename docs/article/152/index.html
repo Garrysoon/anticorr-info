@@ -7,7 +7,7 @@
   <title>Чужие среди своих: Как на Кубани расправляются с честными полицейскими  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="Как много в последние годы говорят о борьбе с коррупцией. Принимают различные законы, имеется даже национальный план по противодействию взяточничеству и казнокрадству. На сайте любого...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Чужие среди своих: Как на Кубани расправляются с честными полицейскими  — AntiCorr.info">
@@ -280,6 +280,10 @@ Amazing! Its genuinely remarkable article, I have got much clear idea on the top
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);

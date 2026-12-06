@@ -7,7 +7,7 @@
   <title>Мособлдума поддержала повышение пенсионного возраста  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=2">
   <meta name="description" content="Против законопроекта проголосовали представители трех парламентских партий 28 июня, на заседании Мособлдумы, депутаты от фракции «СПРАВЕДЛИВАЯ РОССИЯ» подготовили и вынесли на голосование Обращение к...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Мособлдума поддержала повышение пенсионного возраста  — AntiCorr.info">
@@ -164,6 +164,10 @@
       var nav = document.getElementById('navLinks');
       var more = document.getElementById('navMoreBtn');
       if (nav && more) {
+        var activeLink = nav.querySelector('a.active');
+        if (activeLink) {
+          nav.scrollLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        }
         function updateNavHint() {
           var canScroll = nav.scrollWidth - nav.clientWidth - nav.scrollLeft > 8;
           more.classList.toggle('show', canScroll);
