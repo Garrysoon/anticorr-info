@@ -984,7 +984,7 @@
           if (k) counts.set(k, (counts.get(k) || 0) + 1);
         }
       }
-      const top = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => x[0]);
+      const top = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 16).map(x => x[0]);
       const current = new Set(normalizeThemes(document.getElementById('edThemes').value).map(t => t.toLowerCase()));
       box.innerHTML = top.map(t => `<button type="button" class="theme-chip ${current.has(t.toLowerCase()) ? 'active' : ''}" data-theme="${esc(t)}">${esc(t)}</button>`).join('');
       box.querySelectorAll('.theme-chip').forEach(btn => {
