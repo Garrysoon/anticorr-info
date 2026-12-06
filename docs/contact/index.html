@@ -48,7 +48,36 @@
           <hr style="border:none;border-top:1px solid var(--border);margin:20px 0">
           <h2>Сообщить новость / Предложить тему</h2>
           
-          <p>Отправить новость, документы или обращение можно напрямую на почту редакции: <a href="mailto:mail@anticorr.info"><strong>mail@anticorr.info</strong></a>.</p>
+          
+          <div id="sentAlert" class="alert-ok" style="display:none">Сообщение отправлено в редакцию!</div>
+          <form method="POST" action="https://formsubmit.co/mail@anticorr.info">
+            <input type="hidden" name="_subject" value="Новое сообщение с сайта AntiCorr.info">
+            <input type="hidden" name="_next" value="https://anticorr.info/contact/?sent=1">
+            <input type="text" name="_honey" style="display:none">
+            <div class="form-group">
+              <label>Ваше имя</label>
+              <input type="text" name="name" required placeholder="Как к вам обращаться">
+            </div>
+            <div class="form-group">
+              <label>Ваш E-mail или телефон</label>
+              <input type="text" name="email" required placeholder="email@example.com">
+            </div>
+            <div class="form-group">
+              <label>Заголовок / Тема</label>
+              <input type="text" name="subject" required placeholder="Краткая суть новости">
+            </div>
+            <div class="form-group">
+              <label>Текст сообщения</label>
+              <textarea name="message" rows="6" required placeholder="Подробности..."></textarea>
+            </div>
+            <button type="submit" class="btn-accent">Отправить в редакцию</button>
+          </form>
+          <p style="margin-top:14px;font-size:13.5px;color:var(--ink-muted)">Также можно написать напрямую: <a href="mailto:mail@anticorr.info"><strong>mail@anticorr.info</strong></a></p>
+          <script>
+            if (new URLSearchParams(location.search).get('sent') === '1') {
+              document.getElementById('sentAlert').style.display = 'block';
+            }
+          </script>
         </div>
       </div>
       <aside class="sidebar">
