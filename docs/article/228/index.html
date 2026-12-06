@@ -58,172 +58,172 @@
         <article class="article-box">
           <div class="meta">
             <span><a href="/">← На главную</a></span>
-            <span>09.09.2018 17:11</span>
+            <span>09.09.2018 14:11</span>
             
             <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit=228" style="color:var(--accent);font-weight:600">Редактировать</a></span>
           </div>
           <h1>calc</h1>
           
           
-          <div class="article-content"><table class="main-tbl" width="50%">
-	<tbody>
-		<tr>
-			<td class="cent-col">
-			<div id="contenttable">
-			<table class="calk" id="smeta" width="75%">
-				<tbody>
-					<tr>
-						<th>Черновой ремонт</th>
-						<th>Ед. изм</th>
-						<th>Цена</th>
-						<th>Кол-во</th>
-						<th>Всего, руб</th>
-					</tr>
-					<tr>
-						<td>Монтаж межкомнатных перегородок</td>
-						<td style="text-align: center;">1м2</td>
-						<td style="text-align: right;">450</td>
-						<td style="text-align: right;"><input id="i1" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
-						<td style="text-align: right;">0</td>
-					</tr>
-					<tr>
-						<td>Штукатурка стен по маякам</td>
-						<td style="text-align: center;">1м2</td>
-						<td style="text-align: right;">400</td>
-						<td style="text-align: right;"><input id="i2" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
-						<td style="text-align: right;">0</td>
-					</tr>
-					<tr>
-						<td>Визуальное выравнивание</td>
-						<td style="text-align: center;">1м2</td>
-						<td style="text-align: right;">250</td>
-						<td style="text-align: right;"><input id="i3" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
-						<td style="text-align: right;">0</td>
-					</tr>
-					<tr>
-						<td>Шпатлёвка стен</td>
-						<td style="text-align: center;">1м2</td>
-						<td style="text-align: right;">220</td>
-						<td style="text-align: right;"><input id="i4" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
-						<td style="text-align: right;">0</td>
-					</tr>
-					<tr>
-						<td>Разводка труб водопровода</td>
-						<td style="text-align: center;">1м2</td>
-						<td style="text-align: right;">3000</td>
-						<td style="text-align: right;"><input id="i5" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
-						<td style="text-align: right;">0</td>
-					</tr>
-					<tr>
-						<td>Разводка электрики</td>
-						<td style="text-align: center;">1м2</td>
-						<td style="text-align: right;">1000</td>
-						<td style="text-align: right;"><input id="i6" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
-						<td style="text-align: right;">0</td>
-					</tr>
-					<tr>
-						<td>Стяжка потолка</td>
-						<td style="text-align: center;">1м2</td>
-						<td style="text-align: right;">350</td>
-						<td style="text-align: right;"><input id="i7" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
-						<td style="text-align: right;">0</td>
-					</tr>
-					<tr>
-						<th>Итого:</th>
-						<th>&nbsp;</th>
-						<th>&nbsp;</th>
-						<th>&nbsp;</th>
-						<th style="text-align: right">0 руб</th>
-					</tr>
-				</tbody>
-			</table>
-			<script language="javascript">
-var arr = [];
-var table = document.getElementById("smeta");
-	for (var i=1; i < (table.rows.length - 1); i++){
-		table.rows[i].nRow = i
-
-		var oTD  =  table.rows[i].cells[3]
-		var inp = oTD.appendChild( document.createElement( "INPUT" ) )
-			inp.type = "text"
-			inp.id = "i"+i
-			inp.value = 0
-			inp.style.width = 50 + "px"
-			inp.style.textAlign = "right"
-			inp.style.borderWidth = "0"
-			inp.style.backgroundColor = "#e4e4e4"
-			inp.onchange = smetaOnChange;
-
-
-		table.rows[i].cells[4].style.textAlign = "right"
-		table.rows[i].cells[3].style.textAlign = "right"
-		table.rows[i].cells[2].style.textAlign = "right"
-		table.rows[i].cells[1].style.textAlign = "center"
-		table.rows[i].cells[4].innerHTML = parseFloat(inp.value) * parseFloat(table.rows[i].cells[2].innerHTML)
-	}
-
-	function itog(){
-	var table = document.getElementById("smeta");
-	var itog = 0
-	arr=[]
-		for (var i=1; i < (table.rows.length - 1); i++){
-			itog +=parseFloat(table.rows[i].cells[4].innerHTML)
-			var obj = document.getElementById("i"+i).value
-			//arr.push(parseFloat(obj))
-		}
-		table.rows[(table.rows.length-1)].cells[4].innerHTML = itog
-		table.rows[(table.rows.length-1)].cells[4].style.textAlign = "right"
-		//document.getElementById("smarray").innerHTML = array2String(arr);
-	}
-
-	function standart(n) {
-		eval("var nn = "+n+"");
-		var table = document.getElementById("smeta");
-		for (var i=0; i < nn.length; i++){
-			var el = document.getElementById("i"+(i+1));
-				el.value = nn[i]
-				table.rows[i+1].cells[4].innerHTML = parseFloat(el.value) * parseFloat(table.rows[i+1].cells[2].innerHTML)
-				el.parentNode.parentNode.className = (parseFloat(el.value) > 0) ? "sValue" : "nValue"
-		}
-		itog();
-	}
-	function smetaOnChange() {
-				var table = document.getElementById("smeta");
-				n = this.parentNode.parentNode.nRow
-				table.rows[n].cells[4].innerHTML = parseFloat(this.value) * parseFloat(table.rows[n].cells[2].innerHTML)
-				itog();
-				this.parentNode.parentNode.className = (parseFloat(this.value) > 0) ? "sValue" : "nValue"
-			}
-
-function array2String(array){
-var output = "";
-if (array){
-output += "[";
-for (var i in array){
-val = array[ i];
-switch (typeof val){
-case ("object"):
-if (val[0]){
-output += array2String(val) + ",";
-}else{
-output += object2String(val) + ",";
-}
-break;
-case ("string"):
-output += "\'" + escape(val) + "\',";
-break;
-default:
-output += val + ",";
-}
-}
-output = output.substring(0, output.length-1) + "]";
-}
-return output;
-}
-</script></div>
-			</td>
-		</tr>
-	</tbody>
+          <div class="article-content"><table class="main-tbl" width="50%">
+	<tbody>
+		<tr>
+			<td class="cent-col">
+			<div id="contenttable">
+			<table class="calk" id="smeta" width="75%">
+				<tbody>
+					<tr>
+						<th>Черновой ремонт</th>
+						<th>Ед. изм</th>
+						<th>Цена</th>
+						<th>Кол-во</th>
+						<th>Всего, руб</th>
+					</tr>
+					<tr>
+						<td>Монтаж межкомнатных перегородок</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">450</td>
+						<td style="text-align: right;"><input id="i1" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Штукатурка стен по маякам</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">400</td>
+						<td style="text-align: right;"><input id="i2" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Визуальное выравнивание</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">250</td>
+						<td style="text-align: right;"><input id="i3" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Шпатлёвка стен</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">220</td>
+						<td style="text-align: right;"><input id="i4" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Разводка труб водопровода</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">3000</td>
+						<td style="text-align: right;"><input id="i5" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Разводка электрики</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">1000</td>
+						<td style="text-align: right;"><input id="i6" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<td>Стяжка потолка</td>
+						<td style="text-align: center;">1м2</td>
+						<td style="text-align: right;">350</td>
+						<td style="text-align: right;"><input id="i7" style="width: 50px; text-align: right; border-width: 0px; background-color: rgb(228, 228, 228);" type="text" /></td>
+						<td style="text-align: right;">0</td>
+					</tr>
+					<tr>
+						<th>Итого:</th>
+						<th>&nbsp;</th>
+						<th>&nbsp;</th>
+						<th>&nbsp;</th>
+						<th style="text-align: right">0 руб</th>
+					</tr>
+				</tbody>
+			</table>
+			<script language="javascript">
+var arr = [];
+var table = document.getElementById("smeta");
+	for (var i=1; i < (table.rows.length - 1); i++){
+		table.rows[i].nRow = i
+
+		var oTD  =  table.rows[i].cells[3]
+		var inp = oTD.appendChild( document.createElement( "INPUT" ) )
+			inp.type = "text"
+			inp.id = "i"+i
+			inp.value = 0
+			inp.style.width = 50 + "px"
+			inp.style.textAlign = "right"
+			inp.style.borderWidth = "0"
+			inp.style.backgroundColor = "#e4e4e4"
+			inp.onchange = smetaOnChange;
+
+
+		table.rows[i].cells[4].style.textAlign = "right"
+		table.rows[i].cells[3].style.textAlign = "right"
+		table.rows[i].cells[2].style.textAlign = "right"
+		table.rows[i].cells[1].style.textAlign = "center"
+		table.rows[i].cells[4].innerHTML = parseFloat(inp.value) * parseFloat(table.rows[i].cells[2].innerHTML)
+	}
+
+	function itog(){
+	var table = document.getElementById("smeta");
+	var itog = 0
+	arr=[]
+		for (var i=1; i < (table.rows.length - 1); i++){
+			itog +=parseFloat(table.rows[i].cells[4].innerHTML)
+			var obj = document.getElementById("i"+i).value
+			//arr.push(parseFloat(obj))
+		}
+		table.rows[(table.rows.length-1)].cells[4].innerHTML = itog
+		table.rows[(table.rows.length-1)].cells[4].style.textAlign = "right"
+		//document.getElementById("smarray").innerHTML = array2String(arr);
+	}
+
+	function standart(n) {
+		eval("var nn = "+n+"");
+		var table = document.getElementById("smeta");
+		for (var i=0; i < nn.length; i++){
+			var el = document.getElementById("i"+(i+1));
+				el.value = nn[i]
+				table.rows[i+1].cells[4].innerHTML = parseFloat(el.value) * parseFloat(table.rows[i+1].cells[2].innerHTML)
+				el.parentNode.parentNode.className = (parseFloat(el.value) > 0) ? "sValue" : "nValue"
+		}
+		itog();
+	}
+	function smetaOnChange() {
+				var table = document.getElementById("smeta");
+				n = this.parentNode.parentNode.nRow
+				table.rows[n].cells[4].innerHTML = parseFloat(this.value) * parseFloat(table.rows[n].cells[2].innerHTML)
+				itog();
+				this.parentNode.parentNode.className = (parseFloat(this.value) > 0) ? "sValue" : "nValue"
+			}
+
+function array2String(array){
+var output = "";
+if (array){
+output += "[";
+for (var i in array){
+val = array[ i];
+switch (typeof val){
+case ("object"):
+if (val[0]){
+output += array2String(val) + ",";
+}else{
+output += object2String(val) + ",";
+}
+break;
+case ("string"):
+output += "\'" + escape(val) + "\',";
+break;
+default:
+output += val + ",";
+}
+}
+output = output.substring(0, output.length-1) + "]";
+}
+return output;
+}
+</script></div>
+			</td>
+		</tr>
+	</tbody>
 </table></div>
           
           
@@ -267,7 +267,7 @@ return output;
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/285/">Начался процесс по делу одного из предполагаемых лидеров «шереметьевского» ОПС</a><div class="meta" style="margin:4px 0 0">06.12.2026 18:14</div></li><li><a href="/article/250/">Дорожный картель на 5,3 млрд рублей в Новосибирской области: ФАС возбудила дело против пяти участников торгов</a><div class="meta" style="margin:4px 0 0">06.12.2026 11:30</div></li><li><a href="/article/249/">Картель на рынке противогололедных реагентов на 4,9 млрд рублей охватил 22 региона страны</a><div class="meta" style="margin:4px 0 0">06.12.2026 11:00</div></li><li><a href="/article/241/">В Москве задержан губернатор Мурманской области Андрей Чибис по делу о хищении бюджетных средств</a><div class="meta" style="margin:4px 0 0">06.12.2026 11:00</div></li><li><a href="/article/248/">Суды начали взыскивать в доход государства всю выручку компаний, полученную по картельным контрактам</a><div class="meta" style="margin:4px 0 0">06.12.2026 10:30</div></li><li><a href="/article/247/">Невыплата зарплат и серые схемы: Минтруд ввел новые индикаторы риска для внеплановых проверок бизнеса</a><div class="meta" style="margin:4px 0 0">06.12.2026 10:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/285/">Начался процесс по делу одного из предполагаемых лидеров «шереметьевского» ОПС</a><div class="meta" style="margin:4px 0 0">06.12.2026 15:14</div></li><li><a href="/article/250/">Дорожный картель на 5,3 млрд рублей в Новосибирской области: ФАС возбудила дело против пяти участников торгов</a><div class="meta" style="margin:4px 0 0">06.12.2026 08:30</div></li><li><a href="/article/249/">Картель на рынке противогололедных реагентов на 4,9 млрд рублей охватил 22 региона страны</a><div class="meta" style="margin:4px 0 0">06.12.2026 08:00</div></li><li><a href="/article/241/">В Москве задержан губернатор Мурманской области Андрей Чибис по делу о хищении бюджетных средств</a><div class="meta" style="margin:4px 0 0">06.12.2026 08:00</div></li><li><a href="/article/248/">Суды начали взыскивать в доход государства всю выручку компаний, полученную по картельным контрактам</a><div class="meta" style="margin:4px 0 0">06.12.2026 07:30</div></li><li><a href="/article/247/">Невыплата зарплат и серые схемы: Минтруд ввел новые индикаторы риска для внеплановых проверок бизнеса</a><div class="meta" style="margin:4px 0 0">06.12.2026 07:00</div></li></ul>
       </div>
     </aside>
     </div>
