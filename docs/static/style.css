@@ -686,5 +686,104 @@ img {
   .related-grid {
     grid-template-columns: 1fr;
   }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .header-top {
+    padding: 10px 0;
+    gap: 10px;
+  }
+
+  .brand-name {
+    font-size: 24px;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+  }
+
+  .header-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .search-form {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-form input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    white-space: nowrap;
+    gap: 6px;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-img {
+    min-height: 190px;
+    max-height: 240px;
+  }
+
+  .hero-body {
+    padding: 16px;
+  }
+
+  .article-box,
+  .comments-box {
+    padding: 16px;
+  }
+
+  .article-box h1 {
+    font-size: 22px;
+  }
+
+  .tag-pill,
+  .page-link,
+  .share-btn {
+    padding: 8px 13px;
+    font-size: 13.5px;
+  }
 }
+
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--brand);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+}
+
+.back-to-top.show {
+  display: flex;
+}
+
+.back-to-top:hover {
+  background: var(--accent);
+}
+
 
