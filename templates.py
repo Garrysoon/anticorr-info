@@ -90,6 +90,7 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
           <button type="submit">Найти</button>
         </form>
         <a href="/contact" class="btn-accent">Сообщить новость</a>
+        <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         <a href="/admin" class="btn-outline">Админка</a>
       </div>
     </div>
@@ -156,6 +157,10 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
           nav.scrollBy({{left: 160, behavior: 'smooth'}});
         }});
         updateNavHint();
+      }}
+      if (localStorage.getItem('anticorr_gh_token')) {{
+        var ab = document.getElementById('adminHeaderBtn');
+        if (ab) ab.style.display = 'inline-block';
       }}
     }})();
   </script>
