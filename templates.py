@@ -376,6 +376,7 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
             <a class="share-btn" href="https://t.me/share/url?url={share_url}&text={share_title}" target="_blank" rel="noopener">Telegram</a>
             <a class="share-btn" href="https://vk.com/share.php?url={share_url}&title={share_title}" target="_blank" rel="noopener">ВКонтакте</a>
             <button type="button" class="share-btn" onclick="navigator.clipboard.writeText(location.href).then(()=>{{this.textContent='Ссылка скопирована';setTimeout(()=>this.textContent='Скопировать ссылку',2000)}})">Скопировать ссылку</button>
+            <button type="button" class="share-btn" onclick="window.print()">Печать / PDF</button>
           </div>'''
 
     related = get_related_articles(db, article, limit=3)

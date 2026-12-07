@@ -368,6 +368,10 @@
           <button class="btn btn-accent" id="newBtn" style="flex:1">+ Новая статья</button>
           <button class="btn btn-secondary" id="refreshBtn">Обновить</button>
         </div>
+        <div id="draftsBanner" class="autosave-bar hidden" style="background:#fffbeb;color:#92400e;border-color:#fcd34d">
+          <span id="draftsBannerText"></span>
+          <button type="button" class="btn btn-secondary" id="draftsBannerBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Показать</button>
+        </div>
         <div class="row2" style="margin-bottom:10px">
           <input type="text" id="searchBox" placeholder="Поиск по заголовку...">
           <select id="filterBox">
@@ -716,7 +720,23 @@
       scheduleAutosave();
     };
 
+    function updateDraftsBanner() {
+      const banner = document.getElementById('draftsBanner');
+      const txt = document.getElementById('draftsBannerText');
+      const btn = document.getElementById('draftsBannerBtn');
+      const drafts = (DB && DB.articles ? DB.articles : []).filter(a => a.status != 1);
+      if (!drafts.length) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const isDraftFilter = document.getElementById('filterBox').value === 'draft';
+      txt.textContent = `Черновиков на проверке: ${drafts.length}`;
+      btn.textContent = isDraftFilter ? 'Показать все' : 'Показать черновики';
+      banner.classList.remove('hidden');
+    }
+
     function renderArticles() {
+      updateDraftsBanner();
       const q = document.getElementById('searchBox').value.trim().toLowerCase();
       const flt = document.getElementById('filterBox').value;
       const box = document.getElementById('articlesList');
@@ -1238,6 +1258,12 @@
     document.getElementById('refreshBtn').onclick = () => loadDatabase().catch(e => alert(e.message));
     document.getElementById('searchBox').oninput = () => { shownLimit = 40; renderArticles(); };
     document.getElementById('filterBox').onchange = () => { shownLimit = 40; renderArticles(); };
+    document.getElementById('draftsBannerBtn').onclick = () => {
+      const flt = document.getElementById('filterBox');
+      flt.value = flt.value === 'draft' ? 'all' : 'draft';
+      shownLimit = 40;
+      renderArticles();
+    };
     document.getElementById('loadMoreBtn').onclick = () => { shownLimit += 50; renderArticles(); };
 
     async function startApp(tok) {

@@ -928,4 +928,59 @@ img {
   background: var(--accent);
 }
 
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  .site-header,
+  .site-nav,
+  .sidebar,
+  .share-bar,
+  .related-section,
+  .back-to-top,
+  .site-footer,
+  #adminEditLinkWrap,
+  .lb-modal {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .main-grid {
+    display: block !important;
+  }
+
+  .article-box {
+    background: #fff !important;
+    color: #000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .article-box a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+
+  .article-cover,
+  .article-content img,
+  .article-gallery a {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .video-embed {
+    display: none !important;
+  }
+}
+
 
