@@ -1399,6 +1399,64 @@
       "comments": []
     },
     {
+      "nid": 307,
+      "type": "news_full",
+      "title": "Дело Мавринского. 11 лет - наркодилерство",
+      "status": 1,
+      "promote": 1,
+      "sticky": 0,
+      "created": 1780639740,
+      "changed": 1796624184,
+      "alias": "article/307",
+      "author": "Редакция AntiCorr.info",
+      "rubrika": [],
+      "theme": [
+        "коррупция"
+      ],
+      "regions": [
+        "Россия"
+      ],
+      "tags": [],
+      "intro": "Признаки фальсификации материалов дела",
+      "summary": "",
+      "body": "<br><p>Москва.&nbsp;</p><p>На фото мать осужденного Арсения Мавринского</p><p>Светлана Мавринская.&nbsp;</p><p><br></p><p><br></p><p>Фотограф Евгений Куракин&nbsp;</p><p>Собственность ИА «Агентства Антикоррупционной Информации»&nbsp;</p>",
+      "cover_image": "media/uploads/1796623810_iszrv.jpg",
+      "images": [
+        "media/uploads/1796623810_iszrv.jpg"
+      ],
+      "video": null,
+      "comments": []
+    },
+    {
+      "nid": 306,
+      "type": "news_full",
+      "title": "Дело Мавринского. 11 лет - наркодилерство",
+      "status": 1,
+      "promote": 1,
+      "sticky": 0,
+      "created": 1780639740,
+      "changed": 1796624042,
+      "alias": "article/306",
+      "author": "Редакция AntiCorr.info",
+      "rubrika": [],
+      "theme": [
+        "коррупция"
+      ],
+      "regions": [
+        "Россия"
+      ],
+      "tags": [],
+      "intro": "Признаки фальсификации материалов дела",
+      "summary": "",
+      "body": "<br><p>Москва.&nbsp;</p><p>На фото мать осужденного Арсения Мавринского</p><p>Светлана Мавринская.&nbsp;</p><p><br></p><p><br></p><p>Фотограф Евгений Куракин&nbsp;</p><p>Собственность ИА «Агентства Антикоррупционной Информации»&nbsp;</p>",
+      "cover_image": "media/uploads/1796623810_iszrv.jpg",
+      "images": [
+        "media/uploads/1796623810_iszrv.jpg"
+      ],
+      "video": null,
+      "comments": []
+    },
+    {
       "nid": 276,
       "type": "news_full",
       "title": "Май 2026: объем конфискованного имущества коррупционеров за первые месяцы года составил сотни миллиардов рублей",
