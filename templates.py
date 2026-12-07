@@ -219,7 +219,6 @@ def render_home(db, articles, top_themes, recent_articles, page=1, per_page=12, 
             <h1 class="hero-title"><a href="/article/{hero["nid"]}">{html.escape(hero["title"])}</a></h1>
             <div class="meta">
               <span>{fmt_date(hero.get("created"))}</span>
-              <span>Комментариев: {len(hero.get("comments", []))}</span>
             </div>
             <p class="excerpt">{html.escape(excerpt)}</p>
           </div>
@@ -239,7 +238,6 @@ def render_home(db, articles, top_themes, recent_articles, page=1, per_page=12, 
             <p class="excerpt">{html.escape(excerpt)}</p>
             <div class="card-footer">
               <span>{fmt_date(a.get("created"))}</span>
-              <span>Коммент.: {len(a.get("comments", []))}</span>
             </div>
           </div>
         </article>''')
@@ -367,18 +365,6 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
             for t in tags
         ) + '</div>'
 
-    comments = article.get('comments', [])
-    comments_list = ''.join(f'''
-      <div class="comment-item">
-        <div class="comment-head">
-          <strong>{html.escape(c.get("author") or "Гость")}</strong> · {fmt_date(c.get("created"))}
-          {f' · <em>{html.escape(c["subject"])}</em>' if c.get("subject") else ''}
-        </div>
-        <div>{c.get("body", "")}</div>
-      </div>''' for c in comments) or '<p style="color:var(--ink-muted)">Комментариев пока нет. Будьте первым!</p>'
-
-    ok_banner = '<div class="alert-ok">Комментарий добавлен!</div>' if comment_posted else ''
-
     sidebar_html = render_sidebar(db, top_themes, recent_articles)
 
     art_url = f'https://anticorr.info/article/{article["nid"]}/'
@@ -443,28 +429,6 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
         </script>
 
         {related_html}
-
-        <section class="comments-box" id="comments">
-          <h2 style="margin-top:0">Комментарии ({len(comments)})</h2>
-          {ok_banner}
-          {comments_list}
-          <h3 style="margin-top:22px">Оставить комментарий</h3>
-          <form method="post" action="/article/{article["nid"]}/comment">
-            <div class="form-group">
-              <label>Ваше имя</label>
-              <input type="text" name="author" required placeholder="Иван Петров">
-            </div>
-            <div class="form-group">
-              <label>Тема (необязательно)</label>
-              <input type="text" name="subject" placeholder="Заголовок комментария">
-            </div>
-            <div class="form-group">
-              <label>Комментарий</label>
-              <textarea name="body" rows="4" required placeholder="Текст комментария..."></textarea>
-            </div>
-            <button type="submit" class="btn-accent">Отправить комментарий</button>
-          </form>
-        </section>
       </div>
       {sidebar_html}
     </div>'''

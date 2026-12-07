@@ -154,15 +154,9 @@ def main():
 
     site_mail = html.escape(db['site'].get('site_mail', 'mail@anticorr.info'))
 
-    # 4. Article pages (replace POST comment form with static notice)
+    # 4. Article pages
     for a in pub_articles:
         art_html = templates.render_article(db, a, top_themes, recent, comment_posted=False)
-        art_html = re.sub(
-            r'<h3 style="margin-top:22px">Оставить комментарий</h3>.*?</form>',
-            f'<p style="margin-top:18px;color:var(--ink-muted)">Чтобы прислать отклик или дополнение к материалу, напишите в редакцию: <a href="mailto:{site_mail}">{site_mail}</a>.</p>',
-            art_html,
-            flags=re.DOTALL
-        )
         write_page(f'article/{a["nid"]}/index.html', art_html, theme_slugs)
 
     # 5. Contact page (static)
