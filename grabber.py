@@ -176,6 +176,83 @@ def infer_themes(title, text):
     return themes
 
 
+def _find_article_body_in_json(obj):
+    if isinstance(obj, dict):
+        if isinstance(obj.get('articleBody'), str) and len(obj['articleBody'].strip()) > 120:
+            return obj['articleBody'].strip()
+        for v in obj.values():
+            res = _find_article_body_in_json(v)
+            if res:
+                return res
+    elif isinstance(obj, list):
+        for v in obj:
+            res = _find_article_body_in_json(v)
+            if res:
+                return res
+    return ''
+
+
+def fetch_full_article(url):
+    """Fetch full article text and og:image from an RSS article URL."""
+    try:
+        page_html = fetch_text(url, timeout=12)
+    except Exception:
+        return '', None
+
+    og_img = None
+    m_og = re.search(
+        r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+        page_html,
+        flags=re.IGNORECASE,
+    ) or re.search(
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+        page_html,
+        flags=re.IGNORECASE,
+    )
+    if m_og:
+        og_img = html.unescape(m_og.group(1).strip())
+
+    # 1. Try JSON-LD articleBody
+    for m_ld in re.finditer(
+        r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+        page_html,
+        flags=re.DOTALL | re.IGNORECASE,
+    ):
+        try:
+            data = json.loads(m_ld.group(1).strip())
+            body = _find_article_body_in_json(data)
+            if body:
+                clean = strip_html(body)
+                if len(clean) > 120:
+                    return clean, og_img
+        except Exception:
+            pass
+
+    # 2. Fallback: <article> or <main> or full HTML paragraphs
+    cleaned = re.sub(
+        r'<(script|style|noscript|nav|header|footer|aside|form|svg)\b[^>]*>.*?</\1>',
+        ' ',
+        page_html,
+        flags=re.DOTALL | re.IGNORECASE,
+    )
+    m_art = re.search(r'<article\b[^>]*>(.*?)</article>', cleaned, flags=re.DOTALL | re.IGNORECASE)
+    if not m_art:
+        m_art = re.search(r'<main\b[^>]*>(.*?)</main>', cleaned, flags=re.DOTALL | re.IGNORECASE)
+    scope = m_art.group(1) if m_art else cleaned
+
+    skip_re = re.compile(
+        r'(подписывайтесь|читайте также|©|cookie|политика конфиденциальности|реклама|все права защищены)',
+        flags=re.IGNORECASE,
+    )
+    paras = []
+    for m_p in re.finditer(r'<p\b[^>]*>(.*?)</p>', scope, flags=re.DOTALL | re.IGNORECASE):
+        txt = strip_html(m_p.group(1)).replace('\n', ' ').strip()
+        if len(txt) < 40 or skip_re.search(txt):
+            continue
+        paras.append(txt)
+    return '\n'.join(paras), og_img
+
+
 def make_body_html(text, link, source_name):
     paras = [f'<p>{html.escape(p)}</p>' for p in text.splitlines() if p.strip()]
     if not paras:
@@ -234,6 +311,13 @@ def main():
                 if not any(kw in blob for kw in keywords):
                     continue
 
+            if stype == 'rss':
+                full_text, og_img = fetch_full_article(item['link'])
+                if len(full_text) > len(item['text']) + 60:
+                    item['text'] = full_text
+                if not item.get('image') and og_img:
+                    item['image'] = og_img
+
             max_nid += 1
             now = int(time.time())
             intro = item['text'][:220].rsplit(' ', 1)[0] + '...' if len(item['text']) > 220 else item['text']
@@ -270,7 +354,7 @@ def main():
     if args.dry_run:
         print(f'DRY RUN: matched {len(added)} new drafts:')
         for a in added:
-            print(f" - [{a['author']}] {a['title']} ({a['source_url']})")
+            print(f" - [{a['author']}] {a['title']} ({len(a['body'])} chars) ({a['source_url']})")
         return
 
     if not added:
