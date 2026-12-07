@@ -59,35 +59,6 @@
   },
   "articles": [
     {
-      "nid": 305,
-      "type": "news_full",
-      "title": "Дело инспектора Горохова",
-      "status": 1,
-      "promote": 1,
-      "sticky": 0,
-      "created": 1796623080,
-      "changed": 1796623415,
-      "alias": "article/305",
-      "author": "Редакция AntiCorr.info",
-      "rubrika": [],
-      "theme": [
-        "коррупция"
-      ],
-      "regions": [
-        "Россия"
-      ],
-      "tags": [],
-      "intro": "Самый известный инспектор Подмосковья",
-      "summary": "",
-      "body": "Егорьевский городской суд Московской области<p>27 октября 2026 года&nbsp;</p><p><br></p><p>На фото подсудимый Инспектор Горохов.&nbsp;</p><p><br></p><p>Фотограф Евгений Куракин&nbsp;</p><p>Собственность ИА «Агентства Антикоррупционной Информации»&nbsp;</p>",
-      "cover_image": "media/uploads/1796623186_t7rsn.jpg",
-      "images": [
-        "media/uploads/1796623186_t7rsn.jpg"
-      ],
-      "video": null,
-      "comments": []
-    },
-    {
       "nid": 303,
       "type": "news_full",
       "title": "Криптобандитизм в России. Обвиняемый Иван Сухиасов, Антон Голубовский",
@@ -1210,6 +1181,35 @@
       "cover_image": "media/uploads/1796572067_z6x3e.jpg",
       "images": [
         "media/uploads/1796572067_z6x3e.jpg"
+      ],
+      "video": null,
+      "comments": []
+    },
+    {
+      "nid": 305,
+      "type": "news_full",
+      "title": "Дело инспектора Горохова",
+      "status": 1,
+      "promote": 1,
+      "sticky": 0,
+      "created": 1793080680,
+      "changed": 1796623712,
+      "alias": "article/305",
+      "author": "Редакция AntiCorr.info",
+      "rubrika": [],
+      "theme": [
+        "коррупция"
+      ],
+      "regions": [
+        "Россия"
+      ],
+      "tags": [],
+      "intro": "Самый известный инспектор Подмосковья",
+      "summary": "",
+      "body": "Егорьевский городской суд Московской области<p>27 октября 2026 года&nbsp;</p><p>На фото подсудимый Инспектор Горохов.&nbsp;</p><p>Фотограф Евгений Куракин&nbsp;</p><p>Собственность ИА «Агентства Антикоррупционной Информации»&nbsp;</p>",
+      "cover_image": "media/uploads/1796623186_t7rsn.jpg",
+      "images": [
+        "media/uploads/1796623186_t7rsn.jpg"
       ],
       "video": null,
       "comments": []
