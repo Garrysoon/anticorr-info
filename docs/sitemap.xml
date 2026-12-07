@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://anticorr.info/</loc><priority>1.0</priority></url>
 <url><loc>https://anticorr.info/contact/</loc><priority>0.5</priority></url>
-<url><loc>https://anticorr.info/article/305/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
 <url><loc>https://anticorr.info/article/303/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
 <url><loc>https://anticorr.info/article/251/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
 <url><loc>https://anticorr.info/article/250/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
@@ -21,6 +20,7 @@
 <url><loc>https://anticorr.info/article/237/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
 <url><loc>https://anticorr.info/article/236/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://anticorr.info/article/282/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+<url><loc>https://anticorr.info/article/305/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
 <url><loc>https://anticorr.info/article/281/</loc><lastmod>2026-10-14</lastmod><priority>0.8</priority></url>
 <url><loc>https://anticorr.info/article/304/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
 <url><loc>https://anticorr.info/article/280/</loc><lastmod>2026-09-16</lastmod><priority>0.8</priority></url>
