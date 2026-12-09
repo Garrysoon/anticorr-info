@@ -118,64 +118,6 @@
       "source_image": "https://im2.kommersant.ru/SocialPics/9166541_49_0_1717264669"
     },
     {
-      "nid": 339,
-      "type": "news_full",
-      "title": "СФ обсудит закон об увеличении предельного возраста службы женщин-военных",
-      "status": 0,
-      "promote": 1,
-      "sticky": 0,
-      "created": 1796763690,
-      "changed": 1796772340,
-      "alias": "article/339",
-      "author": "ТАСС",
-      "rubrika": [],
-      "theme": [
-        "коррупция"
-      ],
-      "regions": [
-        "Россия"
-      ],
-      "tags": [],
-      "intro": "Также затронут тему дальнейшего упрощения и ускорения процедуры госзакупок",
-      "summary": "",
-      "body": "<p>Также затронут тему дальнейшего упрощения и ускорения процедуры госзакупок</p><p><em>Источник: <a href=\"https://tass.ru/armiya-i-opk/28397063\" target=\"_blank\" rel=\"noopener\">ТАСС</a></em></p>",
-      "cover_image": null,
-      "images": [],
-      "video": null,
-      "comments": [],
-      "source_url": "https://tass.ru/armiya-i-opk/28397063",
-      "source_image": null
-    },
-    {
-      "nid": 340,
-      "type": "news_full",
-      "title": "В ФРГ прекратили дело о подготовке теракта на рождественской ярмарке в Баварии",
-      "status": 0,
-      "promote": 1,
-      "sticky": 0,
-      "created": 1796760518,
-      "changed": 1796772341,
-      "alias": "article/340",
-      "author": "ТАСС",
-      "rubrika": [],
-      "theme": [
-        "коррупция"
-      ],
-      "regions": [
-        "Россия"
-      ],
-      "tags": [],
-      "intro": "Расследование вело Центральное управление по борьбе с экстремизмом и терроризмом при генпрокуратуре Мюнхена при участии Земельного ведомства по охране конституции Баварии",
-      "summary": "",
-      "body": "<p>Расследование вело Центральное управление по борьбе с экстремизмом и терроризмом при генпрокуратуре Мюнхена при участии Земельного ведомства по охране конституции Баварии</p><p><em>Источник: <a href=\"https://tass.ru/proisshestviya/28396997\" target=\"_blank\" rel=\"noopener\">ТАСС</a></em></p>",
-      "cover_image": null,
-      "images": [],
-      "video": null,
-      "comments": [],
-      "source_url": "https://tass.ru/proisshestviya/28396997",
-      "source_image": null
-    },
-    {
       "nid": 343,
       "type": "news_full",
       "title": "Прокуратура обжаловала приговор сооснователю «Гидры»",
