@@ -1,6 +1,6 @@
 {
-  "max_per_run": 10,
-  "max_per_source": 3,
+  "max_per_run": 12,
+  "max_per_source": 2,
   "default_type": "news_full",
   "keywords": [
     "коррупц",
@@ -27,23 +27,23 @@
   ],
   "sources": [
     {
-      "name": "РИА Новости",
+      "name": "Право.ру",
       "type": "rss",
-      "url": "https://ria.ru/export/rss2/archive/index.xml",
+      "url": "https://pravo.ru/rss/",
       "filter_keywords": true,
       "enabled": true
     },
     {
-      "name": "Интерфакс",
+      "name": "РБК",
       "type": "rss",
-      "url": "https://www.interfax.ru/rss.asp",
+      "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss",
       "filter_keywords": true,
       "enabled": true
     },
     {
-      "name": "ТАСС",
+      "name": "Ведомости",
       "type": "rss",
-      "url": "https://tass.ru/rss/v2.xml",
+      "url": "https://www.vedomosti.ru/rss/news",
       "filter_keywords": true,
       "enabled": true
     },
@@ -62,6 +62,41 @@
       "enabled": true
     },
     {
+      "name": "Lenta.ru",
+      "type": "rss",
+      "url": "https://lenta.ru/rss/news",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "ТАСС",
+      "type": "rss",
+      "url": "https://tass.ru/rss/v2.xml",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "Газета.Ru",
+      "type": "rss",
+      "url": "https://www.gazeta.ru/export/rss/first.xml",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "MSK1.RU",
+      "type": "rss",
+      "url": "https://msk1.ru/rss-feeds/rss.xml",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "РИА Новости",
+      "type": "rss",
+      "url": "https://ria.ru/export/rss2/archive/index.xml",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
       "name": "СК России (Telegram)",
       "type": "telegram",
       "url": "https://t.me/s/sledcom_press",
@@ -72,6 +107,41 @@
       "name": "Генпрокуратура РФ (Telegram)",
       "type": "telegram",
       "url": "https://t.me/s/genprocrf",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "ФАС России (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/s/fasrussia",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "МВД Медиа (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/s/mediamvd",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "Baza (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/s/bazabazon",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "SHOT (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/s/shot_shot",
+      "filter_keywords": true,
+      "enabled": true
+    },
+    {
+      "name": "Mash (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/s/breakingmash",
       "filter_keywords": true,
       "enabled": true
     }
