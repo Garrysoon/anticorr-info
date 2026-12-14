@@ -370,7 +370,10 @@
         </div>
         <div id="draftsBanner" class="autosave-bar hidden" style="background:#fffbeb;color:#92400e;border-color:#fcd34d">
           <span id="draftsBannerText"></span>
-          <button type="button" class="btn btn-secondary" id="draftsBannerBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Показать</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="triageStartBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Разбирать подряд</button>
+            <button type="button" class="btn btn-secondary" id="draftsBannerBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Показать</button>
+          </div>
         </div>
         <div class="row2" style="margin-bottom:10px">
           <input type="text" id="searchBox" placeholder="Поиск по заголовку...">
@@ -382,7 +385,18 @@
             <option value="video_band">Видеолента</option>
           </select>
         </div>
-        <div id="articlesCount" style="font-size:12.5px;color:var(--muted);margin-bottom:8px"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+          <div id="articlesCount" style="font-size:12.5px;color:var(--muted)"></div>
+          <button type="button" class="btn btn-secondary hidden" id="selectAllVisibleBtn" style="min-height:30px;padding:3px 9px;font-size:12px">Выбрать все на экране</button>
+        </div>
+        <div id="bulkBar" class="autosave-bar hidden" style="position:sticky;top:56px;z-index:40">
+          <span id="bulkCount">Выбрано: 0</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="bulkPublishBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Опубликовать</button>
+            <button type="button" class="btn btn-danger" id="bulkDeleteBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Удалить</button>
+            <button type="button" class="btn btn-secondary" id="bulkClearBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Снять</button>
+          </div>
+        </div>
         <div id="articlesList">Загрузка базы...</div>
         <button id="loadMoreBtn" class="btn btn-secondary hidden" style="width:100%;margin-top:12px">Показать ещё</button>
       </div>
@@ -392,6 +406,15 @@
           <button class="btn btn-secondary" id="backBtn" style="padding:8px 10px;font-size:13px;min-height:38px;white-space:nowrap;flex-shrink:0">← Назад</button>
           <strong id="edHeader" style="font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center">Новая статья</strong>
           <button class="btn btn-primary" id="saveArtBtn" style="padding:8px 12px;font-size:13px;min-height:38px;white-space:nowrap;flex-shrink:0">Опубликовать</button>
+        </div>
+
+        <div id="triageBar" class="autosave-bar hidden" style="background:#fffbeb;color:#92400e;border-color:#fcd34d">
+          <span id="triageInfo" style="font-weight:600">Разбор черновиков</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="triagePubNextBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Опубликовать и дальше →</button>
+            <button type="button" class="btn btn-danger" id="triageDelNextBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Удалить и дальше →</button>
+            <button type="button" class="btn btn-secondary" id="triageSkipBtn" style="min-height:34px;padding:4px 10px;font-size:13px">Пропустить →</button>
+          </div>
         </div>
 
         <div id="autosaveBar" class="autosave-bar hidden">
@@ -504,6 +527,8 @@
     let htmlMode = false;
     let currentSourceImage = '';
     let currentGallery = [];
+    let selectedNids = new Set();
+    let lastVisibleNids = [];
     let shownLimit = 40;
     let pollTimer = null;
 
@@ -735,6 +760,26 @@
       banner.classList.remove('hidden');
     }
 
+    function updateBulkBar() {
+      const validIds = new Set((DB && DB.articles ? DB.articles : []).map(a => a.nid));
+      for (const id of Array.from(selectedNids)) {
+        if (!validIds.has(id)) selectedNids.delete(id);
+      }
+      const bar = document.getElementById('bulkBar');
+      if (!selectedNids.size) {
+        bar.classList.add('hidden');
+        return;
+      }
+      document.getElementById('bulkCount').textContent = `Выбрано: ${selectedNids.size}`;
+      bar.classList.remove('hidden');
+    }
+
+    window.toggleSelectArticle = (nid, checked) => {
+      if (checked) selectedNids.add(nid);
+      else selectedNids.delete(nid);
+      updateBulkBar();
+    };
+
     function renderArticles() {
       updateDraftsBanner();
       const q = document.getElementById('searchBox').value.trim().toLowerCase();
@@ -749,15 +794,24 @@
         return true;
       });
       document.getElementById('articlesCount').textContent = `Найдено материалов: ${items.length}`;
+      const selAllBtn = document.getElementById('selectAllVisibleBtn');
       if (!items.length) {
         box.innerHTML = '<p style="color:var(--muted)">Ничего не найдено.</p>';
         document.getElementById('loadMoreBtn').classList.add('hidden');
+        selAllBtn.classList.add('hidden');
+        lastVisibleNids = [];
+        updateBulkBar();
         return;
       }
       const visible = items.slice(0, shownLimit);
+      lastVisibleNids = visible.map(a => a.nid);
+      selAllBtn.classList.remove('hidden');
       box.innerHTML = visible.map(a => `
         <div class="art-item ${a.status == 1 ? '' : 'is-hidden'}">
-          <div class="art-title">${esc(a.title)}</div>
+          <div style="display:flex;align-items:flex-start;gap:10px">
+            <input type="checkbox" ${selectedNids.has(a.nid) ? 'checked' : ''} onchange="toggleSelectArticle(${a.nid}, this.checked)" style="width:18px;height:18px;flex-shrink:0;margin-top:3px;cursor:pointer">
+            <div class="art-title" style="flex:1">${esc(a.title)}</div>
+          </div>
           <div class="art-meta">ID #${a.nid} · ${esc(a.type)} · ${a.status == 1 ? 'Опубликовано' : '<span class="badge-hidden">Скрыто</span>'} · ${new Date((a.created||0)*1000).toLocaleDateString('ru-RU')}</div>
           <div class="art-actions">
             <button class="btn btn-secondary" onclick="editArticle(${a.nid})">Редактировать</button>
@@ -768,6 +822,7 @@
         </div>
       `).join('');
       document.getElementById('loadMoreBtn').classList.toggle('hidden', items.length <= shownLimit);
+      updateBulkBar();
     }
 
     const AUTOSAVE_KEY = 'anticorr_editor_autosave';
@@ -826,10 +881,32 @@
       } catch (e) {}
     }
 
+    function getNextDraft(afterNid) {
+      const drafts = (DB && DB.articles ? DB.articles : []).filter(x => x.status != 1);
+      if (!drafts.length) return null;
+      if (!afterNid) return drafts[0];
+      const idx = drafts.findIndex(x => x.nid === afterNid);
+      if (idx >= 0 && idx + 1 < drafts.length) return drafts[idx + 1];
+      return drafts.find(x => x.nid !== afterNid) || null;
+    }
+
+    function updateTriageBar(a) {
+      const bar = document.getElementById('triageBar');
+      const drafts = (DB && DB.articles ? DB.articles : []).filter(x => x.status != 1);
+      if (!a || !a.nid || a.status == 1 || !drafts.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      const pos = drafts.findIndex(x => x.nid === a.nid) + 1;
+      document.getElementById('triageInfo').textContent = `Разбор черновика ${pos > 0 ? pos : 1} из ${drafts.length}`;
+      bar.classList.remove('hidden');
+    }
+
     function openEditor(a) {
       document.getElementById('listMode').classList.add('hidden');
       document.getElementById('editMode').classList.remove('hidden');
       document.getElementById('edHeader').textContent = a.nid ? `Статья #${a.nid}` : 'Новая статья';
+      updateTriageBar(a);
       document.getElementById('edNid').value = a.nid || '';
       document.getElementById('edTitle').value = a.title || '';
       document.getElementById('edType').value = a.type || 'news_full';
@@ -1120,7 +1197,7 @@
       }
     };
 
-    async function handleSaveArticle() {
+    async function handleSaveArticle(opts = {}) {
       const nidStr = document.getElementById('edNid').value;
       const title = document.getElementById('edTitle').value.trim();
       if (!title) { alert('Введите заголовок'); return; }
@@ -1133,14 +1210,16 @@
       const createdTs = localInputToTs(document.getElementById('edDate').value);
       const now = Math.floor(Date.now() / 1000);
       const finalImages = Array.from(new Set([...(cover ? [cover] : []), ...currentGallery]));
+      const statusVal = opts.forceStatus !== undefined ? opts.forceStatus : parseInt(document.getElementById('edStatus').value, 10);
+      const curNid = nidStr ? parseInt(nidStr, 10) : null;
+      const nextAfter = opts.nextDraft ? getNextDraft(curNid) : null;
 
-      if (nidStr) {
-        const nid = parseInt(nidStr, 10);
-        const a = DB.articles.find(x => x.nid === nid);
+      if (curNid) {
+        const a = DB.articles.find(x => x.nid === curNid);
         if (a) {
           a.title = title;
           a.type = document.getElementById('edType').value;
-          a.status = parseInt(document.getElementById('edStatus').value, 10);
+          a.status = statusVal;
           a.created = createdTs;
           a.theme = themes;
           a.cover_image = cover;
@@ -1150,7 +1229,7 @@
           a.images = finalImages;
         }
         DB.articles.sort((x, y) => (y.created || 0) - (x.created || 0));
-        await saveDatabase(`Update article #${nid} via mobile admin`);
+        await saveDatabase(`Update article #${curNid} via mobile admin`);
       } else {
         const maxNid = DB.articles.reduce((m, x) => Math.max(m, parseInt(x.nid || 0, 10)), 0);
         const nid = maxNid + 1;
@@ -1158,7 +1237,7 @@
           nid,
           type: document.getElementById('edType').value,
           title,
-          status: parseInt(document.getElementById('edStatus').value, 10),
+          status: statusVal,
           promote: 1,
           sticky: 0,
           created: createdTs,
@@ -1182,6 +1261,10 @@
       }
 
       clearAutosave();
+      if (opts.nextDraft && nextAfter) {
+        openEditor(nextAfter);
+        return;
+      }
       document.getElementById('editMode').classList.add('hidden');
       document.getElementById('listMode').classList.remove('hidden');
       renderArticles();
@@ -1248,8 +1331,70 @@
       if (e.target.id === 'previewModal') document.getElementById('previewModal').classList.add('hidden');
     };
 
-    document.getElementById('saveArtBtn').onclick = handleSaveArticle;
-    document.getElementById('saveArtBtnBottom').onclick = handleSaveArticle;
+    document.getElementById('saveArtBtn').onclick = () => handleSaveArticle();
+    document.getElementById('saveArtBtnBottom').onclick = () => handleSaveArticle();
+    document.getElementById('triageStartBtn').onclick = () => {
+      const first = getNextDraft(null);
+      if (first) openEditor(first);
+    };
+    document.getElementById('triagePubNextBtn').onclick = () => handleSaveArticle({ forceStatus: 1, nextDraft: true });
+    document.getElementById('triageDelNextBtn').onclick = async () => {
+      const nid = parseInt(document.getElementById('edNid').value || '', 10);
+      if (!nid) return;
+      const next = getNextDraft(nid);
+      DB.articles = DB.articles.filter(x => x.nid !== nid);
+      clearAutosave();
+      await saveDatabase(`Delete draft #${nid} via triage`);
+      if (next) {
+        openEditor(next);
+      } else {
+        document.getElementById('editMode').classList.add('hidden');
+        document.getElementById('listMode').classList.remove('hidden');
+        renderArticles();
+        toast('Все черновики разобраны!');
+      }
+    };
+    document.getElementById('triageSkipBtn').onclick = () => {
+      const nid = parseInt(document.getElementById('edNid').value || '', 10);
+      const next = getNextDraft(nid);
+      if (next) openEditor(next);
+      else toast('Это последний черновик');
+    };
+    document.getElementById('selectAllVisibleBtn').onclick = () => {
+      const allSelected = lastVisibleNids.length && lastVisibleNids.every(id => selectedNids.has(id));
+      if (allSelected) {
+        lastVisibleNids.forEach(id => selectedNids.delete(id));
+      } else {
+        lastVisibleNids.forEach(id => selectedNids.add(id));
+      }
+      renderArticles();
+    };
+    document.getElementById('bulkClearBtn').onclick = () => {
+      selectedNids.clear();
+      renderArticles();
+    };
+    document.getElementById('bulkPublishBtn').onclick = async () => {
+      const count = selectedNids.size;
+      if (!count || !confirm(`Опубликовать выбранные материалы (${count} шт.)?`)) return;
+      const now = Math.floor(Date.now() / 1000);
+      DB.articles.forEach(a => {
+        if (selectedNids.has(a.nid)) {
+          a.status = 1;
+          a.changed = now;
+        }
+      });
+      selectedNids.clear();
+      await saveDatabase(`Bulk publish ${count} articles via mobile admin`);
+      renderArticles();
+    };
+    document.getElementById('bulkDeleteBtn').onclick = async () => {
+      const count = selectedNids.size;
+      if (!count || !confirm(`Удалить выбранные материалы (${count} шт.) навсегда?`)) return;
+      DB.articles = DB.articles.filter(a => !selectedNids.has(a.nid));
+      selectedNids.clear();
+      await saveDatabase(`Bulk delete ${count} articles via mobile admin`);
+      renderArticles();
+    };
     document.getElementById('newBtn').onclick = () => openEditor({ nid: '', title: '', type: 'news_full', status: 1, created: Math.floor(Date.now()/1000), theme: ['коррупция'], cover_image: '', intro: '', body: '<p></p>' });
     document.getElementById('backBtn').onclick = () => {
       document.getElementById('editMode').classList.add('hidden');
