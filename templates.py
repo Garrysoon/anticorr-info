@@ -118,7 +118,10 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <strong>{site_name}</strong> — {slogan}
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <strong>{site_name}</strong> — {slogan}
+          <span class="age-badge" title="Информационная продукция для лиц старше 18 лет">18+</span>
+        </div>
         <div>{copyright_html}</div>
       </div>
       <div>
