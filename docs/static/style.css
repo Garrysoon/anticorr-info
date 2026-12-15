@@ -943,6 +943,12 @@ img {
   flex-shrink: 0;
 }
 
+.site-footer .age-badge {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+
 @media print {
   body {
     background: #fff !important;
