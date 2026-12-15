@@ -81,7 +81,7 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
         <a href="/" class="brand">
           <span class="brand-name">{brand_html}</span>
           <span class="brand-slogan">{slogan}</span>
-          <span class="age-badge" title="Информационная продукция для лиц старше 18 лет">18+</span>
+          <span class="age-badge" title="Информационная продукция для лиц старше 16 лет">16+</span>
         </a>
         <div class="brand-sub">ИА «Агентство Антикоррупционной Информации»</div>
       </div>
@@ -121,7 +121,7 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
       <div>
         <strong>{site_name}</strong> — {slogan}
         <div>{copyright_html}</div>
-        <p style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px">Публикация и распространение информационной продукции категории <span class="age-badge" title="Информационная продукция для лиц старше 18 лет">18+</span></p>
+        <p style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px">Публикация и распространение информационной продукции категории <span class="age-badge" title="Информационная продукция для лиц старше 16 лет">16+</span></p>
       </div>
       <div>
         <strong>Редакция и реквизиты</strong>
