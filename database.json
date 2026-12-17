@@ -59,36 +59,6 @@
   },
   "articles": [
     {
-      "nid": 510,
-      "type": "news_full",
-      "title": "В Дагестане экс-пристава осудили за взятку и мошенничество",
-      "status": 0,
-      "promote": 1,
-      "sticky": 0,
-      "created": 1797537895,
-      "changed": 1797539210,
-      "alias": "article/510",
-      "author": "ТАСС",
-      "rubrika": [],
-      "theme": [
-        "коррупция",
-        "взятка"
-      ],
-      "regions": [
-        "Россия"
-      ],
-      "tags": [],
-      "intro": "Мужчину приговорили к двум годам шести месяцам лишения свободы",
-      "summary": "",
-      "body": "<p>Мужчину приговорили к двум годам шести месяцам лишения свободы</p><p><em>Источник: <a href=\"https://tass.ru/proisshestviya/28429889\" target=\"_blank\" rel=\"noopener\">ТАСС</a></em></p>",
-      "cover_image": null,
-      "images": [],
-      "video": null,
-      "comments": [],
-      "source_url": "https://tass.ru/proisshestviya/28429889",
-      "source_image": null
-    },
-    {
       "nid": 500,
       "type": "news_full",
       "title": "CNN назвал Украину столицей телефонного мошенничества в Европе",
