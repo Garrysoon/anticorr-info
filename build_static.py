@@ -186,6 +186,12 @@ def main():
               <label>Текст сообщения</label>
               <textarea id="cfMessage" rows="6" required placeholder="Подробности..."></textarea>
             </div>
+            <div class="form-group">
+              <label style="display:flex;align-items:flex-start;gap:8px;font-weight:400;font-size:13.5px;cursor:pointer">
+                <input type="checkbox" id="cfConsent" required style="width:auto;margin-top:3px;flex-shrink:0">
+                <span>Я согласен(а) на обработку персональных данных в соответствии с <a href="/privacy/" target="_blank">Политикой конфиденциальности</a> (152-ФЗ).</span>
+              </label>
+            </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
               <button type="submit" id="cfSubmitBtn" class="btn-accent">Отправить в редакцию</button>
             </div>
@@ -259,6 +265,9 @@ def main():
         flags=re.DOTALL
     )
     write_page('contact/index.html', contact_html, theme_slugs)
+
+    # 5b. Privacy policy page
+    write_page('privacy/index.html', templates.render_privacy(db, top_themes, recent), theme_slugs)
 
     # 6. Search page + search_index.json
     search_index = [
@@ -334,6 +343,7 @@ def main():
     sm_urls = [
         '<url><loc>https://anticorr.info/</loc><priority>1.0</priority></url>',
         '<url><loc>https://anticorr.info/contact/</loc><priority>0.5</priority></url>',
+        '<url><loc>https://anticorr.info/privacy/</loc><priority>0.3</priority></url>',
     ]
     for a in pub_articles:
         ts = a.get('changed') or a.get('created') or 0

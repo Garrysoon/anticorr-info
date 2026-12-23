@@ -7,7 +7,13 @@
   <title>Глава Серпуховского района Александр Шестун заявил о давлении со стороны администрации области  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="Александр Шестун рассказал, что ему неоднократно угрожал руководитель администрации губернатора Подмосковья Михаил Кузнецов и его «высокопоставленные покровители». По словам Шестуна, они требовали,...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Глава Серпуховского района Александр Шестун заявил о давлении со стороны администрации области  — AntiCorr.info">
@@ -32,6 +38,7 @@
           <button type="submit">Найти</button>
         </form>
         <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         
       </div>
@@ -55,34 +62,36 @@
 
   <main class="container">
     
+    <div id="readProgress" class="read-progress"></div>
     <div class="main-grid">
       <div>
-        <article class="article-box">
+        <article class="article-box" id="articleBox">
           <div class="meta">
             <span><a href="/">← На главную</a></span>
-            <span>11.04.2018 08:56</span>
+            <span>11.04.2018 11:56</span>
+            <span>~1 мин чтения</span>
             <span>Автор: sash</span>
             <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit=175" style="color:var(--accent);font-weight:600">Редактировать</a></span>
           </div>
           <h1>Глава Серпуховского района Александр Шестун заявил о давлении со стороны администрации области </h1>
           <img class="article-cover" src="/media/regnum_picture_151271511855749_normal.jpg" alt="">
           <div class="article-intro"><p>Александр Шестун&nbsp; рассказал, что ему неоднократно угрожал руководитель администрации губернатора Подмосковья Михаил Кузнецов и его «высокопоставленные покровители». По словам Шестуна, они требовали, чтобы он не согласовывал митинг за закрытие свалки «Лесная», который должен пройти 14 апреля, а также отказался от участия в выборах в сентябре.</p></div>
-          <div class="article-content"><div class="imgl">
-<p>Шестун утверждает, что ему пригрозили в случае невыполнения этих требований, что начальник управления ФСБ по Москве и Московской области генерал-полковник Алексей Дорофеев посадит его «по сфабрикованному уголовному делу». Глава района&nbsp;записал угрозы на диктофон и опубликовал одну из аудиозаписей.</p>
-
-<p>На записи собеседник Шестуна, которого он представляет как Кузнецова, предлагает ему стать советником в администрации губернатора Подмосковья, а в сентябре избраться в Мособлдуму. Он добавляет, что это предложение губернатор «обсудил в том числе с Кириенко».</p>
-
-<p>«Это политическая гарантия, это как бы жест. Губернатор не может сделать вас советником и дальше начать вас поджимать», — говорит собеседник Шестуна на записи.</p>
-
-<p>Судя по словам Шестуна, видео было записано 6 апреля. На YouTube оно было опубликовано 8 апреля Владой Русиной. На сайте администрации Серпуховского района&nbsp;<a href="http://serpregion.ru/content/section/20/631/" target="_blank">говорится</a>, что женщина с таким именем является помощницей Шестуна.</p>
-
-<p><img alt="" src="media/_cipm/i_1.jpg" /></p>
-
-<p>В администрациях Волоколамска и&nbsp;Серпуховского района 5 апреля<a href="https://tvrain.ru/news/volokolamska_i_serpuhovskogo-461252/">прошли</a>&nbsp;обыски и выемки документов. Шестун рассказал, что их&nbsp;провели сотрудники ФСБ в&nbsp;масках и&nbsp;бронежилетах. Они изъяли документы 2007 и&nbsp;2008 года, которые касались выделения земли под жилищное строительство. Также с обыском пришли во&nbsp;дворец спорта&nbsp;«Надежда», где за день жо этого согласовали митинг против полигона «Лесная». По&nbsp;словам Шестуна, «их&nbsp;интересовали свежие документы, например, правильно&nbsp;ли расходовались средства на&nbsp;празднование Дня победы».</p>
-
-
-
-
+          <div class="article-content"><div class="imgl">
+<p>Шестун утверждает, что ему пригрозили в случае невыполнения этих требований, что начальник управления ФСБ по Москве и Московской области генерал-полковник Алексей Дорофеев посадит его «по сфабрикованному уголовному делу». Глава района&nbsp;записал угрозы на диктофон и опубликовал одну из аудиозаписей.</p>
+
+<p>На записи собеседник Шестуна, которого он представляет как Кузнецова, предлагает ему стать советником в администрации губернатора Подмосковья, а в сентябре избраться в Мособлдуму. Он добавляет, что это предложение губернатор «обсудил в том числе с Кириенко».</p>
+
+<p>«Это политическая гарантия, это как бы жест. Губернатор не может сделать вас советником и дальше начать вас поджимать», — говорит собеседник Шестуна на записи.</p>
+
+<p>Судя по словам Шестуна, видео было записано 6 апреля. На YouTube оно было опубликовано 8 апреля Владой Русиной. На сайте администрации Серпуховского района&nbsp;<a href="http://serpregion.ru/content/section/20/631/" target="_blank">говорится</a>, что женщина с таким именем является помощницей Шестуна.</p>
+
+<p><img alt="" src="media/_cipm/i_1.jpg" /></p>
+
+<p>В администрациях Волоколамска и&nbsp;Серпуховского района 5 апреля<a href="https://tvrain.ru/news/volokolamska_i_serpuhovskogo-461252/">прошли</a>&nbsp;обыски и выемки документов. Шестун рассказал, что их&nbsp;провели сотрудники ФСБ в&nbsp;масках и&nbsp;бронежилетах. Они изъяли документы 2007 и&nbsp;2008 года, которые касались выделения земли под жилищное строительство. Также с обыском пришли во&nbsp;дворец спорта&nbsp;«Надежда», где за день жо этого согласовали митинг против полигона «Лесная». По&nbsp;словам Шестуна, «их&nbsp;интересовали свежие документы, например, правильно&nbsp;ли расходовались средства на&nbsp;празднование Дня победы».</p>
+
+
+
+
 </div></div>
           <p style="margin-top:14px"><strong>Видео:</strong> <a href="https://www.youtube.com/watch?v=Iz5oisuSa1o&amp;feature=youtu.be" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Iz5oisuSa1o&amp;feature=youtu.be</a></p>
           
@@ -97,10 +106,25 @@
           </div>
         </article>
         <script>
-          if (localStorage.getItem('anticorr_gh_token')) {
-            var el = document.getElementById('adminEditLinkWrap');
-            if (el) el.style.display = 'inline';
-          }
+          (function() {
+            if (localStorage.getItem('anticorr_gh_token')) {
+              var el = document.getElementById('adminEditLinkWrap');
+              if (el) el.style.display = 'inline';
+            }
+            var bar = document.getElementById('readProgress');
+            var art = document.getElementById('articleBox');
+            if (bar && art) {
+              function updateProgress() {
+                var rect = art.getBoundingClientRect();
+                var total = Math.max(1, art.offsetHeight - window.innerHeight * 0.6);
+                var passed = Math.min(total, Math.max(0, -rect.top));
+                bar.style.width = ((passed / total) * 100).toFixed(1) + '%';
+              }
+              window.addEventListener('scroll', updateProgress, {passive: true});
+              window.addEventListener('resize', updateProgress);
+              updateProgress();
+            }
+          })();
         </script>
 
         
@@ -111,21 +135,21 @@
               <a href="/article/184/"><img class="card-img" style="height:130px" src="/media/kmo_111307_20547_1_t222_143131.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/184/">Угрозы в действии? Глава серпуховского района заявил об угрозах со стороны ФСБ администрации  президента. </a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>21.04.2018 12:20</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>21.04.2018 15:20</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/174/"><img class="card-img" style="height:130px" src="/media/28cf6178b8421a63f22f099918375f38.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/174/">«Петровское княжество» Александра Захарченко. Часть II</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>06.04.2018 08:58</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>06.04.2018 11:58</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/170/"><img class="card-img" style="height:130px" src="/media/og_og_1522349531221998627.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/170/">Волоколамск восстал: В городе продолжаются стихийные митинги </a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>31.03.2018 16:05</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>31.03.2018 19:05</span></div>
               </div>
             </article></div>
         </section>
@@ -145,7 +169,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>
@@ -162,6 +186,7 @@
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:mail@anticorr.info">mail@anticorr.info</a></p>
         <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         
       </div>
     </div>
@@ -198,6 +223,27 @@
       if (localStorage.getItem('anticorr_gh_token')) {
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {
+        function isDarkNow() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncThemeIcon() {
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        });
       }
     })();
   </script>

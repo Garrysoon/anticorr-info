@@ -7,7 +7,13 @@
   <title>Суд отправил под арест &quot;питерского Захарченко&quot;  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="Дзержинский районный суд Санкт-Петербурга отправил под стражу на два месяца руководителя управления Ростехнадзора по Северо-Западному федеральному округу Григория Слабикова, который подозревается в...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Суд отправил под арест &quot;питерского Захарченко&quot;  — AntiCorr.info">
@@ -32,6 +38,7 @@
           <button type="submit">Найти</button>
         </form>
         <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         
       </div>
@@ -55,52 +62,54 @@
 
   <main class="container">
     
+    <div id="readProgress" class="read-progress"></div>
     <div class="main-grid">
       <div>
-        <article class="article-box">
+        <article class="article-box" id="articleBox">
           <div class="meta">
             <span><a href="/">← На главную</a></span>
-            <span>13.05.2018 12:34</span>
+            <span>13.05.2018 15:34</span>
+            <span>~3 мин чтения</span>
             <span>Автор: sash</span>
             <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit=188" style="color:var(--accent);font-weight:600">Редактировать</a></span>
           </div>
           <h1>Суд отправил под арест &quot;питерского Захарченко&quot; </h1>
           <img class="article-cover" src="/media/img-20180512-wa0013.jpg" alt="">
           <div class="article-intro"><p>Дзержинский районный суд Санкт-Петербурга отправил под стражу на&nbsp;два месяца руководителя управления Ростехнадзора по&nbsp;Северо-Западному федеральному округу&nbsp;<strong>Григория Слабикова,&nbsp;</strong>который подозревается в&nbsp;хищении почти 5&nbsp;млрд рублей. Установлено, что у&nbsp;арестованного хранилось более миллиарда рублей, а&nbsp;также большое количество элитных часов и&nbsp;драгоценностей.&nbsp;Также начато рассмотрение ходатайства об&nbsp;аресте дочери чиновника&nbsp;<strong>Елены Слабиковой</strong>, подозреваемой в причастности в&nbsp;хищениям.</p></div>
-          <div class="article-content"><div class="imgl">
-<div class="imgl">
-<p>Слабикову предъявлено обвинение по&nbsp;ч.4&nbsp;ст.&nbsp;159&nbsp;УК (мошенничество, совершенное организованной группой в&nbsp;особо крупном размере). По&nbsp;версии следствия, он причастен к&nbsp;хищению&nbsp;<strong>4,76 млрд рублей</strong>, которые принадлежали нескольким саморегулируемым организациям&nbsp;— «Стандарт-Проект», «Строительный ресурс» и&nbsp;«Стандарт-Изыскания». Следователи считают, что сам Слабиков получал&nbsp;<strong>20-25&nbsp;% преступного дохода</strong></p>
-
-<p><strong><img alt="" src="media/_cipm/img-20180512-wa0014_0.jpg" /></strong></p>
-
-<p>Дело о хищениях&nbsp; возбудили еще осенью прошлого года, о&nbsp;нем стало известно после&nbsp;<a href="https://pasmi.ru/archive/185047/">массовых обысков</a>— следователи наведались почти по&nbsp;40&nbsp;адресам крупных коммерческих фирм.</p>
-
-<p>По&nbsp;данным следствия, группа злоумышленников похитила средства строительных компаний, получив их&nbsp;под видом вступительных взносов при регистрации в&nbsp;СРО и&nbsp;не&nbsp;вернув при исключении из&nbsp;объединения. Все похищенные средства, как полагают следователи, проходили через компенсационный фонд и&nbsp;компанию-прокладку АО&nbsp;«УК&nbsp;«Норд-Вест Капитал».</p>
-
-<p>В&nbsp;уголовном деле фигурирует восемь человек. Роль Григория Слабикова в&nbsp;этом деле заключалась в&nbsp;покровительстве участникам СРО и&nbsp;помощи при регистрации потерпевших компаний в&nbsp;указанные объединения. Посредником при получении главой управления Ростехнадзора вознаграждения за&nbsp;свою помощь правоохранители называют его дочь.&nbsp;Основная часть денег, как считает следствия, выведена в&nbsp;Испанию. Один из&nbsp;предполагаемых участников группы, предприниматель&nbsp;<strong>Алексей Елисеев</strong>, находится в&nbsp;международном розыске. Еще один ключевой обвиняемый&nbsp;<strong>Алексей Шувалов</strong>&nbsp;содержится под домашним арестом.</p>
-
-<p>Вину в&nbsp;мошенничестве Слабиков не&nbsp;признал, уточнив, что подтверждает ряд незначительных обстоятельств, изложенных в&nbsp;постановлении о&nbsp;привлечении в&nbsp;качестве обвиняемого.&nbsp;<em>«Я&nbsp;не&nbsp;участвовал в&nbsp;хищениях и&nbsp;вознаграждений не&nbsp;получал»</em>,&nbsp;— заявил чиновник.</p>
-
-<p>Против ареста он&nbsp;возражал, считая, что мог&nbsp;бы содержаться под домашним арестом в&nbsp;квартире на&nbsp;Крестовском острове.</p>
-
-<p>10 мая прошли обыски в рабочем кабинете чиновнка, а также в его квартире. Улов полицеских из управления по противдейтвия коррупции совместо с оперативниками ФСБ оказался внушительным:&nbsp;<strong>33&nbsp;млн рублей</strong>,&nbsp;<strong>500 тысяч евро. Также полицейские&nbsp;</strong>получили доступ к&nbsp;четырем банковским ячейкам Слабикова, в&nbsp;которых также хранились крупные суммы. По&nbsp;предварительным подсчетам, общая сумма изъятого составляет&nbsp;<strong>704 млн рублей</strong>. Но поразило сотрудников ФСБ и полических не столько наличие огромного колличество конвертов с деньгами, а то, как своебразно Слабиков хранил деньги. Как сообщило издание "<a href="https://www.fontanka.ru/2018/05/10/042/">Фонтанка"</a>: "...<em>конверты с&nbsp;деньгами были распиханы хаотично: рядом с&nbsp;книгами, за&nbsp;книгами, в&nbsp;упаковочных брендовых пакетах от&nbsp;элитной одежды, в&nbsp;обуви и&nbsp;просто лежали пачками на&nbsp;столе. Однако краеведческим штрихом стали даже не&nbsp;многочисленные конверты, в&nbsp;которых находились рубли, евро и&nbsp;доллары, а&nbsp;то, что эти конверты не&nbsp;были вскрыты. А&nbsp;резинки, обтягивающие пачки с&nbsp;купюрами, настолько высохли от&nbsp;времени, что сразу рвались при вскрытии. Последнее говорит о&nbsp;том, что с&nbsp;потоком конвертов не&nbsp;справлялись, а&nbsp;времени, чтобы хоть как-то разложить поступающую прибыль, не&nbsp;хватало..."</em></p>
-
-
-
-<p>На&nbsp;следующий день, по&nbsp;информации издания, оперативники полиции и&nbsp;ФСБ провели дополнительные обыски по&nbsp;делу главы окружного управления Ростехнадзора и&nbsp;изъяли валюту, эквивалентную<strong>&nbsp;305 миллионам рублей</strong>.</p>
-
-<p>Итого Главное следственное управление ГУ&nbsp;МВД засчитывает в&nbsp;капитал Слабикова&nbsp;<strong>1&nbsp;миллиард 9&nbsp;миллионов рублей</strong>.</p>
-
-
-
-<p>К&nbsp;оценке обнаруженных в квартире Слабикова десятков элитных часов и&nbsp;ювелирных украшений следователь еще не&nbsp;приступил.</p>
-
-<p>При этом декларацию о&nbsp;доходах чиновника можно назвать почти образцовой. Годовой заработок 1,5&nbsp;млн, личного автомобиля нет, только мотоцикл и&nbsp;гидроцикл. Квартира, дача, гараж. Жилой дом и&nbsp;земельные участки записаны на&nbsp;супругу.</p>
-</div>
-</div>
-
-<div class="imgl">
-<p>По материалам <a href="https://pasmi.ru/archive/210304/">PASMI.RU</a></p>
+          <div class="article-content"><div class="imgl">
+<div class="imgl">
+<p>Слабикову предъявлено обвинение по&nbsp;ч.4&nbsp;ст.&nbsp;159&nbsp;УК (мошенничество, совершенное организованной группой в&nbsp;особо крупном размере). По&nbsp;версии следствия, он причастен к&nbsp;хищению&nbsp;<strong>4,76 млрд рублей</strong>, которые принадлежали нескольким саморегулируемым организациям&nbsp;— «Стандарт-Проект», «Строительный ресурс» и&nbsp;«Стандарт-Изыскания». Следователи считают, что сам Слабиков получал&nbsp;<strong>20-25&nbsp;% преступного дохода</strong></p>
+
+<p><strong><img alt="" src="media/_cipm/img-20180512-wa0014_0.jpg" /></strong></p>
+
+<p>Дело о хищениях&nbsp; возбудили еще осенью прошлого года, о&nbsp;нем стало известно после&nbsp;<a href="https://pasmi.ru/archive/185047/">массовых обысков</a>— следователи наведались почти по&nbsp;40&nbsp;адресам крупных коммерческих фирм.</p>
+
+<p>По&nbsp;данным следствия, группа злоумышленников похитила средства строительных компаний, получив их&nbsp;под видом вступительных взносов при регистрации в&nbsp;СРО и&nbsp;не&nbsp;вернув при исключении из&nbsp;объединения. Все похищенные средства, как полагают следователи, проходили через компенсационный фонд и&nbsp;компанию-прокладку АО&nbsp;«УК&nbsp;«Норд-Вест Капитал».</p>
+
+<p>В&nbsp;уголовном деле фигурирует восемь человек. Роль Григория Слабикова в&nbsp;этом деле заключалась в&nbsp;покровительстве участникам СРО и&nbsp;помощи при регистрации потерпевших компаний в&nbsp;указанные объединения. Посредником при получении главой управления Ростехнадзора вознаграждения за&nbsp;свою помощь правоохранители называют его дочь.&nbsp;Основная часть денег, как считает следствия, выведена в&nbsp;Испанию. Один из&nbsp;предполагаемых участников группы, предприниматель&nbsp;<strong>Алексей Елисеев</strong>, находится в&nbsp;международном розыске. Еще один ключевой обвиняемый&nbsp;<strong>Алексей Шувалов</strong>&nbsp;содержится под домашним арестом.</p>
+
+<p>Вину в&nbsp;мошенничестве Слабиков не&nbsp;признал, уточнив, что подтверждает ряд незначительных обстоятельств, изложенных в&nbsp;постановлении о&nbsp;привлечении в&nbsp;качестве обвиняемого.&nbsp;<em>«Я&nbsp;не&nbsp;участвовал в&nbsp;хищениях и&nbsp;вознаграждений не&nbsp;получал»</em>,&nbsp;— заявил чиновник.</p>
+
+<p>Против ареста он&nbsp;возражал, считая, что мог&nbsp;бы содержаться под домашним арестом в&nbsp;квартире на&nbsp;Крестовском острове.</p>
+
+<p>10 мая прошли обыски в рабочем кабинете чиновнка, а также в его квартире. Улов полицеских из управления по противдейтвия коррупции совместо с оперативниками ФСБ оказался внушительным:&nbsp;<strong>33&nbsp;млн рублей</strong>,&nbsp;<strong>500 тысяч евро. Также полицейские&nbsp;</strong>получили доступ к&nbsp;четырем банковским ячейкам Слабикова, в&nbsp;которых также хранились крупные суммы. По&nbsp;предварительным подсчетам, общая сумма изъятого составляет&nbsp;<strong>704 млн рублей</strong>. Но поразило сотрудников ФСБ и полических не столько наличие огромного колличество конвертов с деньгами, а то, как своебразно Слабиков хранил деньги. Как сообщило издание "<a href="https://www.fontanka.ru/2018/05/10/042/">Фонтанка"</a>: "...<em>конверты с&nbsp;деньгами были распиханы хаотично: рядом с&nbsp;книгами, за&nbsp;книгами, в&nbsp;упаковочных брендовых пакетах от&nbsp;элитной одежды, в&nbsp;обуви и&nbsp;просто лежали пачками на&nbsp;столе. Однако краеведческим штрихом стали даже не&nbsp;многочисленные конверты, в&nbsp;которых находились рубли, евро и&nbsp;доллары, а&nbsp;то, что эти конверты не&nbsp;были вскрыты. А&nbsp;резинки, обтягивающие пачки с&nbsp;купюрами, настолько высохли от&nbsp;времени, что сразу рвались при вскрытии. Последнее говорит о&nbsp;том, что с&nbsp;потоком конвертов не&nbsp;справлялись, а&nbsp;времени, чтобы хоть как-то разложить поступающую прибыль, не&nbsp;хватало..."</em></p>
+
+
+
+<p>На&nbsp;следующий день, по&nbsp;информации издания, оперативники полиции и&nbsp;ФСБ провели дополнительные обыски по&nbsp;делу главы окружного управления Ростехнадзора и&nbsp;изъяли валюту, эквивалентную<strong>&nbsp;305 миллионам рублей</strong>.</p>
+
+<p>Итого Главное следственное управление ГУ&nbsp;МВД засчитывает в&nbsp;капитал Слабикова&nbsp;<strong>1&nbsp;миллиард 9&nbsp;миллионов рублей</strong>.</p>
+
+
+
+<p>К&nbsp;оценке обнаруженных в квартире Слабикова десятков элитных часов и&nbsp;ювелирных украшений следователь еще не&nbsp;приступил.</p>
+
+<p>При этом декларацию о&nbsp;доходах чиновника можно назвать почти образцовой. Годовой заработок 1,5&nbsp;млн, личного автомобиля нет, только мотоцикл и&nbsp;гидроцикл. Квартира, дача, гараж. Жилой дом и&nbsp;земельные участки записаны на&nbsp;супругу.</p>
+</div>
+</div>
+
+<div class="imgl">
+<p>По материалам <a href="https://pasmi.ru/archive/210304/">PASMI.RU</a></p>
 </div></div>
           
           
@@ -115,10 +124,25 @@
           </div>
         </article>
         <script>
-          if (localStorage.getItem('anticorr_gh_token')) {
-            var el = document.getElementById('adminEditLinkWrap');
-            if (el) el.style.display = 'inline';
-          }
+          (function() {
+            if (localStorage.getItem('anticorr_gh_token')) {
+              var el = document.getElementById('adminEditLinkWrap');
+              if (el) el.style.display = 'inline';
+            }
+            var bar = document.getElementById('readProgress');
+            var art = document.getElementById('articleBox');
+            if (bar && art) {
+              function updateProgress() {
+                var rect = art.getBoundingClientRect();
+                var total = Math.max(1, art.offsetHeight - window.innerHeight * 0.6);
+                var passed = Math.min(total, Math.max(0, -rect.top));
+                bar.style.width = ((passed / total) * 100).toFixed(1) + '%';
+              }
+              window.addEventListener('scroll', updateProgress, {passive: true});
+              window.addEventListener('resize', updateProgress);
+              updateProgress();
+            }
+          })();
         </script>
 
         
@@ -129,21 +153,21 @@
               <a href="/article/273/"><img class="card-img" style="height:130px" src="/media/archive_2025_2026/shafikova.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/273/">Февраль 2026: аресты топ-менеджеров FESCO, замгубернатора Челябинской области и министра культуры Башкирии</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>19.02.2026 09:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>19.02.2026 12:00</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/266/"><img class="card-img" style="height:130px" src="/media/archive_2025_2026/krasnoyarsk.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/266/">Июнь 2025: арест мэра Красноярска Владислава Логинова по делу о взятках на сумму свыше 180 млн рублей</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>10.06.2025 09:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>10.06.2025 12:00</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/259/"><img class="card-img" style="height:130px" src="/media/archive_2019_2025/mod_russia.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/259/">Волна арестов в Минобороны и Генштабе: дела генералов Кузнецова, Шамарина и Вертелецкого</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>23.05.2024 09:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>23.05.2024 12:00</span></div>
               </div>
             </article></div>
         </section>
@@ -163,7 +187,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>
@@ -180,6 +204,7 @@
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:mail@anticorr.info">mail@anticorr.info</a></p>
         <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         
       </div>
     </div>
@@ -216,6 +241,27 @@
       if (localStorage.getItem('anticorr_gh_token')) {
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {
+        function isDarkNow() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncThemeIcon() {
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        });
       }
     })();
   </script>

@@ -7,7 +7,13 @@
   <title>Ноябрь 2025: дело экс-главы Тамбовской области Максима Егорова и региональные чистки — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="Громкое преследование бывшего губернатора Тамбовской области сопровождалось серией арестов региональных министров и вице-губернаторов в ряде субъектов.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Ноябрь 2025: дело экс-главы Тамбовской области Максима Егорова и региональные чистки — AntiCorr.info">
@@ -32,6 +38,7 @@
           <button type="submit">Найти</button>
         </form>
         <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         
       </div>
@@ -55,12 +62,14 @@
 
   <main class="container">
     
+    <div id="readProgress" class="read-progress"></div>
     <div class="main-grid">
       <div>
-        <article class="article-box">
+        <article class="article-box" id="articleBox">
           <div class="meta">
             <span><a href="/">← На главную</a></span>
-            <span>18.11.2025 09:00</span>
+            <span>18.11.2025 12:00</span>
+            <span>~1 мин чтения</span>
             <span>Автор: Редакция AntiCorr.info</span>
             <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit=270" style="color:var(--accent);font-weight:600">Редактировать</a></span>
           </div>
@@ -81,10 +90,25 @@
           </div>
         </article>
         <script>
-          if (localStorage.getItem('anticorr_gh_token')) {
-            var el = document.getElementById('adminEditLinkWrap');
-            if (el) el.style.display = 'inline';
-          }
+          (function() {
+            if (localStorage.getItem('anticorr_gh_token')) {
+              var el = document.getElementById('adminEditLinkWrap');
+              if (el) el.style.display = 'inline';
+            }
+            var bar = document.getElementById('readProgress');
+            var art = document.getElementById('articleBox');
+            if (bar && art) {
+              function updateProgress() {
+                var rect = art.getBoundingClientRect();
+                var total = Math.max(1, art.offsetHeight - window.innerHeight * 0.6);
+                var passed = Math.min(total, Math.max(0, -rect.top));
+                bar.style.width = ((passed / total) * 100).toFixed(1) + '%';
+              }
+              window.addEventListener('scroll', updateProgress, {passive: true});
+              window.addEventListener('resize', updateProgress);
+              updateProgress();
+            }
+          })();
         </script>
 
         
@@ -95,21 +119,21 @@
               <a href="/article/245/"><img class="card-img" style="height:130px" src="/media/news_2026/landfill.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/245/">Дело о фиктивной ликвидации свалок на Южном Урале: бывшие главы сельских поселений оставлены под стражей</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 05:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 08:00</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/275/"><img class="card-img" style="height:130px" src="/media/news_2026/assets.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/275/">Апрель 2026: арест вице-губернатора Кубани Андрея Коробки и изъятие активов на 10 млрд рублей</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>06.04.2026 09:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>06.04.2026 12:00</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/273/"><img class="card-img" style="height:130px" src="/media/archive_2025_2026/shafikova.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/273/">Февраль 2026: аресты топ-менеджеров FESCO, замгубернатора Челябинской области и министра культуры Башкирии</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>19.02.2026 09:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>19.02.2026 12:00</span></div>
               </div>
             </article></div>
         </section>
@@ -129,7 +153,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>
@@ -146,6 +170,7 @@
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:mail@anticorr.info">mail@anticorr.info</a></p>
         <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         
       </div>
     </div>
@@ -182,6 +207,27 @@
       if (localStorage.getItem('anticorr_gh_token')) {
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {
+        function isDarkNow() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncThemeIcon() {
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        });
       }
     })();
   </script>

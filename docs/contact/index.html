@@ -7,7 +7,13 @@
   <title>Контакты и реквизиты — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="AntiCorr.info — События. Новости">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Контакты и реквизиты — AntiCorr.info">
@@ -32,6 +38,7 @@
           <button type="submit">Найти</button>
         </form>
         <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         
       </div>
@@ -89,6 +96,12 @@
             <div class="form-group">
               <label>Текст сообщения</label>
               <textarea id="cfMessage" rows="6" required placeholder="Подробности..."></textarea>
+            </div>
+            <div class="form-group">
+              <label style="display:flex;align-items:flex-start;gap:8px;font-weight:400;font-size:13.5px;cursor:pointer">
+                <input type="checkbox" id="cfConsent" required style="width:auto;margin-top:3px;flex-shrink:0">
+                <span>Я согласен(а) на обработку персональных данных в соответствии с <a href="/privacy/" target="_blank">Политикой конфиденциальности</a> (152-ФЗ).</span>
+              </label>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
               <button type="submit" id="cfSubmitBtn" class="btn-accent">Отправить в редакцию</button>
@@ -173,7 +186,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>
@@ -190,6 +203,7 @@
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:mail@anticorr.info">mail@anticorr.info</a></p>
         <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         
       </div>
     </div>
@@ -226,6 +240,27 @@
       if (localStorage.getItem('anticorr_gh_token')) {
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {
+        function isDarkNow() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncThemeIcon() {
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        });
       }
     })();
   </script>

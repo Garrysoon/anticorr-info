@@ -7,7 +7,13 @@
   <title>Лента новостей — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="AntiCorr.info — События. Новости">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Лента новостей — AntiCorr.info">
@@ -32,6 +38,7 @@
           <button type="submit">Найти</button>
         </form>
         <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         
       </div>
@@ -70,7 +77,7 @@
             <h3 class="card-title"><a href="/article/167/">«Петровское княжество» Александра Захарченко </a></h3>
             <p class="excerpt">Петровский район некогда считался одним из самых процветающих в Ставропольском регионе. Климатические условия позволяют здесь и различные...</p>
             <div class="card-footer">
-              <span>26.03.2018 11:40</span>
+              <span>26.03.2018 14:40</span>
             </div>
           </div>
         </article>
@@ -81,7 +88,7 @@
             <h3 class="card-title"><a href="/article/166/">Шпаргалка для бизнесмена: Выпущено первое в России пособие для предпринимателя о том, как вести себя с контрольно-надзорными органами</a></h3>
             <p class="excerpt">Практически любой гражданин России, задумавший вести здесь бизнес , знает, как нелегко дается путь к успеху и стабильности. Не «закажут»...</p>
             <div class="card-footer">
-              <span>24.03.2018 11:32</span>
+              <span>24.03.2018 14:32</span>
             </div>
           </div>
         </article>
@@ -92,7 +99,7 @@
             <h3 class="card-title"><a href="/article/165/">Стардом не умершей надежды</a></h3>
             <p class="excerpt">Наташе 57, у нее синдром Дауна. Она думает, что ей 16. Рисует цветными карандашами человечков, играет в мягкие игрушки и ждёт в гости...</p>
             <div class="card-footer">
-              <span>23.03.2018 18:50</span>
+              <span>23.03.2018 21:50</span>
             </div>
           </div>
         </article>
@@ -103,7 +110,7 @@
             <h3 class="card-title"><a href="/article/164/">Жертва мужа-садиста Наталья Серебрий просит президента Украины помочь ей вернуться на Родину</a></h3>
             <p class="excerpt">Некоторое время назад общественность всколыхнула новость об очередной жертве домашнего насилия. Мужчина, называющий себя мужем 25-летней...</p>
             <div class="card-footer">
-              <span>17.03.2018 18:35</span>
+              <span>17.03.2018 21:35</span>
             </div>
           </div>
         </article>
@@ -114,7 +121,7 @@
             <h3 class="card-title"><a href="/article/163/"> Правозащитники намерены добиться расследования гибели калининградца, найденного повешенным в СИЗО</a></h3>
             <p class="excerpt">В Калининграде похоронили предпринимателя Александра Закамского погибшего в камере СИЗО №1 восьмого марта. Мужчину нашли повешенным на...</p>
             <div class="card-footer">
-              <span>16.03.2018 18:30</span>
+              <span>16.03.2018 21:30</span>
             </div>
           </div>
         </article>
@@ -125,7 +132,7 @@
             <h3 class="card-title"><a href="/article/162/">Где Ад для бизнесмена? </a></h3>
             <p class="excerpt">Возможно, в самом ближайшем будущем в России появиться рейтинг самых опасных для занятия бизнесом регионов. Такая мера была предложена...</p>
             <div class="card-footer">
-              <span>16.03.2018 17:01</span>
+              <span>16.03.2018 20:01</span>
             </div>
           </div>
         </article>
@@ -136,7 +143,7 @@
             <h3 class="card-title"><a href="/article/161/">История «исчезнувшей» газели или как на Ставрополье транспорт утилизировали</a></h3>
             <p class="excerpt">Летом прошлого года мы рассказывали удивительную историю о том, как проходила программа утилизации в Ставропольском крае. Автомобиль,...</p>
             <div class="card-footer">
-              <span>05.03.2018 18:33</span>
+              <span>05.03.2018 21:33</span>
             </div>
           </div>
         </article>
@@ -147,7 +154,7 @@
             <h3 class="card-title"><a href="/article/160/">Кому не угодно богоугодное заведение? </a></h3>
             <p class="excerpt">Более 12 лет назад настоятель Храма в селе Высоцкое Петровского района Ставропольского края отец Петр Гриценко открыл там «Дом милосердия»....</p>
             <div class="card-footer">
-              <span>05.03.2018 17:35</span>
+              <span>05.03.2018 20:35</span>
             </div>
           </div>
         </article>
@@ -158,7 +165,7 @@
             <h3 class="card-title"><a href="/article/159/">Игорь Шувалов предложил налоговой службе ввести платные услуги для населения </a></h3>
             <p class="excerpt">Первый вице-премьер России Игорь Шувалов предложил Федеральной налоговой службе рассмотреть возможность введения платы за дополнительные...</p>
             <div class="card-footer">
-              <span>02.03.2018 16:56</span>
+              <span>02.03.2018 19:56</span>
             </div>
           </div>
         </article>
@@ -169,7 +176,7 @@
             <h3 class="card-title"><a href="/article/158/">«Вскрылся» в знак протеста </a></h3>
             <p class="excerpt">Заключенные карельской колонии жалуются на систематические пытки Заключенные карельской колонии ИК-7 неоднократно жаловались на пытки и...</p>
             <div class="card-footer">
-              <span>01.03.2018 17:28</span>
+              <span>01.03.2018 20:28</span>
             </div>
           </div>
         </article>
@@ -180,7 +187,7 @@
             <h3 class="card-title"><a href="/article/157/">В защиту прав заключенных</a></h3>
             <p class="excerpt">Этот раздел создан для помощи заключенным, гражданские права и свободы которых были нарушены. Побои, пытки, поборы, к сожалению, стали...</p>
             <div class="card-footer">
-              <span>01.03.2018 14:50</span>
+              <span>01.03.2018 17:50</span>
             </div>
           </div>
         </article>
@@ -191,7 +198,7 @@
             <h3 class="card-title"><a href="/article/156/">Верховный суд намерен еще больше ограничить граждан в законных правах</a></h3>
             <p class="excerpt">Верховный суд готовит реформу судопроизводства, если инициатива ВС будет поддержана, суды будет не обязаны составлять мотивированные...</p>
             <div class="card-footer">
-              <span>27.02.2018 18:43</span>
+              <span>27.02.2018 21:43</span>
             </div>
           </div>
         </article></div>
@@ -212,7 +219,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>
@@ -229,6 +236,7 @@
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:mail@anticorr.info">mail@anticorr.info</a></p>
         <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         
       </div>
     </div>
@@ -265,6 +273,27 @@
       if (localStorage.getItem('anticorr_gh_token')) {
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {
+        function isDarkNow() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncThemeIcon() {
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        });
       }
     })();
   </script>

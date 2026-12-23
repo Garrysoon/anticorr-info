@@ -7,7 +7,13 @@
   <title>Видео с избиением в Ярославской колонии послужило поводом для возбуждения уголовного дела  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="Следственный комитет России по Ярославской области возбудил уголовное дело о превышении должностных полномочий с применением насилия (п. «а» ч.3 ст. 286 УК РФ) после публикации видеозаписи с...">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Видео с избиением в Ярославской колонии послужило поводом для возбуждения уголовного дела  — AntiCorr.info">
@@ -32,6 +38,7 @@
           <button type="submit">Найти</button>
         </form>
         <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         
       </div>
@@ -55,26 +62,28 @@
 
   <main class="container">
     
+    <div id="readProgress" class="read-progress"></div>
     <div class="main-grid">
       <div>
-        <article class="article-box">
+        <article class="article-box" id="articleBox">
           <div class="meta">
             <span><a href="/">← На главную</a></span>
-            <span>20.07.2018 16:01</span>
+            <span>20.07.2018 19:01</span>
+            <span>~1 мин чтения</span>
             <span>Автор: sash</span>
             <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit=220" style="color:var(--accent);font-weight:600">Редактировать</a></span>
           </div>
           <h1>Видео с избиением в Ярославской колонии послужило поводом для возбуждения уголовного дела </h1>
           <img class="article-cover" src="/media/36_11.jpg" alt="">
           <div class="article-intro"><p>Следственный&nbsp;комитет&nbsp;России&nbsp;по Ярославской области&nbsp;<a href="http://sledcom.ru/news/item/1242402/" target="_blank">возбудил</a>&nbsp;уголовное дело о превышении должностных полномочий с применением насилия (п. «а» ч.3 ст. 286 УК РФ) после публикации видеозаписи с избиением заключенного Евгения Макарова в исправительной колонии №1.</p></div>
-          <div class="article-content"><p>Следствие считает, что сотрудники управления Федеральной службы исполнения наказаний (ФСИН) России наносили заключенному удары руками,&nbsp;ногами и различными предметами,&nbsp;«действуя умышленно, явно превышая пределы своих должностных полномочий».</p>
-
-<p>В данный момент СК устанавливает людей, причастных к преступлению.</p>
-
-<p>Ранее глава Совета по правам человека (СПЧ) при президенте России Михаил Федотов&nbsp;<a href="https://www.novayagazeta.ru/news/2018/07/20/143481-glava-spch-posetit-yaroslavskuyu-koloniyu-posle-publikatsii-video-s-izbieniem-zaklyuchennogo" target="_blank">сообщил</a>, что посетит ИК-1.&nbsp;Он обратил внимание на то, что&nbsp;более года назад доследственная проверка отказала&nbsp;в возбуждении уголовного дела. Таким образом, отметил Федотов, сотрудники УФСИН дали ложные показания.</p>
-
-<p>20 июля «Новая газета» опубликовала&nbsp;видео пытки (18+), которое оказалось в распоряжении юристов фонда «Общественный вердикт». Оно было записано в июне 2017 года с помощью видеорегистратора, который обязан носить каждый сотрудник ФСИН. На видео мужчины в форме несколько минут по очереди бьют Макарова дубинками и кулаками по ногам, а также льют ему на голову воду из ведра.&nbsp;Управление ФСИН&nbsp;<a href="https://www.novayagazeta.ru/news/2018/07/20/143477-fsin-i-sk-nachali-proverku-posle-publikatsii-novoy-video-s-izbieniem-zaklyuchennogo-v-yaroslavle" target="_blank">начало</a>&nbsp;процессуальную проверку.</p>
-
+          <div class="article-content"><p>Следствие считает, что сотрудники управления Федеральной службы исполнения наказаний (ФСИН) России наносили заключенному удары руками,&nbsp;ногами и различными предметами,&nbsp;«действуя умышленно, явно превышая пределы своих должностных полномочий».</p>
+
+<p>В данный момент СК устанавливает людей, причастных к преступлению.</p>
+
+<p>Ранее глава Совета по правам человека (СПЧ) при президенте России Михаил Федотов&nbsp;<a href="https://www.novayagazeta.ru/news/2018/07/20/143481-glava-spch-posetit-yaroslavskuyu-koloniyu-posle-publikatsii-video-s-izbieniem-zaklyuchennogo" target="_blank">сообщил</a>, что посетит ИК-1.&nbsp;Он обратил внимание на то, что&nbsp;более года назад доследственная проверка отказала&nbsp;в возбуждении уголовного дела. Таким образом, отметил Федотов, сотрудники УФСИН дали ложные показания.</p>
+
+<p>20 июля «Новая газета» опубликовала&nbsp;видео пытки (18+), которое оказалось в распоряжении юристов фонда «Общественный вердикт». Оно было записано в июне 2017 года с помощью видеорегистратора, который обязан носить каждый сотрудник ФСИН. На видео мужчины в форме несколько минут по очереди бьют Макарова дубинками и кулаками по ногам, а также льют ему на голову воду из ведра.&nbsp;Управление ФСИН&nbsp;<a href="https://www.novayagazeta.ru/news/2018/07/20/143477-fsin-i-sk-nachali-proverku-posle-publikatsii-novoy-video-s-izbieniem-zaklyuchennogo-v-yaroslavle" target="_blank">начало</a>&nbsp;процессуальную проверку.</p>
+
 <p><a href="https://www.novayagazeta.ru/news/2018/07/20/143482-sk-vozbudil-ugolovnoe-delo-o-prevyshenii-polnomochiy-po-delu-o-pytkah-v-yaroslavskoy-kolonii">источник</a></p></div>
           <p style="margin-top:14px"><strong>Видео:</strong> <a href="https://www.youtube.com/watch?v=Q6QYXvbkkws" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Q6QYXvbkkws</a></p>
           
@@ -89,10 +98,25 @@
           </div>
         </article>
         <script>
-          if (localStorage.getItem('anticorr_gh_token')) {
-            var el = document.getElementById('adminEditLinkWrap');
-            if (el) el.style.display = 'inline';
-          }
+          (function() {
+            if (localStorage.getItem('anticorr_gh_token')) {
+              var el = document.getElementById('adminEditLinkWrap');
+              if (el) el.style.display = 'inline';
+            }
+            var bar = document.getElementById('readProgress');
+            var art = document.getElementById('articleBox');
+            if (bar && art) {
+              function updateProgress() {
+                var rect = art.getBoundingClientRect();
+                var total = Math.max(1, art.offsetHeight - window.innerHeight * 0.6);
+                var passed = Math.min(total, Math.max(0, -rect.top));
+                bar.style.width = ((passed / total) * 100).toFixed(1) + '%';
+              }
+              window.addEventListener('scroll', updateProgress, {passive: true});
+              window.addEventListener('resize', updateProgress);
+              updateProgress();
+            }
+          })();
         </script>
 
         
@@ -103,21 +127,21 @@
               <a href="/article/231/"><img class="card-img" style="height:130px" src="/media/main.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/231/">Самозащита бизнеса </a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>26.09.2018 09:16</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>26.09.2018 12:16</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/225/"><img class="card-img" style="height:130px" src="/media/3076602_preview1-600x400.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/225/">Избивают за всякую фигню…пацанов убивают электрошокером </a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>31.08.2018 11:35</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>31.08.2018 14:35</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/224/"><img class="card-img" style="height:130px" src="/media/37398787_1743690202334711_1127481541434277888_n.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/224/">Месть – холодное блюдо.Бизнесмен из мести бывшей жене пытается лишить ее имущества </a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>26.07.2018 09:22</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>26.07.2018 12:22</span></div>
               </div>
             </article></div>
         </section>
@@ -137,7 +161,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>
@@ -154,6 +178,7 @@
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:mail@anticorr.info">mail@anticorr.info</a></p>
         <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         
       </div>
     </div>
@@ -190,6 +215,27 @@
       if (localStorage.getItem('anticorr_gh_token')) {
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {
+        function isDarkNow() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncThemeIcon() {
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        });
       }
     })();
   </script>

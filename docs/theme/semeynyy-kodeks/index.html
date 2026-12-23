@@ -7,7 +7,13 @@
   <title>Тема: семейный кодекс — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="AntiCorr.info — События. Новости">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Тема: семейный кодекс — AntiCorr.info">
@@ -32,6 +38,7 @@
           <button type="submit">Найти</button>
         </form>
         <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         
       </div>
@@ -70,7 +77,7 @@
             <h3 class="card-title"><a href="/article/235/">Папа может…. Детей у мам  забирают не только «звездные» отцы </a></h3>
             <p class="excerpt">В спорах между бывшими супругами, как ни печально разменной монетой становятся несовершеннолетние дети. Экс-супруги погрязают в мнолетних...</p>
             <div class="card-footer">
-              <span>26.10.2018 10:57</span>
+              <span>26.10.2018 13:57</span>
             </div>
           </div>
         </article>
@@ -81,7 +88,7 @@
             <h3 class="card-title"><a href="/article/230/">Обратная сторона «Хирурга»</a></h3>
             <p class="excerpt">Друг всех российской детворы, добрый волшебник, дарящий малышам яркий новогодний праздник, патриот и пропагандист семейных ценностей, такой...</p>
             <div class="card-footer">
-              <span>14.09.2018 08:56</span>
+              <span>14.09.2018 11:56</span>
             </div>
           </div>
         </article>
@@ -92,7 +99,7 @@
             <h3 class="card-title"><a href="/article/203/">Татьяна Полуян: «Беспредел и самоуправство». Органы опеки Смоленской области не хотят возвращать ребенка приемной матери</a></h3>
             <p class="excerpt">Жительница г. Щербинка Татьяна Полуян несколько месяцев сражается за возвращение в семью ее приемной дочери 8-летний Виталии К. В ноябре...</p>
             <div class="card-footer">
-              <span>08.06.2018 18:15</span>
+              <span>08.06.2018 21:15</span>
             </div>
           </div>
         </article>
@@ -103,7 +110,7 @@
             <h3 class="card-title"><a href="/article/183/">Любовь зла: Пермский альфонс едва не уговорил женщину продать почку </a></h3>
             <p class="excerpt">До этого влюбленная девушка продала две квартиры В Перми перед судом предстанет местный житель, который уговорил свою возлюбленную продать...</p>
             <div class="card-footer">
-              <span>19.04.2018 18:17</span>
+              <span>19.04.2018 21:17</span>
             </div>
           </div>
         </article>
@@ -114,7 +121,7 @@
             <h3 class="card-title"><a href="/article/164/">Жертва мужа-садиста Наталья Серебрий просит президента Украины помочь ей вернуться на Родину</a></h3>
             <p class="excerpt">Некоторое время назад общественность всколыхнула новость об очередной жертве домашнего насилия. Мужчина, называющий себя мужем 25-летней...</p>
             <div class="card-footer">
-              <span>17.03.2018 18:35</span>
+              <span>17.03.2018 21:35</span>
             </div>
           </div>
         </article>
@@ -125,7 +132,7 @@
             <h3 class="card-title"><a href="/article/136/">Сектантов будут лишать родительских прав </a></h3>
             <p class="excerpt">Верховный суд предлагает лишать родительских прав за вовлечение детей в секты. Основанием для лишения родительских прав может послужить...</p>
             <div class="card-footer">
-              <span>17.11.2017 16:30</span>
+              <span>17.11.2017 19:30</span>
             </div>
           </div>
         </article>
@@ -136,7 +143,7 @@
             <h3 class="card-title"><a href="/article/95/">Мать-одиночка из Луховиц может получить отдельное жилье </a></h3>
             <p class="excerpt">Ирина Сухова из подмосковных Луховиц, вселилась наконец в квартиру, куда отчим не пускал ее много лет</p>
             <div class="card-footer">
-              <span>29.07.2017 11:32</span>
+              <span>29.07.2017 14:32</span>
             </div>
           </div>
         </article>
@@ -147,7 +154,7 @@
             <h3 class="card-title"><a href="/article/88/"> Квартирные войны Луховицкого района </a></h3>
             <p class="excerpt">Наше издание продолжает следить за судьбой одинокой матери Ирины Суховой из Луховиц ( http://stophap.tv/?q=node/67 ). Женщина едва не...</p>
             <div class="card-footer">
-              <span>18.07.2017 11:01</span>
+              <span>18.07.2017 14:01</span>
             </div>
           </div>
         </article></div>
@@ -168,7 +175,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>
@@ -185,6 +192,7 @@
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:mail@anticorr.info">mail@anticorr.info</a></p>
         <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         
       </div>
     </div>
@@ -221,6 +229,27 @@
       if (localStorage.getItem('anticorr_gh_token')) {
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {
+        function isDarkNow() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncThemeIcon() {
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        });
       }
     })();
   </script>

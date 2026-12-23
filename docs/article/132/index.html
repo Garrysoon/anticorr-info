@@ -7,7 +7,13 @@
   <title>Адвокат Валерий Шухардин оспорит запрет на пронос телефона при свиданиях с подзащитными  — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="Адвокат оспорит запрет на пронос телефона при свиданиях с подзащитными">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Адвокат Валерий Шухардин оспорит запрет на пронос телефона при свиданиях с подзащитными  — AntiCorr.info">
@@ -32,6 +38,7 @@
           <button type="submit">Найти</button>
         </form>
         <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         
       </div>
@@ -55,20 +62,22 @@
 
   <main class="container">
     
+    <div id="readProgress" class="read-progress"></div>
     <div class="main-grid">
       <div>
-        <article class="article-box">
+        <article class="article-box" id="articleBox">
           <div class="meta">
             <span><a href="/">← На главную</a></span>
-            <span>08.11.2017 12:03</span>
+            <span>08.11.2017 15:03</span>
+            <span>~1 мин чтения</span>
             <span>Автор: sash</span>
             <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit=132" style="color:var(--accent);font-weight:600">Редактировать</a></span>
           </div>
           <h1>Адвокат Валерий Шухардин оспорит запрет на пронос телефона при свиданиях с подзащитными </h1>
           <img class="article-cover" src="/media/inmate-with-cell-phone.jpg" alt="">
           <div class="article-intro"><p><strong>Адвокат&nbsp; оспорит запрет на пронос телефона при свиданиях с подзащитными&nbsp;</strong></p></div>
-          <div class="article-content"><p><a href="http://www.zaprava.ru/advokat-shuxardin-osporit-zapret-na-pronos-telefona-pri-svidaniyax-s-podzashhitnymi-v-mls/">Как сообщает правозащитный портал «За права человека»</a> 10 ноября в Верховном суде состоится судебное заседание по рассмотрению административного искового заявления адвоката Шухардина В.В. о признании частично недействующими пункта 17 приложения 1 и&nbsp; пункта 77 Правил внутреннего распорядка исправительных учреждений, утвержденных приказом Министерства юстиции Российской Федерации от 16 декабря 2016 года № 295, в части допускающей распространение положений этих пунктов на пронос и использование адвокатом (защитником) при свиданиях с осужденным мобильных средств связи, фотоаппаратов, видео- и аудиотехники.</p>
-
+          <div class="article-content"><p><a href="http://www.zaprava.ru/advokat-shuxardin-osporit-zapret-na-pronos-telefona-pri-svidaniyax-s-podzashhitnymi-v-mls/">Как сообщает правозащитный портал «За права человека»</a> 10 ноября в Верховном суде состоится судебное заседание по рассмотрению административного искового заявления адвоката Шухардина В.В. о признании частично недействующими пункта 17 приложения 1 и&nbsp; пункта 77 Правил внутреннего распорядка исправительных учреждений, утвержденных приказом Министерства юстиции Российской Федерации от 16 декабря 2016 года № 295, в части допускающей распространение положений этих пунктов на пронос и использование адвокатом (защитником) при свиданиях с осужденным мобильных средств связи, фотоаппаратов, видео- и аудиотехники.</p>
+
 <p>*&nbsp; В настоящее время при проходе на свидание с подзащитным адвокат должен сдать телефон, фотоаппарат и диктофон. В 2012 году уже было решение ВС РФ по этому вопросу, и Правила внутреннего распорядка в данной части были признаны недействующими: адвокатов стали пускать в колонии с телефоном. После вступления в 2017 году в силу новых ПВР телефон, диктофон и фотоаппарат снова опять начали отбирать.</p></div>
           
           
@@ -83,10 +92,25 @@
           </div>
         </article>
         <script>
-          if (localStorage.getItem('anticorr_gh_token')) {
-            var el = document.getElementById('adminEditLinkWrap');
-            if (el) el.style.display = 'inline';
-          }
+          (function() {
+            if (localStorage.getItem('anticorr_gh_token')) {
+              var el = document.getElementById('adminEditLinkWrap');
+              if (el) el.style.display = 'inline';
+            }
+            var bar = document.getElementById('readProgress');
+            var art = document.getElementById('articleBox');
+            if (bar && art) {
+              function updateProgress() {
+                var rect = art.getBoundingClientRect();
+                var total = Math.max(1, art.offsetHeight - window.innerHeight * 0.6);
+                var passed = Math.min(total, Math.max(0, -rect.top));
+                bar.style.width = ((passed / total) * 100).toFixed(1) + '%';
+              }
+              window.addEventListener('scroll', updateProgress, {passive: true});
+              window.addEventListener('resize', updateProgress);
+              updateProgress();
+            }
+          })();
         </script>
 
         
@@ -97,21 +121,21 @@
               <a href="/article/231/"><img class="card-img" style="height:130px" src="/media/main.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/231/">Самозащита бизнеса </a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>26.09.2018 09:16</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>26.09.2018 12:16</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/224/"><img class="card-img" style="height:130px" src="/media/37398787_1743690202334711_1127481541434277888_n.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/224/">Месть – холодное блюдо.Бизнесмен из мести бывшей жене пытается лишить ее имущества </a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>26.07.2018 09:22</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>26.07.2018 12:22</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/218/"><img class="card-img" style="height:130px" src="/media/thumb_uploads_images_blogpost_5229_5a62a58b1ccebe2ac94396abdff64e79_.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/218/">Арестованного активиста Евгения Куракина не привезли в суд </a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>03.07.2018 19:32</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>03.07.2018 22:32</span></div>
               </div>
             </article></div>
         </section>
@@ -131,7 +155,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>
@@ -148,6 +172,7 @@
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:mail@anticorr.info">mail@anticorr.info</a></p>
         <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         
       </div>
     </div>
@@ -184,6 +209,27 @@
       if (localStorage.getItem('anticorr_gh_token')) {
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {
+        function isDarkNow() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncThemeIcon() {
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        });
       }
     })();
   </script>

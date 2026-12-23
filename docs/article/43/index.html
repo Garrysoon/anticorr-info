@@ -7,7 +7,13 @@
   <title>Ушел, чтобы вернуться — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="В администрации Солнечногорского района разгораются не шуточные страсти. 19 января Александр Якунин, об отставке которого было объявлено в конце декабря, вернулся к исполнению своих обязанностей....">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Ушел, чтобы вернуться — AntiCorr.info">
@@ -32,6 +38,7 @@
           <button type="submit">Найти</button>
         </form>
         <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         
       </div>
@@ -55,25 +62,27 @@
 
   <main class="container">
     
+    <div id="readProgress" class="read-progress"></div>
     <div class="main-grid">
       <div>
-        <article class="article-box">
+        <article class="article-box" id="articleBox">
           <div class="meta">
             <span><a href="/">← На главную</a></span>
-            <span>20.01.2017 15:08</span>
+            <span>20.01.2017 18:08</span>
+            <span>~2 мин чтения</span>
             
             <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit=43" style="color:var(--accent);font-weight:600">Редактировать</a></span>
           </div>
           <h1>Ушел, чтобы вернуться</h1>
           <img class="article-cover" src="/media/yakun.jpg" alt="">
           <div class="article-intro"><p><em>В администрации Солнечногорского района разгораются не шуточные страсти. 19 января Александр Якунин, об отставке которого &nbsp;было объявлено в конце декабря, вернулся к исполнению своих обязанностей. Вновь заняв свой рабочий кабинет, Александр Якунин освободил от занимаемой должности ВРИО главы Андрея Чуракова.</em></p></div>
-          <div class="article-content"><p>Своего преемника Якунин уволил с формулировкой: «За грубое нарушение трудовых обязанностей». По мнению Александра Якунина, Чураков не имея на то законных оснований, наделил себя полномочиями временно исполняющего обязанности главы района, в то время как оснований для отставки Якунина не было.&nbsp;<br />
-Андрей Чураков в свою очередь, нашел, что на это ответить и заявил о том, что Якунин к администрации Солнечногорского района не имеет никакого отношения.&nbsp;<br />
-Ранее СМИ уже писали о том, что Александр Якунин был освобожден от должности, по его словам, поддавшись давлению со стороны &nbsp;областной администрации (http://stophap.tv/?q=node/25). И связано это было с его сопротивлением административной реформе в Подмосковье. Чиновник заявлял о том, что получает угрозы в свой адрес и опасается за здоровье и благополучие своих близких.&nbsp;<br />
-Напомним, заявление о досрочной отставке Александр Якунин написал еще 16 ноября 2016 года и должен был уйти с поста главы района с 23 декабря с формулировкой «по собственному желанию», после чего ушел в отпуск. Его обязанности в статусе заместителя главы остался исполнять Андрей Чураков, ранее занимавший пост первого замглавы Мытищинского района. Однако, в начале декабря Якунин вернулся на работу. А за день до предполагаемой отставки, на очередной заседании депутатов Солнечногорского района, &nbsp;отозвал свое заявление и объявил о том, что написал его под давлением со стороны заместителя председателя правительства Московской области, руководителя администрации губернатора Михаила Кузнецова. Но, вопреки его заявлению, 23 декабря депутаты отставку приняли. В связи с этим Якуниным и был подан иск в суд с тем, чтобы его восстановили на работе. Ответчикам по делу проходил совет депутатов Солнечногорского муниципального района. На сегодняшний день, иск находится в суде без движения.</p>
-
-<p>Вернувшись на свой пост 19 января, &nbsp;Александр Якунин объявил, что вышел из больничного отпуска. А события, произошедшие в его отсутствие, назвал рейдерским захватом власти. Теперь в сложившейся ситуации предстоит разбираться правоохранительным органам, поскольку срок полномочий Александра Якунина еще не истек. Он избирался на должность главы района в декабре 2013 года сроком на пять лет.&nbsp;</p>
-
+          <div class="article-content"><p>Своего преемника Якунин уволил с формулировкой: «За грубое нарушение трудовых обязанностей». По мнению Александра Якунина, Чураков не имея на то законных оснований, наделил себя полномочиями временно исполняющего обязанности главы района, в то время как оснований для отставки Якунина не было.&nbsp;<br />
+Андрей Чураков в свою очередь, нашел, что на это ответить и заявил о том, что Якунин к администрации Солнечногорского района не имеет никакого отношения.&nbsp;<br />
+Ранее СМИ уже писали о том, что Александр Якунин был освобожден от должности, по его словам, поддавшись давлению со стороны &nbsp;областной администрации (http://stophap.tv/?q=node/25). И связано это было с его сопротивлением административной реформе в Подмосковье. Чиновник заявлял о том, что получает угрозы в свой адрес и опасается за здоровье и благополучие своих близких.&nbsp;<br />
+Напомним, заявление о досрочной отставке Александр Якунин написал еще 16 ноября 2016 года и должен был уйти с поста главы района с 23 декабря с формулировкой «по собственному желанию», после чего ушел в отпуск. Его обязанности в статусе заместителя главы остался исполнять Андрей Чураков, ранее занимавший пост первого замглавы Мытищинского района. Однако, в начале декабря Якунин вернулся на работу. А за день до предполагаемой отставки, на очередной заседании депутатов Солнечногорского района, &nbsp;отозвал свое заявление и объявил о том, что написал его под давлением со стороны заместителя председателя правительства Московской области, руководителя администрации губернатора Михаила Кузнецова. Но, вопреки его заявлению, 23 декабря депутаты отставку приняли. В связи с этим Якуниным и был подан иск в суд с тем, чтобы его восстановили на работе. Ответчикам по делу проходил совет депутатов Солнечногорского муниципального района. На сегодняшний день, иск находится в суде без движения.</p>
+
+<p>Вернувшись на свой пост 19 января, &nbsp;Александр Якунин объявил, что вышел из больничного отпуска. А события, произошедшие в его отсутствие, назвал рейдерским захватом власти. Теперь в сложившейся ситуации предстоит разбираться правоохранительным органам, поскольку срок полномочий Александра Якунина еще не истек. Он избирался на должность главы района в декабре 2013 года сроком на пять лет.&nbsp;</p>
+
 <p><em>по материалам</em> netall.ru</p></div>
           
           
@@ -88,10 +97,25 @@
           </div>
         </article>
         <script>
-          if (localStorage.getItem('anticorr_gh_token')) {
-            var el = document.getElementById('adminEditLinkWrap');
-            if (el) el.style.display = 'inline';
-          }
+          (function() {
+            if (localStorage.getItem('anticorr_gh_token')) {
+              var el = document.getElementById('adminEditLinkWrap');
+              if (el) el.style.display = 'inline';
+            }
+            var bar = document.getElementById('readProgress');
+            var art = document.getElementById('articleBox');
+            if (bar && art) {
+              function updateProgress() {
+                var rect = art.getBoundingClientRect();
+                var total = Math.max(1, art.offsetHeight - window.innerHeight * 0.6);
+                var passed = Math.min(total, Math.max(0, -rect.top));
+                bar.style.width = ((passed / total) * 100).toFixed(1) + '%';
+              }
+              window.addEventListener('scroll', updateProgress, {passive: true});
+              window.addEventListener('resize', updateProgress);
+              updateProgress();
+            }
+          })();
         </script>
 
         
@@ -111,7 +135,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>
@@ -128,6 +152,7 @@
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:mail@anticorr.info">mail@anticorr.info</a></p>
         <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         
       </div>
     </div>
@@ -164,6 +189,27 @@
       if (localStorage.getItem('anticorr_gh_token')) {
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {
+        function isDarkNow() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncThemeIcon() {
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        });
       }
     })();
   </script>

@@ -7,7 +7,13 @@
   <title>Чистка губернаторов продолжается — AntiCorr.info</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="AntiCorr.info RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="Президент России Владимир Путин продолжает «серийные» отставки глав регионов.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Чистка губернаторов продолжается — AntiCorr.info">
@@ -32,6 +38,7 @@
           <button type="submit">Найти</button>
         </form>
         <a href="/contact/" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         
       </div>
@@ -55,30 +62,32 @@
 
   <main class="container">
     
+    <div id="readProgress" class="read-progress"></div>
     <div class="main-grid">
       <div>
-        <article class="article-box">
+        <article class="article-box" id="articleBox">
           <div class="meta">
             <span><a href="/">← На главную</a></span>
-            <span>08.02.2017 17:40</span>
+            <span>08.02.2017 20:40</span>
+            <span>~2 мин чтения</span>
             
             <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit=51" style="color:var(--accent);font-weight:600">Редактировать</a></span>
           </div>
           <h1>Чистка губернаторов продолжается</h1>
           <img class="article-cover" src="/media/247__m.jpg" alt="">
           <div class="article-intro"><p><strong>Президент России Владимир Путин продолжает «серийные» отставки глав регионов.</strong></p></div>
-          <div class="article-content"><p>Во вторник Владимир Путин приняла отставку главы Бурятии Вячеслава Наговицына, он находился на этом посту почти 10 лет. В статусе ВРИО на это место назначен замминистра транспорта республики, 40летний Алексей Цыденова. На это неделе это вторая подряд губернаторская отставка. В понедельник сменился руководитель Пермского края.</p>
-
-<p>Как пишет газета «Ведомости», в администрации президента давно пристально следили за ситуацией в Бурятии, считая ее непростой, а местами даже патовой. Возможность замены обсуждалась еще при прежнем кураторе внутренний политике Вячеславе Володине. В республике нарастал конфликт внутри политических элит, многие устали от управленческой политики Наговицина, кроме того, ситуация усугублялась наличием сильного кандидата от КПРФ Вячеслава Мархаева, имеющего в регионе мощную поддержку. Некоторые политологи отмечают, что федеральному центру проще назначить на эту должность «неизвестного человека», чем имеющего колоссальную поддержку Мархаева.</p>
-
-<p>По информации «Ведомостей» Цыденов родом из забайкальского края, дела карьеру в Москве. Ему придется формировать новую команду, выстраивать отношения с местной элитой, избавляется от старых кадров и решать проблемы, которых в регионе накопилось не мало.</p>
-
-<p>В понедельник Владимир Путин принял отставку по собственному желанию губернатора Пермского края Виктора Басаргина. Временно исполняющим обязанности главы региона станет начальник департамента экономической политики Максим Решетников. Ранее пресс-служба Басаргина сообщила, что глава региона не пойдет на второй губернаторский срок.</p>
-
-<p>Скорую отставку прочат также главе Карелии Александру Худилайнену. В качестве кандидата на замену рассматривают уроженца Петрозаводска, руководителя Рослесхоза, 40-летнего Ивана Валентика.</p>
-
-<p>На утро 8 февраля созвал срочную пресс-конференцию и губернатор Белгородской области Егений Савченко. Эксперты полагают, что Савченко собирается сообщить о своей отставке. Но официальные источники прямого ответа на вопрос об отставке, избегают.</p>
-
+          <div class="article-content"><p>Во вторник Владимир Путин приняла отставку главы Бурятии Вячеслава Наговицына, он находился на этом посту почти 10 лет. В статусе ВРИО на это место назначен замминистра транспорта республики, 40летний Алексей Цыденова. На это неделе это вторая подряд губернаторская отставка. В понедельник сменился руководитель Пермского края.</p>
+
+<p>Как пишет газета «Ведомости», в администрации президента давно пристально следили за ситуацией в Бурятии, считая ее непростой, а местами даже патовой. Возможность замены обсуждалась еще при прежнем кураторе внутренний политике Вячеславе Володине. В республике нарастал конфликт внутри политических элит, многие устали от управленческой политики Наговицина, кроме того, ситуация усугублялась наличием сильного кандидата от КПРФ Вячеслава Мархаева, имеющего в регионе мощную поддержку. Некоторые политологи отмечают, что федеральному центру проще назначить на эту должность «неизвестного человека», чем имеющего колоссальную поддержку Мархаева.</p>
+
+<p>По информации «Ведомостей» Цыденов родом из забайкальского края, дела карьеру в Москве. Ему придется формировать новую команду, выстраивать отношения с местной элитой, избавляется от старых кадров и решать проблемы, которых в регионе накопилось не мало.</p>
+
+<p>В понедельник Владимир Путин принял отставку по собственному желанию губернатора Пермского края Виктора Басаргина. Временно исполняющим обязанности главы региона станет начальник департамента экономической политики Максим Решетников. Ранее пресс-служба Басаргина сообщила, что глава региона не пойдет на второй губернаторский срок.</p>
+
+<p>Скорую отставку прочат также главе Карелии Александру Худилайнену. В качестве кандидата на замену рассматривают уроженца Петрозаводска, руководителя Рослесхоза, 40-летнего Ивана Валентика.</p>
+
+<p>На утро 8 февраля созвал срочную пресс-конференцию и губернатор Белгородской области Егений Савченко. Эксперты полагают, что Савченко собирается сообщить о своей отставке. Но официальные источники прямого ответа на вопрос об отставке, избегают.</p>
+
 <p>Евгений Савченко руководит Белгородской областью с 1993 года и является рекордсменом по нахождению у власти среди действующих глав регионов. В 2012 году он одержал победу на прямых выборах, в текущем срок его полномочий истекает. &nbsp;</p></div>
           
           
@@ -93,10 +102,25 @@
           </div>
         </article>
         <script>
-          if (localStorage.getItem('anticorr_gh_token')) {
-            var el = document.getElementById('adminEditLinkWrap');
-            if (el) el.style.display = 'inline';
-          }
+          (function() {
+            if (localStorage.getItem('anticorr_gh_token')) {
+              var el = document.getElementById('adminEditLinkWrap');
+              if (el) el.style.display = 'inline';
+            }
+            var bar = document.getElementById('readProgress');
+            var art = document.getElementById('articleBox');
+            if (bar && art) {
+              function updateProgress() {
+                var rect = art.getBoundingClientRect();
+                var total = Math.max(1, art.offsetHeight - window.innerHeight * 0.6);
+                var passed = Math.min(total, Math.max(0, -rect.top));
+                bar.style.width = ((passed / total) * 100).toFixed(1) + '%';
+              }
+              window.addEventListener('scroll', updateProgress, {passive: true});
+              window.addEventListener('resize', updateProgress);
+              updateProgress();
+            }
+          })();
         </script>
 
         
@@ -107,21 +131,21 @@
               <a href="/article/241/"><img class="card-img" style="height:130px" src="/media/news_2026/chibis_portrait.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/241/">В Москве задержан губернатор Мурманской области Андрей Чибис по делу о хищении бюджетных средств</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 08:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 11:00</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/245/"><img class="card-img" style="height:130px" src="/media/news_2026/landfill.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/245/">Дело о фиктивной ликвидации свалок на Южном Урале: бывшие главы сельских поселений оставлены под стражей</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 05:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 08:00</span></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/244/"><img class="card-img" style="height:130px" src="/media/news_2026/logging.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/244/">Незаконные «санитарные рубки» в Тверской области: ущерб лесному фонду превысил 21 млн рублей</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 04:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 07:00</span></div>
               </div>
             </article></div>
         </section>
@@ -141,7 +165,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>
@@ -158,6 +182,7 @@
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:mail@anticorr.info">mail@anticorr.info</a></p>
         <p><a href="/contact/">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         
       </div>
     </div>
@@ -194,6 +219,27 @@
       if (localStorage.getItem('anticorr_gh_token')) {
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {
+        function isDarkNow() {
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function syncThemeIcon() {
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        });
       }
     })();
   </script>

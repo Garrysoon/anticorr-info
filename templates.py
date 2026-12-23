@@ -32,6 +32,13 @@ def strip_tags(raw_html, max_len=180):
     return text
 
 
+def estimate_read_minutes(intro, body):
+    raw = f'{intro or ""} {body or ""}'
+    text = re.sub(r'<[^>]+>', ' ', raw)
+    words = len(re.findall(r'\w+', html.unescape(text)))
+    return max(1, round(words / 180))
+
+
 def get_block_body(site, bid, default=''):
     for b in site.get('blocks', []):
         if b.get('bid') == bid:
@@ -66,7 +73,13 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
   <title>{html.escape(title)} — {site_name}</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="{site_name} RSS" href="/rss.xml">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script>
+    (function(){{
+      var t = localStorage.getItem('anticorr_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    }})();
+  </script>
+  <link rel="stylesheet" href="/static/style.css?v=4">
   <meta name="description" content="{html.escape(og_desc or f'{site_name} — {slogan}')}">
   <meta property="og:type" content="{html.escape(og_type)}">
   <meta property="og:title" content="{html.escape(title)} — {site_name}">
@@ -91,6 +104,7 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
           <button type="submit">Найти</button>
         </form>
         <a href="/contact" class="btn-accent">Сообщить новость</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">☾</button>
         <a id="adminHeaderBtn" href="/desk-8x4m/" class="btn-outline" style="display:none">Админка</a>
         <a href="/admin" class="btn-outline">Админка</a>
       </div>
@@ -127,6 +141,7 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
         <strong>Редакция и реквизиты</strong>
         <p>E-mail: <a href="mailto:{site_mail}">{site_mail}</a></p>
         <p><a href="/contact">Отправить материал / Сообщить новость</a></p>
+        <p><a href="/privacy/">Политика конфиденциальности</a></p>
         <p><a href="/admin">Панель администратора</a></p>
       </div>
     </div>
@@ -163,6 +178,27 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
       if (localStorage.getItem('anticorr_gh_token')) {{
         var ab = document.getElementById('adminHeaderBtn');
         if (ab) ab.style.display = 'inline-block';
+      }}
+      var tBtn = document.getElementById('themeToggle');
+      if (tBtn) {{
+        function isDarkNow() {{
+          var cur = document.documentElement.getAttribute('data-theme');
+          if (cur === 'dark') return true;
+          if (cur === 'light') return false;
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }}
+        function syncThemeIcon() {{
+          var dark = isDarkNow();
+          tBtn.textContent = dark ? '☀' : '☾';
+          tBtn.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        }}
+        syncThemeIcon();
+        tBtn.addEventListener('click', function() {{
+          var next = isDarkNow() ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('anticorr_theme', next);
+          syncThemeIcon();
+        }});
       }}
     }})();
   </script>
@@ -409,14 +445,17 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
     og_desc = strip_tags(article.get('intro') or article.get('body'), 200)
     cov = article.get('cover_image') or ''
     og_image = cov if cov.startswith(('http://', 'https://')) else (f'https://anticorr.info/{cov.lstrip("/")}' if cov else '')
+    read_min = estimate_read_minutes(article.get('intro'), body_str)
 
     main_html = f'''
+    <div id="readProgress" class="read-progress"></div>
     <div class="main-grid">
       <div>
-        <article class="article-box">
+        <article class="article-box" id="articleBox">
           <div class="meta">
             <span><a href="/">← На главную</a></span>
             <span>{fmt_date(article.get("created"))}</span>
+            <span>~{read_min} мин чтения</span>
             {f'<span>Автор: {html.escape(article["author"])}</span>' if article.get("author") else ''}
             <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit={article["nid"]}" style="color:var(--accent);font-weight:600">Редактировать</a></span>
           </div>
@@ -430,10 +469,25 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
           {share_html}
         </article>
         <script>
-          if (localStorage.getItem('anticorr_gh_token')) {{
-            var el = document.getElementById('adminEditLinkWrap');
-            if (el) el.style.display = 'inline';
-          }}
+          (function() {{
+            if (localStorage.getItem('anticorr_gh_token')) {{
+              var el = document.getElementById('adminEditLinkWrap');
+              if (el) el.style.display = 'inline';
+            }}
+            var bar = document.getElementById('readProgress');
+            var art = document.getElementById('articleBox');
+            if (bar && art) {{
+              function updateProgress() {{
+                var rect = art.getBoundingClientRect();
+                var total = Math.max(1, art.offsetHeight - window.innerHeight * 0.6);
+                var passed = Math.min(total, Math.max(0, -rect.top));
+                bar.style.width = ((passed / total) * 100).toFixed(1) + '%';
+              }}
+              window.addEventListener('scroll', updateProgress, {{passive: true}});
+              window.addEventListener('resize', updateProgress);
+              updateProgress();
+            }}
+          }})();
         </script>
 
         {related_html}
@@ -488,3 +542,32 @@ def render_contact(db, top_themes, recent_articles, sent=False):
       {sidebar_html}
     </div>'''
     return render_layout(db['site'], 'Контакты и реквизиты', main_html, active_nav='contact')
+
+
+def render_privacy(db, top_themes, recent_articles):
+    site = db['site']
+    site_mail = html.escape(site.get('site_mail', 'mail@anticorr.info'))
+    sidebar_html = render_sidebar(db, top_themes, recent_articles)
+
+    main_html = f'''
+    <div class="main-grid">
+      <div>
+        <article class="article-box">
+          <div class="meta"><span><a href="/">← На главную</a></span></div>
+          <h1>Политика конфиденциальности и обработки персональных данных</h1>
+          <div class="article-content">
+            <p>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта <strong>AntiCorr.info</strong> (Информационное агентство «Агентство Антикоррупционной информации», свидетельство о регистрации СМИ ИА № ФС 77-62850 от 31.08.2015, учредитель и главный редактор — Ильина Марина Викторовна) в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+            <h2>1. Какие данные обрабатываются</h2>
+            <p>При отправке обращения через форму обратной связи на странице <a href="/contact/">Контакты</a> пользователь добровольно передаёт редакции следующие сведения: имя (или псевдоним), контактные данные для обратной связи (e-mail или номер телефона), тему и текст сообщения.</p>
+            <h2>2. Цели обработки</h2>
+            <p>Переданные сведения используются исключительно для связи с автором обращения, проверки присланной информации и подготовки редакционных ответов. Данные не передаются третьим лицам в рекламных или коммерческих целях.</p>
+            <h2>3. Передача и хранение</h2>
+            <p>Для технической доставки сообщений с формы обратной связи на электронную почту редакции используется сервис обработки форм Web3Forms. Сайт не использует сторонние рекламные трекеры и не продаёт пользовательские данные. В локальном хранилище браузера (<code>localStorage</code>) сохраняется только выбранная пользователем тема оформления (светлая или тёмная).</p>
+            <h2>4. Права пользователя и контакты</h2>
+            <p>Пользователь вправе в любой момент отозвать согласие на обработку персональных данных или запросить их удаление, направив письмо на электронную почту редакции: <a href="mailto:{site_mail}"><strong>{site_mail}</strong></a>.</p>
+          </div>
+        </article>
+      </div>
+      {sidebar_html}
+    </div>'''
+    return render_layout(db['site'], 'Политика конфиденциальности', main_html, active_nav='')
