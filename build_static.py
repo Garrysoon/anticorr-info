@@ -159,26 +159,24 @@ def main():
         art_html = templates.render_article(db, a, top_themes, recent, comment_posted=False)
         write_page(f'article/{a["nid"]}/index.html', art_html, theme_slugs)
 
-    # 5. Contact page (static)
+    # 5. Contact page (static with Web3Forms API)
     contact_html = templates.render_contact(db, top_themes, recent, sent=False)
     static_contact_form = f'''
           <div id="sentAlert" class="alert-ok" style="display:none">
-            Выберите удобный способ отправки (письмо уже заполнено), либо скопируйте текст и отправьте на <a href="mailto:{site_mail}"><strong>{site_mail}</strong></a>:
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-              <a id="wmYandex" href="#" target="_blank" rel="noopener" class="btn-accent">Яндекс Почта</a>
-              <a id="wmGmail" href="#" target="_blank" rel="noopener" class="btn-accent">Gmail</a>
-              <a id="wmMailru" href="#" target="_blank" rel="noopener" class="btn-accent">Mail.ru</a>
-              <a id="wmMailto" href="#" class="btn-outline" style="color:var(--ink);border-color:var(--border)">Почтовая программа</a>
-            </div>
+            Спасибо! Ваше сообщение успешно отправлено в редакцию AntiCorr.info.
+          </div>
+          <div id="errAlert" style="display:none;padding:12px 14px;border-radius:8px;margin-bottom:14px;background:#fef2f2;color:#991b1b;border:1px solid #fca5a5;font-size:14px">
+            Не удалось отправить сообщение автоматически. Пожалуйста, напишите напрямую на <a href="mailto:{site_mail}"><strong>{site_mail}</strong></a>.
           </div>
           <form id="contactForm">
+            <input type="checkbox" name="botcheck" id="cfBotcheck" style="display:none" tabindex="-1" autocomplete="off">
             <div class="form-group">
               <label>Ваше имя</label>
               <input type="text" id="cfName" required placeholder="Как к вам обращаться">
             </div>
             <div class="form-group">
               <label>Ваш E-mail или телефон</label>
-              <input type="text" id="cfContact" required placeholder="email@example.com">
+              <input type="text" id="cfContact" required placeholder="email@example.com или +7 ...">
             </div>
             <div class="form-group">
               <label>Заголовок / Тема</label>
@@ -189,45 +187,74 @@ def main():
               <textarea id="cfMessage" rows="6" required placeholder="Подробности..."></textarea>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-              <button type="submit" class="btn-accent">Подготовить письмо к отправке</button>
-              <button type="button" id="copyMsgBtn" class="btn-outline" style="color:var(--ink);border-color:var(--border)">Скопировать текст</button>
+              <button type="submit" id="cfSubmitBtn" class="btn-accent">Отправить в редакцию</button>
             </div>
           </form>
           <p style="margin-top:14px;font-size:13.5px;color:var(--ink-muted)">Прямая почта редакции: <a href="mailto:{site_mail}"><strong>{site_mail}</strong></a></p>
           <script>
             (function() {{
-              function buildBody() {{
+              const form = document.getElementById('contactForm');
+              const btn = document.getElementById('cfSubmitBtn');
+              const okBox = document.getElementById('sentAlert');
+              const errBox = document.getElementById('errAlert');
+
+              form.addEventListener('submit', async function(e) {{
+                e.preventDefault();
+                if (document.getElementById('cfBotcheck').checked) return;
+
                 const name = document.getElementById('cfName').value.trim();
                 const contact = document.getElementById('cfContact').value.trim();
+                const subj = document.getElementById('cfSubject').value.trim() || 'Сообщение с сайта AntiCorr.info';
                 const msg = document.getElementById('cfMessage').value.trim();
-                return 'Имя: ' + name + '\\nКонтакт для связи: ' + contact + '\\n\\n' + msg;
-              }}
-              document.getElementById('contactForm').addEventListener('submit', function(e) {{
-                e.preventDefault();
-                const subj = encodeURIComponent(document.getElementById('cfSubject').value.trim() || 'Сообщение с сайта AntiCorr.info');
-                const body = encodeURIComponent(buildBody());
-                const to = encodeURIComponent('{site_mail}');
-                document.getElementById('wmYandex').href = 'https://mail.yandex.ru/compose?to=' + to + '&subject=' + subj + '&body=' + body;
-                document.getElementById('wmGmail').href = 'https://mail.google.com/mail/?view=cm&to=' + to + '&su=' + subj + '&body=' + body;
-                document.getElementById('wmMailru').href = 'https://e.mail.ru/compose/?to=' + to + '&subject=' + subj + '&body=' + body;
-                document.getElementById('wmMailto').href = 'mailto:{site_mail}?subject=' + subj + '&body=' + body;
-                document.getElementById('sentAlert').style.display = 'block';
-                document.getElementById('sentAlert').scrollIntoView({{behavior: 'smooth', block: 'nearest'}});
-              }});
-              document.getElementById('copyMsgBtn').addEventListener('click', function() {{
-                const subj = document.getElementById('cfSubject').value.trim();
-                const fullText = 'Кому: {site_mail}\\nТема: ' + subj + '\\n\\n' + buildBody();
-                navigator.clipboard.writeText(fullText).then(() => {{
-                  const btn = document.getElementById('copyMsgBtn');
-                  btn.textContent = 'Скопировано!';
-                  setTimeout(() => btn.textContent = 'Скопировать текст', 2000);
-                }});
+
+                okBox.style.display = 'none';
+                errBox.style.display = 'none';
+                btn.disabled = true;
+                btn.textContent = 'Отправка...';
+
+                const payload = {{
+                  access_key: '366abc75-e51e-421e-ad52-e0d8d6953959',
+                  from_name: 'AntiCorr.info',
+                  subject: '[AntiCorr.info] ' + subj,
+                  name: name,
+                  contact: contact,
+                  message: msg
+                }};
+                if (/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contact)) {{
+                  payload.email = contact;
+                  payload.replyto = contact;
+                }}
+
+                try {{
+                  const res = await fetch('https://api.web3forms.com/submit', {{
+                    method: 'POST',
+                    headers: {{
+                      'Content-Type': 'application/json',
+                      'Accept': 'application/json'
+                    }},
+                    body: JSON.stringify(payload)
+                  }});
+                  const data = await res.json();
+                  if (res.ok && data.success) {{
+                    okBox.style.display = 'block';
+                    okBox.scrollIntoView({{behavior: 'smooth', block: 'nearest'}});
+                    form.reset();
+                  }} else {{
+                    throw new Error(data.message || 'Submit failed');
+                  }}
+                }} catch (err) {{
+                  errBox.style.display = 'block';
+                  errBox.scrollIntoView({{behavior: 'smooth', block: 'nearest'}});
+                }} finally {{
+                  btn.disabled = false;
+                  btn.textContent = 'Отправить в редакцию';
+                }}
               }});
             }})();
           </script>'''
     contact_html = re.sub(
         r'<form method="post" action="/contact">.*?</form>',
-        static_contact_form,
+        lambda _m: static_contact_form,
         contact_html,
         flags=re.DOTALL
     )
