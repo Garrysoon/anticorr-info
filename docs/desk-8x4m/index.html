@@ -139,6 +139,34 @@
       font-weight: 600;
       font-size: 11.5px;
     }
+    .help-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .help-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .help-box ul { margin: 6px 0 6px 18px; padding: 0; }
+    .help-box li { margin-bottom: 4px; }
     .autosave-bar {
       display: flex;
       align-items: center;
@@ -511,6 +539,10 @@
 
     <!-- Grabber -->
     <div id="tab-grabber" class="card hidden">
+      <div id="autoGrabBar" class="autosave-bar hidden" style="margin-bottom:12px">
+        <span id="autoGrabText" style="font-weight:600">Автосбор каждые 4 часа: Включён</span>
+        <button type="button" class="btn btn-secondary" id="toggleAutoGrabBtn" style="min-height:34px;padding:4px 12px;font-size:13px">⏸ Приостановить</button>
+      </div>
       <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
         <button type="button" class="btn btn-accent" id="runGrabberBtn" style="flex:1">▶ Запустить граббер сейчас</button>
         <button type="button" class="btn btn-secondary" id="reloadGrabberBtn">Обновить</button>
@@ -534,7 +566,19 @@
       </div>
 
       <div class="field">
-        <label>Добавить новый источник</label>
+        <label style="display:flex;align-items:center;gap:6px">
+          <span>Добавить новый источник</span>
+          <button type="button" class="help-icon-btn" id="srcHelpBtn" title="Инструкция по добавлению источников" aria-label="Инструкция">?</button>
+        </label>
+        <div id="srcHelpBox" class="help-box hidden">
+          <strong>Как правильно добавлять источники:</strong>
+          <ul>
+            <li><strong>RSS-лента:</strong> нужна прямая ссылка на XML/RSS-поток сайта (обычная ссылка на главную страницу не подойдёт). Её обычно можно найти в подвале сайта по значку RSS или через поиск «<em>название сайта rss</em>». Пример: <code>https://pravo.ru/rss/</code> или <code>https://www.vedomosti.ru/rss/news</code>.</li>
+            <li><strong>Telegram-канал:</strong> подходят только <strong>публичные</strong> каналы (у которых есть <code>@имя_канала</code>). В поле ссылки достаточно ввести <code>@sledcom_press</code> или <code>https://t.me/sledcom_press</code> — админка сама преобразует адрес в веб-формат <code>https://t.me/s/...</code>. Закрытые каналы со ссылками вида <code>t.me/+...</code> граббер читать не может.</li>
+            <li><strong>Ключевые слова:</strong> в граббер попадают только те посты и новости, в которых встречается хотя бы одно слово из списка выше (удобно писать корни слов, например <code>коррупц</code>, <code>взятк</code>, <code>арест</code>).</li>
+            <li><strong>Сохранение:</strong> после нажатия <strong>«+ Добавить»</strong> (или переключения галочек) обязательно нажмите кнопку <strong>«Сохранить настройки граббера»</strong> внизу.</li>
+          </ul>
+        </div>
         <div class="row2" style="margin-bottom:8px">
           <input type="text" id="newSrcName" placeholder="Название (например, РБК или Канал)">
           <select id="newSrcType">
@@ -1477,8 +1521,31 @@
       renderGrabberConfig();
     }
 
+    function renderAutoGrabBar() {
+      if (!GRAB_CFG) return;
+      const bar = document.getElementById('autoGrabBar');
+      const txt = document.getElementById('autoGrabText');
+      const btn = document.getElementById('toggleAutoGrabBtn');
+      const on = GRAB_CFG.auto_enabled !== false;
+      bar.classList.remove('hidden');
+      if (on) {
+        bar.style.background = '#ecfdf5';
+        bar.style.color = '#065f46';
+        bar.style.borderColor = '#10b981';
+        txt.textContent = 'Автосбор каждые 4 часа: Включён';
+        btn.textContent = '⏸ Остановить автосбор';
+      } else {
+        bar.style.background = '#fffbeb';
+        bar.style.color = '#92400e';
+        bar.style.borderColor = '#fcd34d';
+        txt.textContent = 'Автосбор каждые 4 часа: Остановлен';
+        btn.textContent = '▶ Включить автосбор';
+      }
+    }
+
     function renderGrabberConfig() {
       if (!GRAB_CFG) return;
+      renderAutoGrabBar();
       document.getElementById('grabMaxRun').value = GRAB_CFG.max_per_run ?? 12;
       document.getElementById('grabMaxSrc').value = GRAB_CFG.max_per_source ?? 2;
       document.getElementById('grabKeywords').value = (GRAB_CFG.keywords || []).join(', ');
@@ -1538,6 +1605,39 @@
       document.getElementById('newSrcUrl').value = '';
       renderGrabberConfig();
       toast('Источник добавлен (нажмите «Сохранить настройки граббера»)');
+    };
+
+    document.getElementById('srcHelpBtn').onclick = () => {
+      document.getElementById('srcHelpBox').classList.toggle('hidden');
+    };
+
+    document.getElementById('toggleAutoGrabBtn').onclick = async () => {
+      if (!GRAB_CFG) return;
+      const btn = document.getElementById('toggleAutoGrabBtn');
+      btn.disabled = true;
+      const nextState = GRAB_CFG.auto_enabled === false;
+      try {
+        GRAB_CFG.auto_enabled = nextState;
+        const meta = await ghFetch(`/contents/grabber_sources.json?ref=${BRANCH}&_=${Date.now()}`);
+        const res = await ghFetch('/contents/grabber_sources.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: `${nextState ? 'Enable' : 'Pause'} scheduled grabber via mobile admin`,
+            content: utf8ToB64(JSON.stringify(GRAB_CFG, null, 2) + '\n'),
+            sha: meta.sha,
+            branch: BRANCH
+          })
+        });
+        GRAB_SHA = res.content.sha;
+        renderAutoGrabBar();
+        toast(nextState ? 'Автоматический граббер включён' : 'Автоматический граббер остановлен');
+      } catch (err) {
+        GRAB_CFG.auto_enabled = !nextState;
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+      }
     };
 
     document.getElementById('saveGrabberBtn').onclick = async () => {

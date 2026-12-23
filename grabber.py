@@ -271,6 +271,11 @@ def main():
 
     with open(CFG_PATH, 'r', encoding='utf-8') as f:
         cfg = json.load(f)
+
+    if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' and not cfg.get('auto_enabled', True):
+        print('Auto-grabber is paused (auto_enabled=false). Skipping scheduled run.')
+        return
+
     with open(DB_PATH, 'r', encoding='utf-8') as f:
         db = json.load(f)
 
