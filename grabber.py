@@ -323,6 +323,9 @@ def main():
                 if not item.get('image') and og_img:
                     item['image'] = og_img
 
+            if cfg.get('require_image', False) and not item.get('image'):
+                continue
+
             max_nid += 1
             now = int(time.time())
             intro = item['text'][:220].rsplit(' ', 1)[0] + '...' if len(item['text']) > 220 else item['text']

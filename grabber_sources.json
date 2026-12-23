@@ -1,5 +1,6 @@
 {
   "auto_enabled": true,
+  "require_image": false,
   "max_per_run": 12,
   "max_per_source": 2,
   "default_type": "news_full",

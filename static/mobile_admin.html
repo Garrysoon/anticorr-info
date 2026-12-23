@@ -560,6 +560,11 @@
         </div>
       </div>
 
+      <div class="field" style="display:flex;align-items:center;gap:8px">
+        <input type="checkbox" id="grabRequireImg" style="width:18px;height:18px;flex-shrink:0">
+        <label for="grabRequireImg" style="margin:0;font-weight:500;cursor:pointer">Собирать только новости, у которых есть фото в источнике</label>
+      </div>
+
       <div class="field">
         <label>Ключевые слова для отбора (через запятую)</label>
         <textarea id="grabKeywords" rows="3" placeholder="коррупц, взятк, хищен, арест..."></textarea>
@@ -913,7 +918,7 @@
             <input type="checkbox" ${selectedNids.has(a.nid) ? 'checked' : ''} onchange="toggleSelectArticle(${a.nid}, this.checked)" style="width:18px;height:18px;flex-shrink:0;margin-top:3px;cursor:pointer">
             <div class="art-title" style="flex:1">${esc(a.title)}</div>
           </div>
-          <div class="art-meta">ID #${a.nid} · ${esc(a.type)} · ${a.status == 1 ? 'Опубликовано' : '<span class="badge-hidden">Скрыто</span>'} · ${new Date((a.created||0)*1000).toLocaleDateString('ru-RU')}</div>
+          <div class="art-meta">ID #${a.nid} · ${esc(a.type)} · ${a.status == 1 ? 'Опубликовано' : '<span class="badge-hidden">Скрыто</span>'} · ${new Date((a.created||0)*1000).toLocaleDateString('ru-RU')}${a.cover_image ? ' · 📷' : (a.source_image ? ' · 📷 из источника' : '')}</div>
           <div class="art-actions">
             <button class="btn btn-secondary" onclick="editArticle(${a.nid})">Редактировать</button>
             <button class="btn btn-secondary" onclick="toggleArticleStatus(${a.nid})">${a.status == 1 ? 'Скрыть' : 'Опубликовать'}</button>
@@ -1549,6 +1554,7 @@
       renderAutoGrabBar();
       document.getElementById('grabMaxRun').value = GRAB_CFG.max_per_run ?? 12;
       document.getElementById('grabMaxSrc').value = GRAB_CFG.max_per_source ?? 2;
+      document.getElementById('grabRequireImg').checked = Boolean(GRAB_CFG.require_image);
       document.getElementById('grabKeywords').value = (GRAB_CFG.keywords || []).join(', ');
       const list = GRAB_CFG.sources || [];
       const activeCnt = list.filter(s => s.enabled !== false).length;
@@ -1701,6 +1707,7 @@
       try {
         GRAB_CFG.max_per_run = Math.max(1, parseInt(document.getElementById('grabMaxRun').value, 10) || 12);
         GRAB_CFG.max_per_source = Math.max(1, parseInt(document.getElementById('grabMaxSrc').value, 10) || 2);
+        GRAB_CFG.require_image = document.getElementById('grabRequireImg').checked;
         GRAB_CFG.keywords = document.getElementById('grabKeywords').value
           .split(',').map(s => s.trim()).filter(Boolean);
         toast('Сохранение настроек граббера...');
