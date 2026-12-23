@@ -11,6 +11,7 @@
     (function(){
       var t = localStorage.getItem('anticorr_theme');
       if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('anticorr_gh_token')) document.documentElement.classList.add('is-admin');
     })();
   </script>
   <link rel="stylesheet" href="/static/style.css?v=4">
@@ -68,7 +69,7 @@
         <article class="article-box" id="articleBox">
           <div class="meta">
             <span><a href="/">← На главную</a></span>
-            <span>06.12.2026 08:30</span>
+            <span>06.12.2026 11:30</span>
             <span>~1 мин чтения</span>
             <span>Автор: Редакция AntiCorr.info</span>
             <span id="adminEditLinkWrap" style="display:none"><a href="/desk-8x4m/?edit=250" style="color:var(--accent);font-weight:600">Редактировать</a></span>
@@ -119,21 +120,21 @@
               <a href="/article/249/"><img class="card-img" style="height:130px" src="/media/news_2026/reagents.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/249/">Картель на рынке противогололедных реагентов на 4,9 млрд рублей охватил 22 региона страны</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 08:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 11:00</span><a class="admin-card-edit" href="/desk-8x4m/?edit=249" title="Редактировать" aria-label="Редактировать">✎</a></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/246/"><img class="card-img" style="height:130px" src="/media/nasledstvo-dom.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/246/">Взрывной рост исков дольщиков к застройщикам за срыв сроков и строительные дефекты</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 06:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>06.12.2026 09:00</span><a class="admin-card-edit" href="/desk-8x4m/?edit=246" title="Редактировать" aria-label="Редактировать">✎</a></div>
               </div>
             </article>
             <article class="news-card">
               <a href="/article/236/"><img class="card-img" style="height:130px" src="/media/news_2026/jkh_fraud.jpg" alt=""></a>
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/236/">Новые схемы мошенничества в ЖКХ: фейковые боты управляющих компаний и поддельный ГИС ЖКХ</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>02.12.2026 08:00</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>02.12.2026 11:00</span><a class="admin-card-edit" href="/desk-8x4m/?edit=236" title="Редактировать" aria-label="Редактировать">✎</a></div>
               </div>
             </article></div>
         </section>
@@ -153,7 +154,7 @@
 
       <div class="widget">
         <h3>Последние материалы</h3>
-        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 11:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 18:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">15.12.2026 23:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 04:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 14:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 09:00</div></li></ul>
+        <ul class="sidebar-list"><li><a href="/article/673/">Убийц россиян в Таиланде приговорили к смертной казни. Как шло следствие</a><div class="meta" style="margin:4px 0 0">22.12.2026 14:14</div></li><li><a href="/article/502/">Экс-ректора РХТУ Александра Мажугу арестовали</a><div class="meta" style="margin:4px 0 0">17.12.2026 21:37</div></li><li><a href="/article/445/">Фигурант дела об обороте оружия в московском ТЦ умер после приговора</a><div class="meta" style="margin:4px 0 0">16.12.2026 02:44</div></li><li><a href="/article/433/">Просившая Путина о помиловании жена российского экс-мэра сменила СИЗО на колонию</a><div class="meta" style="margin:4px 0 0">15.12.2026 07:28</div></li><li><a href="/article/345/">Суд приговорил к 3 годам автора комментария с угрозами в адрес врачей больницы</a><div class="meta" style="margin:4px 0 0">08.12.2026 17:23</div></li><li><a href="/article/251/">ГИС «Антикартель»: около 65% новых дел о сговорах на госзакупках возбуждаются с помощью ИИ</a><div class="meta" style="margin:4px 0 0">06.12.2026 12:00</div></li></ul>
       </div>
     </aside>
     </div>

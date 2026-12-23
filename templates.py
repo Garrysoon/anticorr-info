@@ -77,6 +77,7 @@ def render_layout(site, title, content_html, active_nav='home', query='', og_des
     (function(){{
       var t = localStorage.getItem('anticorr_theme');
       if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('anticorr_gh_token')) document.documentElement.classList.add('is-admin');
     }})();
   </script>
   <link rel="stylesheet" href="/static/style.css?v=4">
@@ -262,6 +263,7 @@ def render_home(db, articles, top_themes, recent_articles, page=1, per_page=12, 
             <h1 class="hero-title"><a href="/article/{hero["nid"]}">{html.escape(hero["title"])}</a></h1>
             <div class="meta">
               <span>{fmt_date(hero.get("created"))}</span>
+              <a class="admin-card-edit" href="/desk-8x4m/?edit={hero["nid"]}" title="Редактировать" aria-label="Редактировать">✎</a>
             </div>
             <p class="excerpt">{html.escape(excerpt)}</p>
           </div>
@@ -281,6 +283,7 @@ def render_home(db, articles, top_themes, recent_articles, page=1, per_page=12, 
             <p class="excerpt">{html.escape(excerpt)}</p>
             <div class="card-footer">
               <span>{fmt_date(a.get("created"))}</span>
+              <a class="admin-card-edit" href="/desk-8x4m/?edit={a["nid"]}" title="Редактировать" aria-label="Редактировать">✎</a>
             </div>
           </div>
         </article>''')
@@ -433,7 +436,7 @@ def render_article(db, article, top_themes, recent_articles, comment_posted=Fals
               {rimg}
               <div class="card-body" style="padding:12px">
                 <h4 class="card-title" style="font-size:15px;margin-bottom:6px"><a href="/article/{r["nid"]}">{html.escape(r["title"])}</a></h4>
-                <div class="card-footer" style="padding-top:6px"><span>{fmt_date(r.get("created"))}</span></div>
+                <div class="card-footer" style="padding-top:6px"><span>{fmt_date(r.get("created"))}</span><a class="admin-card-edit" href="/desk-8x4m/?edit={r["nid"]}" title="Редактировать" aria-label="Редактировать">✎</a></div>
               </div>
             </article>''')
         related_html = f'''
