@@ -590,6 +590,7 @@
           <input type="text" id="newSrcUrl" placeholder="https://... или @имя_канала" style="flex:1;min-width:180px">
           <button type="button" class="btn btn-secondary" id="addSrcBtn">+ Добавить</button>
         </div>
+        <div id="newSrcErr" style="color:#ef4444;font-size:12.5px;margin-top:6px" class="hidden"></div>
       </div>
 
       <div class="field">
@@ -1587,24 +1588,77 @@
 
     document.getElementById('addSrcBtn').onclick = () => {
       if (!GRAB_CFG) return;
+      const errEl = document.getElementById('newSrcErr');
+      const showErr = (msg) => {
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      };
+      errEl.classList.add('hidden');
+
       const name = document.getElementById('newSrcName').value.trim();
-      const type = document.getElementById('newSrcType').value;
+      let type = document.getElementById('newSrcType').value;
       let url = document.getElementById('newSrcUrl').value.trim();
-      if (!name || !url) { alert('Введите название и ссылку/канал'); return; }
-      if (type === 'telegram') {
-        url = url.replace(/^@/, '');
-        if (!url.startsWith('http')) {
-          url = `https://t.me/s/${url}`;
-        } else if (url.includes('t.me/') && !url.includes('t.me/s/')) {
-          url = url.replace('t.me/', 't.me/s/');
-        }
+      if (!name || !url) {
+        showErr('Введите название и ссылку (или @имя_канала).');
+        return;
       }
+
+      if (type === 'rss' && (/^@/.test(url) || /(?:^|\/\/)(?:t\.me|telegram\.me)\//i.test(url))) {
+        type = 'telegram';
+        document.getElementById('newSrcType').value = 'telegram';
+      }
+
+      if (type === 'telegram') {
+        if (/t\.me\/(\+|joinchat\/)/i.test(url)) {
+          showErr('Закрытые Telegram-каналы (t.me/+...) граббер читать не может — нужен публичный @username.');
+          return;
+        }
+        let handle = url
+          .replace(/^https?:\/\/(www\.)?(t\.me|telegram\.me)\/(s\/)?/i, '')
+          .replace(/^@/, '')
+          .split(/[/?#]/)[0]
+          .trim();
+        if (!/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(handle)) {
+          showErr('Некорректное имя Telegram-канала. Используйте латиницу, цифры и «_» (например, @sledcom_press).');
+          return;
+        }
+        url = `https://t.me/s/${handle}`;
+      } else {
+        if (!/^https?:\/\//i.test(url)) {
+          url = 'https://' + url;
+        }
+        let parsed;
+        try {
+          parsed = new URL(url);
+        } catch {
+          showErr('Некорректная ссылка. Пример правильной RSS-ссылки: https://pravo.ru/rss/');
+          return;
+        }
+        if (!parsed.hostname.includes('.')) {
+          showErr('Некорректный домен в ссылке. Пример: https://pravo.ru/rss/');
+          return;
+        }
+        const looksLikeRss = /(rss|xml|feed|atom|export)/i.test(parsed.pathname + parsed.search);
+        if (!looksLikeRss && (parsed.pathname === '/' || parsed.pathname === '')) {
+          if (!confirm('Эта ссылка похожа на главную страницу сайта, а не на RSS-поток (обычно в адресе есть /rss или .xml). Всё равно добавить?')) {
+            return;
+          }
+        }
+        url = parsed.toString();
+      }
+
       GRAB_CFG.sources = GRAB_CFG.sources || [];
+      const dup = GRAB_CFG.sources.find(s => (s.url || '').toLowerCase() === url.toLowerCase());
+      if (dup) {
+        showErr(`Этот источник уже есть в списке («${dup.name}»).`);
+        return;
+      }
+
       GRAB_CFG.sources.push({ name, type, url, filter_keywords: true, enabled: true });
       document.getElementById('newSrcName').value = '';
       document.getElementById('newSrcUrl').value = '';
       renderGrabberConfig();
-      toast('Источник добавлен (нажмите «Сохранить настройки граббера»)');
+      toast('Источник проверен и добавлен (нажмите «Сохранить настройки граббера»)');
     };
 
     document.getElementById('srcHelpBtn').onclick = () => {
