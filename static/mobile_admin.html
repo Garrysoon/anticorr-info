@@ -361,6 +361,11 @@
   <div id="appView" class="wrap hidden">
     <div id="deployBanner" class="status-box hidden"></div>
 
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="articles">Статьи</button>
+      <button class="tab-btn" data-tab="grabber">Граббер</button>
+    </div>
+
     <!-- Articles -->
     <div id="tab-articles" class="card">
       <div id="listMode">
@@ -503,6 +508,53 @@
         </div>
       </div>
     </div>
+
+    <!-- Grabber -->
+    <div id="tab-grabber" class="card hidden">
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <button type="button" class="btn btn-accent" id="runGrabberBtn" style="flex:1">▶ Запустить граббер сейчас</button>
+        <button type="button" class="btn btn-secondary" id="reloadGrabberBtn">Обновить</button>
+      </div>
+      <div id="grabberStatus" class="status-box hidden"></div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Макс. новостей за запуск</label>
+          <input type="text" id="grabMaxRun" inputmode="numeric" placeholder="12">
+        </div>
+        <div class="field">
+          <label>Макс. с одного источника</label>
+          <input type="text" id="grabMaxSrc" inputmode="numeric" placeholder="2">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Ключевые слова для отбора (через запятую)</label>
+        <textarea id="grabKeywords" rows="3" placeholder="коррупц, взятк, хищен, арест..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Добавить новый источник</label>
+        <div class="row2" style="margin-bottom:8px">
+          <input type="text" id="newSrcName" placeholder="Название (например, РБК или Канал)">
+          <select id="newSrcType">
+            <option value="rss">RSS-лента</option>
+            <option value="telegram">Telegram-канал</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="text" id="newSrcUrl" placeholder="https://... или @имя_канала" style="flex:1;min-width:180px">
+          <button type="button" class="btn btn-secondary" id="addSrcBtn">+ Добавить</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="grabSourcesLabel">Источники</label>
+        <div id="grabSourcesList">Загрузка...</div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="saveGrabberBtn" style="width:100%">Сохранить настройки граббера</button>
+    </div>
   </div>
 
   <div id="previewModal" class="preview-modal hidden">
@@ -531,6 +583,9 @@
     let lastVisibleNids = [];
     let shownLimit = 40;
     let pollTimer = null;
+    let grabPollTimer = null;
+    let GRAB_CFG = null;
+    let GRAB_SHA = '';
 
     function toast(msg) {
       const el = document.getElementById('toast');
@@ -583,6 +638,7 @@
         const txt = await res.text();
         throw new Error(`GitHub API ${res.status}: ${txt.slice(0, 160)}`);
       }
+      if (res.status === 204) return null;
       return opts.raw ? res.text() : res.json();
     }
 
@@ -1410,6 +1466,177 @@
       renderArticles();
     };
     document.getElementById('loadMoreBtn').onclick = () => { shownLimit += 50; renderArticles(); };
+
+    async function loadGrabberConfig() {
+      const box = document.getElementById('grabSourcesList');
+      box.textContent = 'Загрузка настроек граббера...';
+      const meta = await ghFetch(`/contents/grabber_sources.json?ref=${BRANCH}&_=${Date.now()}`);
+      GRAB_SHA = meta.sha;
+      const rawText = await ghFetch(`/git/blobs/${GRAB_SHA}`, { raw: true });
+      GRAB_CFG = JSON.parse(rawText);
+      renderGrabberConfig();
+    }
+
+    function renderGrabberConfig() {
+      if (!GRAB_CFG) return;
+      document.getElementById('grabMaxRun').value = GRAB_CFG.max_per_run ?? 12;
+      document.getElementById('grabMaxSrc').value = GRAB_CFG.max_per_source ?? 2;
+      document.getElementById('grabKeywords').value = (GRAB_CFG.keywords || []).join(', ');
+      const list = GRAB_CFG.sources || [];
+      const activeCnt = list.filter(s => s.enabled !== false).length;
+      document.getElementById('grabSourcesLabel').textContent = `Источники (включено ${activeCnt} из ${list.length})`;
+      const box = document.getElementById('grabSourcesList');
+      if (!list.length) {
+        box.innerHTML = '<p style="color:var(--muted)">Источников пока нет.</p>';
+        return;
+      }
+      box.innerHTML = list.map((s, idx) => `
+        <div class="art-item" style="padding:10px 0">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;flex:1;min-width:0">
+              <input type="checkbox" ${s.enabled !== false ? 'checked' : ''} onchange="toggleGrabSource(${idx}, this.checked)" style="width:18px;height:18px;flex-shrink:0">
+              <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis">${esc(s.name)}</span>
+              <span class="badge-hidden" style="background:var(--surface-alt);color:var(--muted);border:1px solid var(--border)">${s.type === 'telegram' ? 'TG' : 'RSS'}</span>
+            </label>
+            <button type="button" class="btn btn-danger" onclick="deleteGrabSource(${idx})" style="min-height:32px;padding:4px 10px;font-size:12.5px">×</button>
+          </div>
+          <div class="art-meta" style="word-break:break-all">${esc(s.url)}</div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleGrabSource = (idx, checked) => {
+      if (!GRAB_CFG || !GRAB_CFG.sources[idx]) return;
+      GRAB_CFG.sources[idx].enabled = checked;
+      renderGrabberConfig();
+    };
+
+    window.deleteGrabSource = (idx) => {
+      if (!GRAB_CFG || !GRAB_CFG.sources[idx]) return;
+      if (!confirm(`Удалить источник «${GRAB_CFG.sources[idx].name}»?`)) return;
+      GRAB_CFG.sources.splice(idx, 1);
+      renderGrabberConfig();
+    };
+
+    document.getElementById('addSrcBtn').onclick = () => {
+      if (!GRAB_CFG) return;
+      const name = document.getElementById('newSrcName').value.trim();
+      const type = document.getElementById('newSrcType').value;
+      let url = document.getElementById('newSrcUrl').value.trim();
+      if (!name || !url) { alert('Введите название и ссылку/канал'); return; }
+      if (type === 'telegram') {
+        url = url.replace(/^@/, '');
+        if (!url.startsWith('http')) {
+          url = `https://t.me/s/${url}`;
+        } else if (url.includes('t.me/') && !url.includes('t.me/s/')) {
+          url = url.replace('t.me/', 't.me/s/');
+        }
+      }
+      GRAB_CFG.sources = GRAB_CFG.sources || [];
+      GRAB_CFG.sources.push({ name, type, url, filter_keywords: true, enabled: true });
+      document.getElementById('newSrcName').value = '';
+      document.getElementById('newSrcUrl').value = '';
+      renderGrabberConfig();
+      toast('Источник добавлен (нажмите «Сохранить настройки граббера»)');
+    };
+
+    document.getElementById('saveGrabberBtn').onclick = async () => {
+      if (!GRAB_CFG) return;
+      const btn = document.getElementById('saveGrabberBtn');
+      btn.disabled = true;
+      try {
+        GRAB_CFG.max_per_run = Math.max(1, parseInt(document.getElementById('grabMaxRun').value, 10) || 12);
+        GRAB_CFG.max_per_source = Math.max(1, parseInt(document.getElementById('grabMaxSrc').value, 10) || 2);
+        GRAB_CFG.keywords = document.getElementById('grabKeywords').value
+          .split(',').map(s => s.trim()).filter(Boolean);
+        toast('Сохранение настроек граббера...');
+        const meta = await ghFetch(`/contents/grabber_sources.json?ref=${BRANCH}&_=${Date.now()}`);
+        const res = await ghFetch('/contents/grabber_sources.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: 'Update grabber_sources.json via mobile admin',
+            content: utf8ToB64(JSON.stringify(GRAB_CFG, null, 2) + '\n'),
+            sha: meta.sha,
+            branch: BRANCH
+          })
+        });
+        GRAB_SHA = res.content.sha;
+        toast('Настройки граббера сохранены!');
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById('reloadGrabberBtn').onclick = () => loadGrabberConfig().catch(e => alert(e.message));
+
+    document.getElementById('runGrabberBtn').onclick = async () => {
+      const btn = document.getElementById('runGrabberBtn');
+      const st = document.getElementById('grabberStatus');
+      btn.disabled = true;
+      st.className = 'status-box building';
+      st.textContent = 'Запуск граббера...';
+      st.classList.remove('hidden');
+      try {
+        await ghFetch('/actions/workflows/grabber.yml/dispatches', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ref: BRANCH })
+        });
+        st.textContent = 'Граббер запущен! Ожидаю завершения сбора...';
+        if (grabPollTimer) clearInterval(grabPollTimer);
+        let attempts = 0;
+        grabPollTimer = setInterval(async () => {
+          attempts++;
+          try {
+            const data = await ghFetch(`/actions/workflows/grabber.yml/runs?per_page=1&_=${Date.now()}`);
+            const run = (data.workflow_runs || [])[0];
+            if (run && attempts >= 2) {
+              if (run.status === 'completed') {
+                clearInterval(grabPollTimer);
+                st.className = 'status-box';
+                st.textContent = run.conclusion === 'success'
+                  ? 'Сбор завершён ✓ Обновляю список черновиков...'
+                  : `Завершено со статусом: ${run.conclusion}`;
+                await loadDatabase();
+                st.textContent = 'Сбор завершён ✓ Черновики обновлены (перейдите во вкладку «Статьи»).';
+                return;
+              }
+              st.textContent = `Граббер работает (${run.status === 'in_progress' ? 'собирает новости...' : 'в очереди...'})`;
+            }
+          } catch {}
+          if (attempts >= 20) {
+            clearInterval(grabPollTimer);
+            st.className = 'status-box';
+            st.textContent = 'Сбор завершается. Нажмите «Обновить» во вкладке «Статьи» через минуту.';
+          }
+        }, 4000);
+      } catch (err) {
+        st.className = 'status-box';
+        if (String(err.message).includes('403')) {
+          st.innerHTML = 'Для ручного запуска кнопкой нужно включить право <strong>Actions: Read and write</strong> у вашего ключа доступа (или запустите вручную на странице GitHub Actions).';
+        } else {
+          st.textContent = 'Ошибка запуска: ' + err.message;
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('tab-articles').classList.toggle('hidden', tab !== 'articles');
+        document.getElementById('tab-grabber').classList.toggle('hidden', tab !== 'grabber');
+        if (tab === 'grabber' && !GRAB_CFG) {
+          loadGrabberConfig().catch(e => alert(e.message));
+        }
+      };
+    });
 
     async function startApp(tok) {
       TOKEN = tok;
