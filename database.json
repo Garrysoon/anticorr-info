@@ -94,13 +94,14 @@
       "status": 0,
       "promote": 1,
       "sticky": 0,
-      "created": 1798069259,
-      "changed": 1798070818,
+      "created": 1798069200,
+      "changed": 1798095325,
       "alias": "article/742",
       "author": "ТАСС",
       "rubrika": [],
       "theme": [
-        "коррупция"
+        "коррупция",
+        "нарушения"
       ],
       "regions": [
         "Россия"
@@ -109,8 +110,10 @@
       "intro": "Мера принята на основании поступивших 22 декабря материалов",
       "summary": "",
       "body": "<p>Мера принята на основании поступивших 22 декабря материалов</p><p><em>Источник: <a href=\"https://tass.ru/proisshestviya/28448653\" target=\"_blank\" rel=\"noopener\">ТАСС</a></em></p>",
-      "cover_image": null,
-      "images": [],
+      "cover_image": "media/uploads/1798095317_7h2r2.jpg",
+      "images": [
+        "media/uploads/1798095317_7h2r2.jpg"
+      ],
       "video": null,
       "comments": [],
       "source_url": "https://tass.ru/proisshestviya/28448653",
